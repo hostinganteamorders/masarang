@@ -135,19 +135,20 @@ ada, alamat harus `https://`, PDF/foto diperiksa isinya, foto wajib punya ketera
 
 **Pemasangan di Vercel (sekali saja)**
 
-1. Di Vercel: *Storage* → buat **Upstash Redis** (Marketplace) dan **Blob**, hubungkan ke proyek. Variabel
-   `KV_REST_API_URL`, `KV_REST_API_TOKEN`, dan `BLOB_READ_WRITE_TOKEN` terisi otomatis.
+1. Di Supabase: buat proyek, lalu *SQL Editor* → *New query* → tempel isi `supabase/setup.sql` → *Run* (sekali; membuat tabel
+   `cms_docs`, penghitung percobaan masuk, dan bucket foto `cms`). Ambil kunci rahasia di *Project Settings → API Keys*
+   (`sb_secret_...`, atau `service_role` di tab Legacy). Di Vercel isi `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY`.
 2. Isi variabel lingkungan (Production): `ADMIN_USERNAME`, `ADMIN_PASSWORD` (sandi pemilik, panjang), `ADMIN_SECRET`
    (acak, minimal 16 karakter; kunci penanda masuk), `NEXT_PUBLIC_SITE_URL`.
 3. *Settings → Git → Deploy Hooks*: buat hook untuk cabang produksi, salin alamatnya ke `VERCEL_DEPLOY_HOOK_URL`.
    Tanpa ini, perubahan tetap tersimpan, tetapi situs baru berubah setelah Anda menekan *Redeploy* di Vercel.
 4. Deploy. Masuk di `https://situs-anda/admin`. Pemilik menambahkan editor di menu Pengguna.
 
-Build selalu menjalankan `scripts/pull-cms.mjs` lebih dulu (skrip `prebuild`): ia mengambil isi terbit dari Redis ke
-`src/cms/overrides.json`. Bila Redis dipasang tetapi tidak terjangkau, build **gagal** (lebih baik daripada
+Build selalu menjalankan `scripts/pull-cms.mjs` lebih dulu (skrip `prebuild`): ia mengambil isi terbit dari Supabase ke
+`src/cms/overrides.json`. Bila Supabase dipasang tetapi tidak terjangkau, build **gagal** (lebih baik daripada
 menayangkan situs tanpa perubahan staf).
 
-**Di komputer sendiri** (tanpa Redis): data admin disimpan di `.cms-data/`, foto/PDF di `public/uploads/`, dan
+**Di komputer sendiri** (tanpa Supabase): data admin disimpan di `.cms-data/`, foto/PDF di `public/uploads/`, dan
 `src/cms/overrides.json` ikut diperbarui. Berkas itu berisi perubahan percobaan Anda: kembalikan ke
 `{ "text": {}, "values": {}, "photos": {}, "lists": {} }` sebelum commit. Unggahan baru baru terlihat setelah server
 dimulai ulang. Jalankan dengan `ADMIN_USERNAME=... ADMIN_PASSWORD=... ADMIN_SECRET=... npm run dev`.
@@ -275,12 +276,12 @@ Salin `.env.example` menjadi `.env.local` (lokal) atau isi di pengaturan hosting
 
 | Nama | Fungsi |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Alamat publik tanpa garis miring di akhir, mis. `https://masarangfoundation.org`. Dipakai untuk `canonical`, `hreflang`, `sitemap.xml`, dan `robots.txt`. Bawaan `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | Alamat publik tanpa garis miring di akhir, mis. `https://www.masarangfoundation.org`. Dipakai untuk `canonical`, `hreflang`, `sitemap.xml`, dan `robots.txt`. Bawaan `http://localhost:3000`. |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Akun pemilik admin (masuk dengan nama pengguna, tanpa email; `ADMIN_EMAIL` lama masih terbaca). Wajib agar `/admin` bisa dipakai. |
 | `ADMIN_FORCE_ENV` | Isi `1` bila lupa sandi pemilik: akun dari ADMIN_USERNAME/ADMIN_PASSWORD berlaku lagi (mengabaikan akun yang diganti di dalam admin). Hapus lagi setelah masuk. |
 | `ADMIN_SECRET` | Kunci penanda masuk admin, acak, minimal 16 karakter. Wajib di produksi. |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Penyimpanan draf/terbit (Upstash Redis). Terisi otomatis dari Vercel Marketplace. |
-| `BLOB_READ_WRITE_TOKEN` | Penyimpanan foto dan PDF unggahan (Vercel Blob). Terisi otomatis. |
+| `SUPABASE_URL` | Alamat proyek Supabase, mis. `https://xxxx.supabase.co`. Menyimpan draf, isi terbit, pengguna, dan foto/PDF unggahan. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Kunci rahasia Supabase (`sb_secret_...` atau `service_role`). Hanya di server; jangan dibagikan. |
 | `VERCEL_DEPLOY_HOOK_URL` | Alamat hook yang dipicu tombol Terbitkan agar situs dibangun ulang. |
 
 ## Peluncuran
@@ -388,7 +389,7 @@ Daftar halaman ada di `src/lib/menuIntro.ts`; kalimat pengantar EN/ID ada di `sr
 
 Akun awal pemilik datang dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD`. Setelah masuk, pemilik bisa mengganti nama pengguna dan sandinya di Admin > Pengguna
 ("Ganti nama pengguna dan sandi saya"); sesudahnya akun yang tersimpan itulah yang berlaku dan sandi awal dari Vercel tidak dipakai lagi.
-Penyimpanan memakai Upstash Redis dan Vercel Blob di Vercel (atau berkas lokal di `.cms-data/`), bukan Supabase.
+Seluruh penyimpanan admin (draf, isi terbit, akun pemilik dan editor, foto, PDF) memakai Supabase; tanpa Supabase (komputer sendiri) dipakai berkas lokal di `.cms-data/`.
 
 ## Video
 

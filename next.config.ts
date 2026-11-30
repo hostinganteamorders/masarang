@@ -8,8 +8,11 @@ const nextConfig: NextConfig = {
   // Foto dioptimalkan ke AVIF (lebih kecil) dengan WebP sebagai cadangan.
   images: {
     formats: ["image/avif", "image/webp"],
-    // Foto yang diunggah lewat admin disimpan di Vercel Blob.
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+    // Foto yang diunggah lewat admin disimpan di Supabase Storage (Vercel Blob dari versi lama tetap dikenali).
+    remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/cms/**" },
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+    ],
   },
   // Unggahan foto dari admin dikecilkan di browser (di bawah 2 MB), tetapi beri ruang untuk PDF laporan.
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
@@ -25,24 +28,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Alamat lama dialihkan permanen ke alamat baru (daftarnya di src/data/redirects.ts), dan www dialihkan ke alamat utama.
+  // Alamat lama dialihkan permanen ke alamat baru (daftarnya di src/data/redirects.ts).
+  // Pengalihan www <-> tanpa www sengaja TIDAK diatur di sini: atur di Vercel (Settings > Domains) agar tidak saling bertabrakan.
   async redirects() {
     const rules: Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>> = [];
-
-    // Satu alamat utama saja: www.contoh.org -> contoh.org (bila NEXT_PUBLIC_SITE_URL berupa https tanpa www).
-    try {
-      const { protocol, hostname } = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "");
-      if (protocol === "https:" && !hostname.startsWith("www.") && hostname.includes(".")) {
-        rules.push({
-          source: "/:path*",
-          has: [{ type: "host", value: `www.${hostname}` }],
-          destination: `https://${hostname}/:path*`,
-          permanent: true,
-        });
-      }
-    } catch {
-      /* NEXT_PUBLIC_SITE_URL belum diisi: lewati */
-    }
 
     for (const [from, to] of oldPaths) {
       // Alamat dengan awalan bahasa (/en/team) dan tanpa awalan (/about-us).

@@ -8,7 +8,7 @@ import { putFile } from "@/cms/store";
 import type { FormState } from "./actions";
 
 const MAX_BYTES = 3_500_000;
-const SRC_OK = /^(\/photos\/[\w./-]+|\/uploads\/[\w./-]+|https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/[\w./%-]+)$/;
+const SRC_OK = /^(\/photos\/[\w./-]+|\/uploads\/[\w./-]+|https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/[\w./%-]+|https:\/\/[\w-]+\.supabase\.co\/storage\/v1\/object\/public\/cms\/[\w./%-]+)$/;
 
 function cleanPic(raw: unknown): PicData | string {
   if (typeof raw !== "object" || raw === null) return "Data foto tidak valid.";

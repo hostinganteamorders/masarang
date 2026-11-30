@@ -6,7 +6,7 @@ Jalankan `npm run launch-check` (dengan variabel lingkungan yang sama seperti di
 
 | Variabel | Isi |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://masarangfoundation.org` (tanpa garis miring akhir). Kosong = canonical dan sitemap menunjuk ke localhost. |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.masarangfoundation.org` (alamat utama pakai `www`, tanpa garis miring akhir). Kosong = canonical dan sitemap menunjuk ke localhost. |
 | `NEXT_PUBLIC_SITE_DRAFT` | `false` saat siap tayang. Selama kosong, situs `noindex` dan `robots.txt` melarang semua mesin pencari. |
 | `GOOGLE_SITE_VERIFICATION` | Kode dari Search Console (metode "HTML tag", hanya isi `content`). Opsional bila memverifikasi lewat DNS. |
 | `BING_SITE_VERIFICATION` | Kode dari Bing Webmaster (`msvalidate.01`). Opsional. |
@@ -15,15 +15,15 @@ Setelah mengubah variabel, deploy ulang (Deployments > ... > Redeploy). Sebelum 
 
 ## 2. Domain
 
-- Tambahkan `masarangfoundation.org` dan `www.masarangfoundation.org` di Vercel (Settings > Domains). `www` otomatis dialihkan permanen ke alamat tanpa `www` (diatur di `next.config.ts`).
+- Tambahkan `masarangfoundation.org` dan `www.masarangfoundation.org` di Vercel (Settings > Domains). Alamat utama kita adalah `www.masarangfoundation.org` (sesuai `NEXT_PUBLIC_SITE_URL`): atur `masarangfoundation.org` (tanpa `www`) agar dialihkan (Redirect to Another Domain, 308) ke `www.masarangfoundation.org`, dan biarkan `www` terhubung langsung ke Production. Jangan mengalihkan keduanya saling menuju; itu menyebabkan ERR_TOO_MANY_REDIRECTS. Pengalihan ini sengaja tidak diatur di kode.
 - Alamat lama dari Squarespace dialihkan lewat daftar di `src/data/redirects.ts`. Lengkapi dengan alamat asli situs lama
   (Search Console > Halaman, atau Squarespace > Settings > Developer Tools > URL Mappings). Tiap baris: `["/alamat-lama", "/alamat-baru"]`.
 - Jangan menghapus situs Squarespace sebelum pengalihan teruji. Tes: buka alamat lama dan pastikan berpindah ke halaman baru (kode 308).
 
 ## 3. Search Console dan Bing
 
-1. Tambahkan properti domain `masarangfoundation.org` di Google Search Console, verifikasi (DNS atau kode di atas).
-2. Kirim `https://masarangfoundation.org/sitemap.xml` (Sitemaps).
+1. Tambahkan properti domain `masarangfoundation.org` (jenis "Domain", mencakup `www`) di Google Search Console, verifikasi (DNS atau kode di atas).
+2. Kirim `https://www.masarangfoundation.org/sitemap.xml` (Sitemaps).
 3. Uji beberapa alamat dengan "URL Inspection", lalu "Request indexing" untuk Beranda, Programs, dan Support.
 4. Lakukan hal yang sama di Bing Webmaster Tools (bisa mengimpor dari Search Console).
 5. Uji data terstruktur: https://search.google.com/test/rich-results (Beranda: organisasi dan situs; halaman dalam: jejak halaman).

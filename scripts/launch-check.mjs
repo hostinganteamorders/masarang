@@ -10,7 +10,7 @@ const problems = [];
 const ok = [];
 
 const url = process.env.NEXT_PUBLIC_SITE_URL ?? "";
-if (!/^https:\/\/[^/]+\.[^/]+/.test(url)) problems.push(`NEXT_PUBLIC_SITE_URL belum berupa alamat https (sekarang: "${url || "kosong"}"). Isi mis. https://masarangfoundation.org`);
+if (!/^https:\/\/[^/]+\.[^/]+/.test(url)) problems.push(`NEXT_PUBLIC_SITE_URL belum berupa alamat https (sekarang: "${url || "kosong"}"). Isi mis. https://www.masarangfoundation.org`);
 else ok.push(`NEXT_PUBLIC_SITE_URL = ${url}`);
 
 if (process.env.NEXT_PUBLIC_SITE_DRAFT !== "false") problems.push("NEXT_PUBLIC_SITE_DRAFT bukan \"false\": situs masih mode draf (noindex, robots melarang semua).");

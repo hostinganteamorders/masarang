@@ -13,7 +13,7 @@ export const site = cmsValues("site", {
 
   name: "Yayasan Masarang",
   shortName: "Masarang",
-  /** Isi NEXT_PUBLIC_SITE_URL di lingkungan produksi (mis. https://masarangfoundation.org). */
+  /** Isi NEXT_PUBLIC_SITE_URL di lingkungan produksi (mis. https://www.masarangfoundation.org). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   email: { v: "info@masarangfoundation.org" } as Fact<string>,

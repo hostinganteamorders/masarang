@@ -348,8 +348,8 @@ export const collection = (id: string) => COLLECTIONS.find((c) => c.id === id);
 
 const MAX_SHORT = 300;
 const MAX_LONG = 2000;
-const IMG_OK = /^(\/(photos|uploads|partners|brand)\/[\w./-]+|https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/[\w./%-]+)$/;
-const PDF_OK = /^(\/(reports|uploads)\/[\w./-]+|https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/[\w./%-]+|https:\/\/[^\s"'<>]+)$/;
+const IMG_OK = /^(\/(photos|uploads|partners|brand)\/[\w./-]+|https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/[\w./%-]+|https:\/\/[\w-]+\.supabase\.co\/storage\/v1\/object\/public\/cms\/[\w./%-]+)$/;
+const PDF_OK = /^(\/(reports|uploads)\/[\w./-]+|https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/[\w./%-]+|https:\/\/[\w-]+\.supabase\.co\/storage\/v1\/object\/public\/cms\/[\w./%-]+|https:\/\/[^\s"'<>]+)$/;
 const URL_OK = /^(https?:\/\/[^\s"'<>]+|\/videos\/[\w./-]+)$/;
 
 /** Isian dengan pilihan yang bergantung pada isi draf (belum ada yang memakainya; disediakan agar editor tetap seragam). */

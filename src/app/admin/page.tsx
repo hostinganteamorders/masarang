@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/cms/auth";
 import { getLog, pending } from "@/cms/content";
-import { misconfigured, remote, blobReady } from "@/cms/store";
+import { misconfigured, remote } from "@/cms/store";
 import { PublishPanel } from "./PublishPanel";
 
 export const metadata = { title: "Beranda admin" };
@@ -16,15 +16,12 @@ export default async function Dashboard() {
       <h1>Beranda admin</h1>
       {misconfigured && (
         <p className="note bad">
-          Penyimpanan (Redis) belum dipasang di Vercel, jadi perubahan tidak bisa disimpan. Lihat panduan di README bagian
+          Penyimpanan (Supabase) belum dipasang di Vercel, jadi perubahan tidak bisa disimpan. Lihat panduan di README bagian
           &quot;Admin&quot;.
         </p>
       )}
       {!misconfigured && !remote && (
         <p className="note warn small">Mode lokal: data disimpan di folder .cms-data dan foto di public/uploads.</p>
-      )}
-      {remote && !blobReady && (
-        <p className="note warn small">Vercel Blob belum dipasang, jadi unggah foto belum bisa dipakai.</p>
       )}
 
       <section className="card" aria-labelledby="pub">

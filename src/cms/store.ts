@@ -1,40 +1,54 @@
 import "server-only";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { randomBytes } from "node:crypto";
 
 /**
- * Penyimpanan admin. Di Vercel: Redis (Upstash) lewat REST untuk dokumen JSON dan Vercel Blob untuk berkas.
+ * Penyimpanan admin. Di Vercel: Supabase (tabel `cms_docs` untuk dokumen JSON, Storage bucket `cms` untuk berkas),
+ * dipanggil lewat REST dengan kunci service role (hanya di server, tidak pernah ke peramban).
  * Tanpa itu (komputer sendiri): berkas di folder `.cms-data/` dan foto di `public/uploads/`.
- * Dokumen: "draft" (yang sedang diedit), "published" (yang dipakai build), "users", "log".
+ * Dokumen: "draft" (yang sedang diedit), "published" (yang dipakai build), "users", "log", "owner".
+ * Tabel dan bucket dibuat sekali lewat `supabase/setup.sql`.
  */
-const REDIS_URL = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-const REDIS_TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
+const SUPABASE_URL = (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+const BUCKET = "cms";
 
-export const remote = Boolean(REDIS_URL && REDIS_TOKEN);
-export const blobReady = Boolean(BLOB_TOKEN);
+export const remote = Boolean(SUPABASE_URL && SERVICE_KEY);
+/** Berkas (foto/PDF) disimpan di Supabase Storage bersama dokumen, jadi siap bila `remote`. */
+export const blobReady = remote;
 /** Di Vercel penyimpanan harus dipasang; berkas lokal tidak bisa ditulis di sana. */
 export const misconfigured = Boolean(process.env.VERCEL) && !remote;
 
 const DIR = path.join(process.cwd(), ".cms-data");
 
-async function redis<T>(...command: (string | number)[]): Promise<T> {
-  const res = await fetch(REDIS_URL!, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${REDIS_TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify(command),
+// Kunci lama (service_role) berbentuk JWT "eyJ..." dan dikirim juga sebagai Bearer. Kunci baru ("sb_secret_...") bukan JWT:
+// cukup dikirim lewat header apikey.
+const authHeaders = (): Record<string, string> =>
+  SERVICE_KEY.startsWith("eyJ") ? { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` } : { apikey: SERVICE_KEY };
+
+async function rest<T>(pathAndQuery: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${pathAndQuery}`, {
+    ...init,
+    headers: { ...authHeaders(), "Content-Type": "application/json", ...(init.headers as Record<string, string>) },
     cache: "no-store",
   });
-  const data = (await res.json()) as { result?: T; error?: string };
-  if (!res.ok || data.error) throw new Error(`Redis: ${data.error ?? res.status}`);
-  return data.result as T;
+  const text = await res.text();
+  if (!res.ok) {
+    let msg = text;
+    try {
+      msg = (JSON.parse(text) as { message?: string }).message ?? text;
+    } catch {}
+    throw new Error(`Supabase: ${msg || res.status}`);
+  }
+  return (text ? JSON.parse(text) : null) as T;
 }
 
 export async function readDoc<T>(name: string, fallback: T): Promise<T> {
   if (misconfigured) return fallback;
   if (remote) {
-    const text = await redis<string | null>("GET", `cms:${name}`);
-    return text ? (JSON.parse(text) as T) : fallback;
+    const rows = await rest<{ value: T }[]>(`cms_docs?name=eq.${encodeURIComponent(name)}&select=value`);
+    return rows.length ? rows[0].value : fallback;
   }
   try {
     return JSON.parse(await readFile(path.join(DIR, `${name}.json`), "utf8")) as T;
@@ -45,11 +59,15 @@ export async function readDoc<T>(name: string, fallback: T): Promise<T> {
 
 export async function writeDoc(name: string, value: unknown): Promise<void> {
   if (misconfigured) throw new Error("Penyimpanan belum dipasang di Vercel (lihat panduan admin di README).");
-  const text = JSON.stringify(value);
   if (remote) {
-    await redis("SET", `cms:${name}`, text);
+    await rest("cms_docs?on_conflict=name", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({ name, value, updated_at: new Date().toISOString() }),
+    });
     return;
   }
+  const text = JSON.stringify(value);
   await mkdir(DIR, { recursive: true });
   const file = path.join(DIR, `${name}.json`);
   await writeFile(`${file}.tmp`, text);
@@ -60,9 +78,7 @@ export async function writeDoc(name: string, value: unknown): Promise<void> {
 const memory = new Map<string, { n: number; until: number }>();
 export async function bump(key: string, windowSeconds: number): Promise<number> {
   if (remote) {
-    const n = await redis<number>("INCR", `cms:rl:${key}`);
-    if (n === 1) await redis("EXPIRE", `cms:rl:${key}`, windowSeconds);
-    return n;
+    return rest<number>("rpc/cms_bump", { method: "POST", body: JSON.stringify({ k: key, win: windowSeconds }) });
   }
   const now = Date.now();
   const entry = memory.get(key);
@@ -74,19 +90,28 @@ export async function bump(key: string, windowSeconds: number): Promise<number> 
   return entry.n;
 }
 export async function clearBump(key: string) {
-  if (remote) await redis("DEL", `cms:rl:${key}`);
+  if (remote) await rest(`cms_counters?key=eq.${encodeURIComponent(key)}`, { method: "DELETE" });
   else memory.delete(key);
 }
 
 /** Simpan berkas (foto atau PDF) dan kembalikan alamat publiknya. */
 export async function putFile(name: string, data: Buffer, contentType: string): Promise<string> {
   const safe = name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "berkas";
-  if (blobReady) {
-    const { put } = await import("@vercel/blob");
-    const blob = await put(`cms/${safe}`, data, { access: "public", addRandomSuffix: true, contentType });
-    return blob.url;
+  if (remote) {
+    const objectPath = `${randomBytes(6).toString("hex")}-${safe}`;
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${objectPath}`, {
+      method: "POST",
+      headers: { ...authHeaders(), "Content-Type": contentType, "x-upsert": "false" },
+      body: new Uint8Array(data),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`Supabase Storage: ${body || res.status} (bucket "${BUCKET}" sudah dibuat lewat supabase/setup.sql?)`);
+    }
+    return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${objectPath}`;
   }
-  if (process.env.VERCEL) throw new Error("Vercel Blob belum dipasang (lihat panduan admin di README).");
+  if (process.env.VERCEL) throw new Error("Supabase belum dipasang (lihat panduan admin di README).");
   const dir = path.join(process.cwd(), "public", "uploads");
   await mkdir(dir, { recursive: true });
   const unique = `${Date.now().toString(36)}-${safe}`;
