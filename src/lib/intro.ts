@@ -26,6 +26,8 @@ export function leaveIntro(): void {
  * Tidak berbuat apa-apa bila pengunjung memilih gerak dikurangi.
  */
 export function playIntro(options?: { restart?: boolean }): void {
+  // Di dalam bingkai (pratinjau admin) intro tidak diputar.
+  if (window.self !== window.top) return;
   const root = html();
   const running = root.classList.contains("intro-on");
   if (running && !options?.restart) return;

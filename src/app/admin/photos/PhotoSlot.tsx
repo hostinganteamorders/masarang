@@ -1,9 +1,13 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import type { PicData } from "@/cms/apply";
+import { PagePreview, type PreviewChange } from "../PagePreview";
 import { saveSlotAction } from "../photo-actions";
 import { LibraryPicker, thumb, UploadButton } from "./PhotoTools";
+
+/** Halaman yang dicoba untuk menemukan foto: yang tercantum dulu, lalu halaman lain yang memakai foto serupa. */
+const candidatePages = (where: string) => [...new Set([where === "/" ? "" : where, "/programs", "", "/about", "/programs/restoration", "/programs/conservation", "/programs/education"])];
 
 export function PhotoSlot({
   path,
@@ -11,6 +15,7 @@ export function PhotoSlot({
   where,
   original,
   current,
+  live,
   overridden,
 }: {
   path: string;
@@ -18,6 +23,8 @@ export function PhotoSlot({
   where: string;
   original: PicData;
   current: PicData;
+  /** Foto yang sekarang tampil di situs (terbit). */
+  live: PicData;
   overridden: boolean;
 }) {
   const [pic, setPic] = useState<PicData>(current);
@@ -25,6 +32,12 @@ export function PhotoSlot({
   const [showLib, setShowLib] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
+  const [preview, setPreview] = useState(false);
+  const pages = useMemo(() => candidatePages(where), [where]);
+  const changes = useMemo<PreviewChange[]>(
+    () => [{ kind: "img", key: path, from: [live.src, original.src, current.src], to: pic.src, focus: pic.focus }],
+    [path, live.src, original.src, current.src, pic.src, pic.focus],
+  );
   const dirty = JSON.stringify(pic) !== JSON.stringify(current) || false;
 
   const save = (value: PicData | null) =>
@@ -35,6 +48,7 @@ export function PhotoSlot({
     });
 
   return (
+    <>
     <section className="card" aria-label={label} style={{ marginBottom: 0 }}>
       <h3 style={{ margin: "0 0 0.25rem", fontSize: "1.05rem" }}>
         {label} {saved && <span className="badge">diganti</span>}
@@ -78,6 +92,9 @@ export function PhotoSlot({
 
       <div className="row" style={{ marginBottom: "0.5rem" }}>
         <UploadButton name={path.replace(/\./g, "-")} onDone={(u) => setPic((p) => ({ ...p, ...u, focus: undefined }))} />
+        <button type="button" className="btn small" onClick={() => setPreview(true)}>
+          Lihat di halaman
+        </button>
         <button type="button" className="btn small" onClick={() => setShowLib((s) => !s)} aria-expanded={showLib}>
           Pilih dari foto yang ada
         </button>
@@ -116,5 +133,11 @@ export function PhotoSlot({
         )}
       </div>
     </section>
+    {preview && (
+      <div className="drawer">
+        <PagePreview pages={pages} initialLang="id" changes={changes} focusKey={path} onClose={() => setPreview(false)} />
+      </div>
+    )}
+    </>
   );
 }

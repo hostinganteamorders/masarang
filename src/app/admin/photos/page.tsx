@@ -1,5 +1,5 @@
 import { requireUser } from "@/cms/auth";
-import { getDraft } from "@/cms/content";
+import { getDraft, getPublished } from "@/cms/content";
 import { library, slotList } from "@/cms/photo-slots";
 import { GalleryEditor } from "./GalleryEditor";
 import { LibraryProvider } from "./PhotoTools";
@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PhotosPage() {
   await requireUser();
-  const draft = await getDraft();
+  const [draft, published] = await Promise.all([getDraft(), getPublished()]);
   const { singles, galleries } = slotList();
   const lib = library();
   return (
@@ -31,6 +31,7 @@ export default async function PhotosPage() {
             where={s.where}
             original={s.original}
             current={draft.photos[s.path] ?? s.original}
+            live={published.photos[s.path] ?? s.original}
             overridden={s.path in draft.photos}
           />
         ))}

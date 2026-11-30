@@ -284,6 +284,11 @@ Salin `.env.example` menjadi `.env.local` (lokal) atau isi di pengaturan hosting
 | `SUPABASE_SERVICE_ROLE_KEY` | Kunci rahasia Supabase (`sb_secret_...` atau `service_role`). Hanya di server; jangan dibagikan. |
 | `VERCEL_DEPLOY_HOOK_URL` | Alamat hook yang dipicu tombol Terbitkan agar situs dibangun ulang. |
 
+**Pratinjau.** Di Admin > Teks, tombol *Lihat di halaman* di tiap kolom (dan di Admin > Foto) membuka halaman situs yang
+sebenarnya di panel samping. Teks atau foto yang sedang diubah (belum disimpan) ditempelkan ke halaman itu dan diberi bingkai
+oranye; bila tidak ketemu di halaman pertama, halaman lain dicari otomatis. Ini hanya tampilan di browser: tidak ada yang
+disimpan atau diterbitkan. Terbatas pada teks dan foto tunggal; daftar data, video, dan angka dilihat setelah Terbitkan.
+
 **Unggah video.** Di Admin > Video & tautan (video Aping) dan Admin > Data > Video drone, tombol *Unggah video* mengirim
 berkas .mp4/.webm (maks. 50 MB, batas paket gratis Supabase) langsung dari browser ke bucket `media` lewat alamat
 bertanda tangan yang dibuat server setelah admin masuk. Bucket `media` dibuat oleh bagian 6 di `supabase/setup.sql`

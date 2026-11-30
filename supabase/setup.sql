@@ -56,3 +56,10 @@ on conflict (id) do update
   set public = true,
       file_size_limit = 52428800,
       allowed_mime_types = array['video/mp4','video/webm'];
+
+-- 7. Izin untuk role server (service_role). Proyek Supabase baru tidak lagi memberi izin otomatis pada tabel buatan SQL,
+--    sehingga tanpa ini muncul galat "permission denied for table cms_docs". Kunci publik (anon) tetap tidak punya izin.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.cms_docs to service_role;
+grant select, insert, update, delete on table public.cms_counters to service_role;
+grant execute on function public.cms_bump(text, integer) to service_role;

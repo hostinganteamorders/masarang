@@ -30,7 +30,7 @@ const kanit = localFont({
  * Sebelum cat pertama: tentukan apakah intro diputar. Beranda: salam pembuka sekali per sesi. Menu di navbar:
  * intro menu setiap kali dibuka. Tidak diputar bila gerak dikurangi.
  */
-const INTRO_SCRIPT = `try{var h=document.documentElement,p=location.pathname.replace(/^\\/(en|id)(?=\\/|$)/,"").replace(/\\/+$/,"");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){if(p===""){if(!sessionStorage.getItem("masarang-intro")){h.classList.add("intro-on");sessionStorage.setItem("masarang-intro","1")}}else if(${JSON.stringify(Object.keys(MENU_INTRO))}.indexOf(p)>-1){h.classList.add("intro-on")}}}catch(e){}`;
+const INTRO_SCRIPT = `try{if(self!==top)throw 0;var h=document.documentElement,p=location.pathname.replace(/^\\/(en|id)(?=\\/|$)/,"").replace(/\\/+$/,"");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){if(p===""){if(!sessionStorage.getItem("masarang-intro")){h.classList.add("intro-on");sessionStorage.setItem("masarang-intro","1")}}else if(${JSON.stringify(Object.keys(MENU_INTRO))}.indexOf(p)>-1){h.classList.add("intro-on")}}}catch(e){}`;
 
 export const dynamicParams = false;
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/cms/auth";
-import { getDraft } from "@/cms/content";
+import { getDraft, getPublished } from "@/cms/content";
 import { defaultsFor, scopeById } from "@/cms/scopes";
 import { flatten } from "@/cms/walk";
 import { TextForm, type Field } from "./TextForm";
@@ -19,14 +19,14 @@ export default async function TextScopePage({ params }: { params: Promise<{ scop
   const meta = scopeById(scope);
   const base = defaultsFor(scope);
   if (!meta || !base) notFound();
-  const draft = await getDraft();
+  const [draft, published] = await Promise.all([getDraft(), getPublished()]);
 
   const en = flatten(base.en);
   const id = new Map(flatten(base.id).map((l) => [l.path, l.value]));
   const fields: Field[] = en.map(({ path, value }) => ({
     path,
-    en: { original: value, value: draft.text[`${scope}.en.${path}`] ?? value },
-    id: { original: id.get(path) ?? "", value: draft.text[`${scope}.id.${path}`] ?? id.get(path) ?? "" },
+    en: { original: value, value: draft.text[`${scope}.en.${path}`] ?? value, live: published.text[`${scope}.en.${path}`] ?? value },
+    id: { original: id.get(path) ?? "", value: draft.text[`${scope}.id.${path}`] ?? id.get(path) ?? "", live: published.text[`${scope}.id.${path}`] ?? id.get(path) ?? "" },
   }));
 
   return (
@@ -49,7 +49,7 @@ export default async function TextScopePage({ params }: { params: Promise<{ scop
           </>
         )}
       </p>
-      <TextForm scope={scope} fields={fields} />
+      <TextForm scope={scope} fields={fields} pages={[...meta.pages]} />
     </>
   );
 }
