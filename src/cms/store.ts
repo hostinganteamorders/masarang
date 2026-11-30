@@ -13,6 +13,7 @@ import { randomBytes } from "node:crypto";
 const SUPABASE_URL = (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
 const BUCKET = "cms";
+const MEDIA_BUCKET = "media";
 
 export const remote = Boolean(SUPABASE_URL && SERVICE_KEY);
 /** Berkas (foto/PDF) disimpan di Supabase Storage bersama dokumen, jadi siap bila `remote`. */
@@ -117,4 +118,26 @@ export async function putFile(name: string, data: Buffer, contentType: string): 
   const unique = `${Date.now().toString(36)}-${safe}`;
   await writeFile(path.join(dir, unique), data);
   return `/uploads/${unique}`;
+}
+
+/**
+ * Video terlalu besar untuk dikirim lewat server Vercel (batas sekitar 4 MB), jadi browser mengunggah langsung ke
+ * Supabase Storage lewat alamat bertanda tangan sekali pakai. Server hanya membuat alamat itu setelah admin masuk.
+ */
+export async function signVideoUpload(fileName: string, ext: "mp4" | "webm"): Promise<{ uploadUrl: string; publicUrl: string }> {
+  if (!remote) throw new Error("Unggah video memerlukan Supabase (tidak tersedia di mode lokal). Tempel alamat video saja.");
+  const base = fileName.toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "video";
+  const objectPath = `${randomBytes(6).toString("hex")}-${base}.${ext}`;
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/upload/sign/${MEDIA_BUCKET}/${objectPath}`, {
+    method: "POST",
+    headers: { ...authHeaders(), "Content-Type": "application/json", "x-upsert": "false" },
+    body: "{}",
+    cache: "no-store",
+  });
+  const body = (await res.json().catch(() => ({}))) as { url?: string; message?: string };
+  if (!res.ok || !body.url) {
+    throw new Error(`Supabase Storage: ${body.message ?? res.status} (bucket "${MEDIA_BUCKET}" sudah dibuat? Jalankan bagian video di supabase/setup.sql.)`);
+  }
+  const uploadUrl = body.url.startsWith("http") ? body.url : `${SUPABASE_URL}/storage/v1${body.url}`;
+  return { uploadUrl, publicUrl: `${SUPABASE_URL}/storage/v1/object/public/${MEDIA_BUCKET}/${objectPath}` };
 }

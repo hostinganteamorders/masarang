@@ -48,3 +48,11 @@ on conflict (id) do update
   set public = true,
       file_size_limit = 5242880,
       allowed_mime_types = array['image/jpeg','image/png','image/webp','image/avif','image/gif','application/pdf'];
+
+-- 6. Tempat video unggahan (langsung dari browser admin). Publik untuk dibaca; maksimal 50 MB per berkas (batas paket gratis).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('media', 'media', true, 52428800, array['video/mp4','video/webm'])
+on conflict (id) do update
+  set public = true,
+      file_size_limit = 52428800,
+      allowed_mime_types = array['video/mp4','video/webm'];

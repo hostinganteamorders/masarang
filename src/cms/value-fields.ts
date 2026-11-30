@@ -14,6 +14,8 @@ export type ValueField = {
   section?: string;
   help?: string;
   kind: "url" | "text" | "bool" | "number";
+  /** Tampilkan tombol unggah video (langsung ke Supabase). */
+  upload?: "video";
   /** Kunci lengkap penanda contoh (ph) milik nilai ini; tampil sebagai kotak centang "Masih contoh". */
   clearPh?: string;
 };
@@ -26,7 +28,7 @@ const BASE_GROUPS: ValueGroup[] = [
     title: "Video & tautan luar",
     intro: "Tempel alamat lengkap (https://…). Kosong = kotak penanda tempat tampil di situs.",
     fields: [
-      { id: "aping", scope: "media.apingVideo", path: "url", kind: "url", label: "Video Aping (Beranda dan Tentang Kami)", help: "Alamat YouTube atau Vimeo (biasa maupun embed), atau berkas video .mp4. Video besar sebaiknya diunggah dulu ke YouTube atau Vimeo, lalu alamatnya ditempel di sini." },
+      { id: "aping", scope: "media.apingVideo", path: "url", kind: "url", upload: "video", label: "Video Aping (Beranda dan Tentang Kami)", help: "Tempel alamat YouTube atau Vimeo, atau tekan Unggah video untuk memakai berkas .mp4/.webm sendiri (maks. 50 MB; kompres ke 720p dulu)." },
       { id: "tms", scope: "media.tms", path: "url", kind: "url", label: "Situs TMS (usaha gula aren petani)" },
       { id: "edutour", scope: "media.edutourCatalog", path: "url", kind: "url", label: "Katalog karya EduTour" },
     ],
@@ -115,6 +117,7 @@ export function toViews(group: ValueGroup, values: Record<string, unknown>) {
     help: f.help,
     section: f.section,
     kind: f.kind,
+    upload: f.upload,
     original: defaultValue(f),
     value: (values[fieldKey(f)] as Val) ?? defaultValue(f),
     ph: f.clearPh ? { value: ((values[f.clearPh] as Val) ?? defaultAt(f.clearPh)) === true, original: defaultAt(f.clearPh) === true } : undefined,

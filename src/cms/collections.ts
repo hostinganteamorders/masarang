@@ -32,6 +32,8 @@ export type FieldDef = {
   help?: string;
   /** Isian ini hanya tampil bila isian lain bernilai tertentu. */
   showIf?: { key: string; value: string };
+  /** Tampilkan tombol unggah video (langsung ke Supabase). */
+  upload?: "video";
   /** Sisi terpanjang gambar yang diunggah (piksel) setelah dikecilkan di browser. */
   maxSide?: number;
 };
@@ -308,7 +310,7 @@ export const COLLECTIONS: CollectionDef[] = [
     id: "droneVideos",
     listName: "droneVideos",
     title: "Video drone monitoring (halaman Restorasi)",
-    intro: "Video penerbangan drone yang bisa dibandingkan berdampingan. Isi bulan, alamat video, dan gambar sampul. Video harus berkas langsung (.mp4): alamat https://… atau berkas di folder public/videos (mis. /videos/drone-2026-01.mp4). Video 4K sebaiknya dikompres dulu ke 720p.",
+    intro: "Video penerbangan drone yang bisa dibandingkan berdampingan. Isi bulan, alamat video, dan gambar sampul. Video harus berkas langsung (.mp4). Unggah dari sini (maks. 50 MB) atau tempel alamat https://…. Video 4K sebaiknya dikompres dulu ke 720p.",
     titleKey: "date",
     addLabel: "Tambah video",
     maxItems: 60,
@@ -317,7 +319,7 @@ export const COLLECTIONS: CollectionDef[] = [
     idFrom: (i) => `drone-${str(i.date)}`,
     fields: [
       { key: "date", label: "Bulan pengambilan (tttt-bb, mis. 2026-01)", type: "month", required: true },
-      { key: "video", label: "Alamat video (.mp4)", type: "url", required: true, help: "https://… atau /videos/nama-berkas.mp4" },
+      { key: "video", label: "Video (.mp4)", type: "url", upload: "video", required: true, help: "Tekan Unggah video (maks. 50 MB; kompres ke 720p dulu) atau tempel alamat https://… berkas .mp4." },
       { key: "poster", label: "Gambar sampul (JPEG, boleh kosong)", type: "image", maxSide: 1600 },
       { key: "note", label: "Catatan singkat (boleh kosong)", type: "text", l10n: true, max: 120 },
     ],

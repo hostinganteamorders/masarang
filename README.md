@@ -284,6 +284,11 @@ Salin `.env.example` menjadi `.env.local` (lokal) atau isi di pengaturan hosting
 | `SUPABASE_SERVICE_ROLE_KEY` | Kunci rahasia Supabase (`sb_secret_...` atau `service_role`). Hanya di server; jangan dibagikan. |
 | `VERCEL_DEPLOY_HOOK_URL` | Alamat hook yang dipicu tombol Terbitkan agar situs dibangun ulang. |
 
+**Unggah video.** Di Admin > Video & tautan (video Aping) dan Admin > Data > Video drone, tombol *Unggah video* mengirim
+berkas .mp4/.webm (maks. 50 MB, batas paket gratis Supabase) langsung dari browser ke bucket `media` lewat alamat
+bertanda tangan yang dibuat server setelah admin masuk. Bucket `media` dibuat oleh bagian 6 di `supabase/setup.sql`
+(jalankan ulang berkas itu bila proyek dibuat sebelum bagian ini ada). Di mode lokal tombol ini menolak; tempel alamat saja.
+
 ## Peluncuran
 
 `src/proxy.ts` (pengalih bahasa) membutuhkan runtime server, jadi situs ini **tidak** bisa memakai `output: "export"`.

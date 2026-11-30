@@ -3,6 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import type { FieldDef } from "@/cms/collections";
 import type { ListView } from "../../data-types";
+import { VideoUpload } from "../../VideoUpload";
 import { restoreListAction, saveListAction, uploadAssetAction } from "../../list-actions";
 
 type Item = Record<string, unknown> & { __k: string };
@@ -126,7 +127,7 @@ function Field({ f, item, i, onSet }: { f: FieldDef; item: Item; i: number; onSe
       );
     if (f.type === "pdf" || f.type === "image")
       return <FileField f={f} value={typeof v === "string" ? v : ""} onChange={(x) => onSet(path, x)} hint={`butir ${i + 1}`} />;
-    return (
+    const input = (
       <input
         id={domId}
         aria-label={aria}
@@ -136,6 +137,14 @@ function Field({ f, item, i, onSet }: { f: FieldDef; item: Item; i: number; onSe
         onChange={(e) => onSet(path, f.type === "number" ? (e.target.value === "" ? (f.nullable ? null : "") : e.target.value) : e.target.value)}
       />
     );
+    if (f.upload === "video")
+      return (
+        <>
+          {input}
+          <VideoUpload label={`${label}, butir ${i + 1}`} onDone={(url) => onSet(path, url)} />
+        </>
+      );
+    return input;
   };
   if (f.l10n) {
     return (

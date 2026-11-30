@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { saveValuesAction } from "./actions";
+import { VideoUpload } from "./VideoUpload";
 
 export type ValueView = {
   id: string;
@@ -9,6 +10,7 @@ export type ValueView = {
   help?: string;
   section?: string;
   kind: "url" | "text" | "bool" | "number";
+  upload?: "video";
   value: string | number | boolean | undefined;
   original: string | number | boolean | undefined;
   /** Ada bila angka ini bisa ditandai "masih contoh". */
@@ -57,6 +59,7 @@ export function ValuesForm({ groupId, fields }: { groupId: string; fields: Value
               />
             </>
           )}
+          {f.upload === "video" && <VideoUpload label={f.label} onDone={(url) => setVals((v) => ({ ...v, [f.id]: url }))} />}
           {f.help && <span className="muted small">{f.help}</span>}
           {f.ph && (
             <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontWeight: 400, marginTop: "0.25rem" }}>
