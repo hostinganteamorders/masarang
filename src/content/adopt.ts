@@ -42,8 +42,8 @@ const en = {
     translocated: "Moved to other centres",
     ambassador: "Ambassador animal",
     ambassadorExample: "Example choice, to be confirmed by the team",
-    cta: "Sponsor {name}",
-    ctaNote: "Your gift supports every animal in the {category} category.",
+    cta: "Adopt {name}",
+    ctaNote: "An adoption supports every animal in the {category} category.",
     mailSubject: "Sponsor {name}, ambassador of {category}",
     mailBody: "Hello, I would like to sponsor {name}, the ambassador of the {category} category at Tasikoki. Please tell me how to proceed.",
     noPhoto: "Photo to come",
@@ -86,23 +86,9 @@ const en = {
     summary: "{n} species shown, {total} animals",
   },
   how: {
-    title: "How sponsoring works",
-    steps: [
-      {
-        title: "Choose a category",
-        body: "Pick the category you want to support. Its ambassador animal stands for every animal in that group.",
-      },
-      {
-        title: "Send your gift",
-        body: "Give by bank transfer. Start from {amount} a month, or cover more of the monthly cost. Write the category in the transfer note.",
-      },
-      {
-        title: "We report back",
-        body: "Tell us which category your gift is for and we will report on its care directly to you.",
-      },
-    ],
-    cta: "Bank details",
-    formCta: "Fill in the adoption plan form",
+    title: "Adopt one of these animals",
+    body: "A symbolic adoption pays for the food, veterinary care and enrichment of the animal you choose and the others at Tasikoki. Packages start at {price} a month.",
+    cta: "Adopt an animal",
   },
 };
 
@@ -147,8 +133,8 @@ const id: typeof en = {
     translocated: "Dipindahkan ke pusat lain",
     ambassador: "Satwa duta",
     ambassadorExample: "Pilihan contoh, menunggu persetujuan tim",
-    cta: "Dukung {name}",
-    ctaNote: "Donasi Anda membantu seluruh satwa dalam kategori {category}.",
+    cta: "Adopsi {name}",
+    ctaNote: "Adopsi membantu seluruh satwa dalam kategori {category}.",
     mailSubject: "Dukung {name}, duta kategori {category}",
     mailBody: "Halo, saya ingin mendukung {name}, satwa duta kategori {category} di Tasikoki. Mohon beri tahu langkah selanjutnya.",
     noPhoto: "Foto menyusul",
@@ -191,23 +177,9 @@ const id: typeof en = {
     summary: "{n} jenis ditampilkan, {total} satwa",
   },
   how: {
-    title: "Cara kerja dukungan",
-    steps: [
-      {
-        title: "Pilih kategori",
-        body: "Pilih kategori yang ingin Anda dukung. Satwa dutanya mewakili seluruh satwa di kelompok itu.",
-      },
-      {
-        title: "Kirim donasi",
-        body: "Beri lewat transfer bank. Mulai {amount} per bulan, atau tanggung lebih banyak biaya bulanannya. Tulis nama kategori pada catatan transfer.",
-      },
-      {
-        title: "Kami melapor",
-        body: "Sampaikan kategori pilihan Anda, dan kami akan melaporkan perawatannya langsung kepada Anda.",
-      },
-    ],
-    cta: "Rincian rekening",
-    formCta: "Isi formulir rencana adopsi",
+    title: "Adopsi salah satu satwa ini",
+    body: "Adopsi simbolis membiayai pakan, perawatan dokter hewan, dan pengayaan bagi satwa pilihan Anda serta satwa lain di Tasikoki. Paket mulai {price} per bulan.",
+    cta: "Adopsi satwa",
   },
 };
 

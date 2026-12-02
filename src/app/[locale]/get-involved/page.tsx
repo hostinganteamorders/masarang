@@ -19,7 +19,7 @@ export default async function GetInvolvedPage({ params }: PageProps<"/[locale]/g
   const locale = await resolveLocale(params);
   const t = involvedCopy[locale];
   const ways = [
-    { key: "adopt", href: "/programs/conservation/adopt", tone: "var(--conservation)", ...t.ways.adopt },
+    { key: "adopt", href: "/get-involved/adopt", tone: "var(--conservation)", ...t.ways.adopt },
     { key: "donate", href: "/support", tone: "var(--restoration)", ...t.ways.donate },
     { key: "partner", href: "/get-involved/partner", tone: "var(--education)", ...t.ways.partner },
     { key: "volunteer", href: "/get-involved/volunteer", tone: "var(--restoration)", ...t.ways.volunteer },

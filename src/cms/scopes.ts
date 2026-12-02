@@ -2,6 +2,7 @@ import "server-only";
 import { defaults } from "./apply";
 import "@/content/about";
 import "@/content/adopt";
+import "@/content/adoptplan";
 import "@/content/common";
 import "@/content/hillside";
 import "@/content/home";
@@ -26,6 +27,7 @@ export const TEXT_SCOPES = [
   { id: "hillside", label: "Slider lereng pulih", page: "/programs/restoration", pages: ["/programs/restoration"] as string[] },
   { id: "siteviews", label: "Satelit dan 360° (halaman Restorasi)", page: "/programs/restoration", pages: ["/programs/restoration"] as string[] },
   { id: "adopt", label: "Adopsi satwa", page: "/programs/conservation/adopt", pages: ["/programs/conservation/adopt", "/programs/conservation"] as string[] },
+  { id: "adoptplan", label: "Halaman Adopsi Satwa: Sahabat Satwa Tasikoki (paket dan harga)", page: "/get-involved/adopt", pages: ["/get-involved/adopt"] as string[] },
   { id: "updates", label: "Updates dan Quarterly Report", page: "/updates", pages: ["/updates"] as string[] },
   { id: "involved", label: "Terlibat (Get involved, mitra, relawan)", page: "/get-involved", pages: ["/get-involved", "/get-involved/partner", "/get-involved/volunteer"] as string[] },
   { id: "support", label: "Dukung kami (donasi)", page: "/support", pages: ["/support", "/support/merchandise"] as string[] },

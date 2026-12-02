@@ -220,5 +220,5 @@ export const giving: GivingOption[] = cmsList<GivingOption>("giving", [
   },
 ]);
 
-/** Sponsor minimum per bulan (Rp). */
-export const sponsorFrom = { v: 150_000, ph: true };
+/** Adopsi satwa mulai dari (Rp per bulan): paket Rimba reptil, Rp950.000 untuk 12 bulan. */
+export const sponsorFrom = { v: 79_000, ph: false };

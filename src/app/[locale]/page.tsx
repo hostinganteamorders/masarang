@@ -289,7 +289,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <LinkCards
             items={[
               { id: "donate", ...t.support.cards.donate, href: localePath(locale, "/support") },
-              { id: "adopt", ...t.support.cards.adopt, href: localePath(locale, "/programs/conservation/adopt") },
+              { id: "adopt", ...t.support.cards.adopt, href: localePath(locale, "/get-involved/adopt") },
               { id: "merch", ...t.support.cards.merch, href: localePath(locale, "/support/merchandise") },
               { id: "join", ...t.support.cards.join, href: localePath(locale, "/get-involved") },
             ]}

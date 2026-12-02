@@ -13,9 +13,9 @@ const en = {
   },
   ways: { title: "Choose what your gift pays for" },
   sponsor: {
-    title: "Sponsor an animal",
-    body: "Pick an animal category and give from {amount} a month. Its ambassador animal speaks for every animal in that group.",
-    cta: "See the animals",
+    title: "Adopt an animal",
+    body: "Adopt a siamang, sun bear, bird or reptile at Tasikoki from {amount} a month. Your gift feeds and cares for your animal and the others at the centre.",
+    cta: "Adopt an animal",
   },
   bank: {
     title: "Give by bank transfer",
@@ -77,9 +77,9 @@ const id: typeof en = {
   },
   ways: { title: "Tentukan ke mana donasi Anda disalurkan" },
   sponsor: {
-    title: "Dukung satwa kami",
-    body: "Pilih satu kategori satwa dan berikan donasi mulai {amount} per bulan. Satwa dutanya mewakili seluruh satwa dalam kelompok itu.",
-    cta: "Lihat satwanya",
+    title: "Adopsi satwa",
+    body: "Adopsi siamang, beruang madu, burung, atau reptil di Tasikoki mulai {amount} per bulan. Donasi Anda membiayai pakan dan perawatan satwa pilihan Anda serta satwa lain di pusat rehabilitasi.",
+    cta: "Adopsi satwa",
   },
   bank: {
     title: "Donasi lewat transfer bank",

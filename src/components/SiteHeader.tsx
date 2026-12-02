@@ -41,7 +41,7 @@ const ITEMS: Item[] = [
     key: "involved",
     path: "/get-involved",
     children: [
-      { key: "involvedAdopt", path: "/programs/conservation/adopt" },
+      { key: "involvedAdopt", path: "/get-involved/adopt" },
       {
         key: "involvedSupport",
         children: [
@@ -71,9 +71,9 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: Common["nav"]
   /** Induk menu aktif bila halaman ada di bawahnya. */
   const isActiveItem = (item: Item) =>
     item.key === "programs"
-      ? pathname.startsWith(`${localePath(locale, "/programs")}`) && !isActive("/programs/conservation/adopt")
+      ? pathname.startsWith(`${localePath(locale, "/programs")}`)
       : item.key === "involved"
-        ? isActive("/get-involved") || isActive("/programs/conservation/adopt") || isActive("/support")
+        ? isActive("/get-involved") || isActive("/support")
         : isActive(item.path);
 
   // Menutup dropdown: pindah halaman, Esc, klik di luar.

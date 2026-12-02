@@ -10,7 +10,8 @@ export const oldPaths: [from: string, to: string][] = [
   ["/team", "/about/team"],
   ["/programs/temboan", "/programs/restoration"],
   ["/programs/tasikoki", "/programs/conservation"],
-  ["/adopt", "/programs/conservation/adopt"],
+  ["/adopt", "/get-involved/adopt"],
+  ["/ikut-terlibat/adopsi", "/get-involved/adopt"],
 
   // Nama halaman yang lazim dipakai situs sebelumnya
   ["/home", "/"],
@@ -39,7 +40,7 @@ export const oldPaths: [from: string, to: string][] = [
   ["/sea-turtle", "/programs/conservation"],
   ["/education", "/programs/education"],
   ["/titik-tumbuh", "/programs/education"],
-  ["/adopt-an-animal", "/programs/conservation/adopt"],
+  ["/adopt-an-animal", "/get-involved/adopt"],
   ["/volunteer", "/get-involved/volunteer"],
   ["/volunteers", "/get-involved/volunteer"],
   ["/join-us", "/get-involved/volunteer"],

@@ -1,0 +1,245 @@
+/* Halaman Adopsi Satwa: kartu satwa, tabel harga, daftar manfaat paket. */
+.group {
+  --c: var(--fg);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.group[data-group="primates"] { --c: var(--education-ink); }
+.group[data-group="sunbears"] { --c: var(--neutral-dark); }
+.group[data-group="birds"] { --c: var(--conservation-ink); }
+.group[data-group="reptiles"] { --c: var(--restoration-ink); }
+
+.groupTitle {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--c);
+  color: var(--c);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+.animals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.animal {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  color: var(--dark);
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--soft);
+  color: var(--muted-on-light);
+  font-size: 0.95rem;
+}
+
+.photo > figure,
+.photo > div {
+  width: 100%;
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.species {
+  margin: 0;
+  color: var(--muted-on-light);
+}
+
+.latin {
+  font-style: italic;
+}
+
+.facts {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.facts dt {
+  color: var(--muted-on-light);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tag {
+  justify-self: start;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-size: 0.85rem;
+}
+
+.price {
+  margin: 0.75rem 0 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.note {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+}
+
+/* Tabel harga */
+.tableWrap {
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  background: var(--white);
+  color: var(--dark);
+}
+
+.table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.table th,
+.table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--fg);
+  vertical-align: bottom;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.best {
+  background: color-mix(in srgb, var(--conservation) 28%, var(--white));
+}
+
+.badge {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--on-fill);
+}
+
+.sub {
+  display: block;
+  color: var(--muted-on-light);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.na {
+  color: var(--muted-on-light);
+}
+
+/* Yang diterima per paket */
+.pkgs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pkg {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--restoration-ink);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  color: var(--dark);
+}
+
+.pkg[data-best] {
+  border-top-color: var(--conservation);
+  box-shadow: 0 0 0 2px var(--conservation);
+}
+
+.pkg h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.pkg ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 62rem) {
+  .pkgs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .pkgs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

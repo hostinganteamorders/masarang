@@ -61,6 +61,7 @@ export const publicPaths = [
   "/programs/conservation/adopt",
   "/programs/education",
   "/get-involved",
+  "/get-involved/adopt",
   "/get-involved/partner",
   "/get-involved/volunteer",
   "/updates",

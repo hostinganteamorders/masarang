@@ -57,7 +57,6 @@ export function VideoSlot({
           </div>
         )}
       </div>
-      <figcaption className={s.caption}>{title}</figcaption>
     </figure>
   );
 }

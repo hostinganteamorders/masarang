@@ -133,7 +133,7 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
             </p>
             <p style={{ fontSize: "1.1rem" }}>
               {t.tasikoki.adoptLead}{" "}
-              <Link href={localePath(locale, "/programs/conservation/adopt")} className="btn btn--ghost">
+              <Link href={localePath(locale, "/get-involved/adopt")} className="btn btn--ghost">
                 {t.tasikoki.adoptCta}
               </Link>
             </p>
@@ -271,7 +271,7 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
         body={fillNode(supportCopy[locale].sponsor.body, {
           amount: <Ph on={sponsorFrom.ph}>{idrAuto(sponsorFrom.v, locale)}</Ph>,
         })}
-        href={localePath(locale, "/programs/conservation/adopt")}
+        href={localePath(locale, "/get-involved/adopt")}
         cta={t.give.cta}
       />
 

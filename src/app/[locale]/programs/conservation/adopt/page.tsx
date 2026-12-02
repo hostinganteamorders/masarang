@@ -3,23 +3,19 @@ import Link from "next/link";
 import { CategoryCards } from "@/components/CategoryCards";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
-import { Ph } from "@/components/Ph";
 import { SectionHead } from "@/components/SectionHead";
 import { PopulationChart } from "@/components/PopulationChart";
 import { SpeciesList } from "@/components/SpeciesList";
 import { StatRow } from "@/components/StatRow";
 import { YearTables } from "@/components/YearTables";
-import { Steps } from "@/components/Steps";
 import { adoptCopy } from "@/content/adopt";
 import { common } from "@/content/common";
 import { sponsorFrom } from "@/data/organisation";
-import { site } from "@/data/site";
 import { photos } from "@/data/photos";
 import { catOrder, wildTotals, wildlifeAsOf } from "@/data/wildlife";
-import { fill, idrAuto, monthYear, num } from "@/lib/format";
+import { fill, idr, monthYear, num } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
-import { fillNode } from "@/lib/node";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/programs/conservation/adopt">): Promise<Metadata> {
@@ -32,11 +28,6 @@ export default async function AdoptPage({ params }: PageProps<"/[locale]/program
   const a = adoptCopy[locale];
 
   const names = Object.fromEntries(catOrder.map((c) => [c, a.cats[c].name])) as Record<(typeof catOrder)[number], string>;
-  const amount = <Ph on={sponsorFrom.ph}>{idrAuto(sponsorFrom.v, locale)}</Ph>;
-  const steps = a.how.steps.map((step) => ({
-    title: step.title,
-    body: fillNode(step.body, { amount }),
-  }));
 
   return (
     <>
@@ -102,21 +93,18 @@ export default async function AdoptPage({ params }: PageProps<"/[locale]/program
         </div>
       </section>
 
-      {/* Cara kerja sponsor */}
+      {/* Ajakan mengadopsi */}
       <section className="section on-dark" aria-labelledby="how-title">
         <div className="container">
-          <SectionHead id="how-title" title={a.how.title} />
-          <Steps steps={steps} />
-          <p style={{ marginTop: "2.25rem", display: "flex", flexWrap: "wrap", gap: "0.75rem 1rem" }}>
-            {site.adoptionForm ? (
-              <a href={site.adoptionForm} className="btn" target="_blank" rel="noopener noreferrer">
-                {a.how.formCta}
-              </a>
-            ) : null}
-            <Link href={`${localePath(locale, "/support")}#bank`} className={site.adoptionForm ? "btn btn--ghost" : "btn"}>
+          <div style={{ display: "grid", gap: "1.25rem", justifyItems: "start", maxWidth: "46rem" }}>
+            <h2 id="how-title" className="title-md">
+              {a.how.title}
+            </h2>
+            <p className="lede">{fill(a.how.body, { price: idr(sponsorFrom.v, locale) })}</p>
+            <Link href={localePath(locale, "/get-involved/adopt")} className="btn">
               {a.how.cta}
             </Link>
-          </p>
+          </div>
         </div>
       </section>
 

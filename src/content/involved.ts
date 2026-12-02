@@ -15,8 +15,8 @@ const en = {
     title: "Four ways to take part",
     adopt: {
       title: "Adopt an animal",
-      body: "Sponsor the care of an animal category at Tasikoki and meet its ambassador animal.",
-      cta: "See the animals",
+      body: "Be a friend to a rescued animal. Adopt one of the animals at Tasikoki and follow its care.",
+      cta: "Adopt an animal",
     },
     donate: {
       title: "Donate",
@@ -103,8 +103,8 @@ const id: typeof en = {
     title: "Empat cara untuk ikut serta",
     adopt: {
       title: "Adopsi satwa",
-      body: "Dukung perawatan satu kategori satwa di Tasikoki dan kenali satwa dutanya.",
-      cta: "Lihat satwanya",
+      body: "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi salah satu satwa di Tasikoki dan ikuti perawatannya.",
+      cta: "Adopsi satwa",
     },
     donate: {
       title: "Donasi",
