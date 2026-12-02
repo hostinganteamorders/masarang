@@ -39,6 +39,7 @@ const BASE_GROUPS: ValueGroup[] = [
     fields: [
       { id: "draft", scope: "site", path: "draft", kind: "bool", label: "Mode draf", help: "Dicentang: banner draf tampil, penanda contoh bergaris titik-titik, dan mesin pencari diminta tidak mengindeks. Hilangkan centang saat situs siap tayang." },
       { id: "email", scope: "site", path: "email.v", kind: "text", label: "Email yayasan", clearPh: "site.email.ph" },
+      { id: "adoptform", scope: "site", path: "adoptionForm", kind: "url", label: "Formulir rencana adopsi satwa (Google Form)", help: "Tombol Sponsor di halaman Adopsi Satwa membuka alamat ini. Kosongkan untuk memakai email siap pakai." },
       { id: "whatsapp", scope: "site", path: "whatsapp.v", kind: "text", label: "Nomor WhatsApp (bukti transfer)", help: "Format internasional tanpa tanda +, mis. 6281234567890. Selama masih contoh, tombol WhatsApp tidak aktif.", clearPh: "site.whatsapp.ph" },
       { id: "svLat", scope: "siteviews.lat", path: "v", kind: "number", label: "Lokasi satelit dan 360°: lintang (mis. 1.0434)", section: "Lokasi tampilan satelit", help: "Titik tengah peta satelit di halaman Restorasi. Lintang utara bernilai positif.", clearPh: "siteviews.lat.ph" },
       { id: "svLon", scope: "siteviews.lon", path: "v", kind: "number", label: "Lokasi satelit dan 360°: bujur (mis. 124.9225)", section: "Lokasi tampilan satelit", clearPh: "siteviews.lon.ph" },

@@ -23,6 +23,8 @@ export const site = cmsValues("site", {
     en: "Jl. Nimawanua, Amphitheater Woloan, Woloan I Utara, Tomohon Barat, Kota Tomohon, Sulawesi Utara 95421, Indonesia",
     id: "Jl. Nimawanua, Amphitheater Woloan, Woloan I Utara, Tomohon Barat, Kota Tomohon, Sulawesi Utara 95421, Indonesia",
   } satisfies L10n,
+  /** Formulir Google untuk rencana adopsi satwa. Kosong = tombol memakai email siap pakai. */
+  adoptionForm: "https://forms.gle/VmJqRJmXd6tRVgCC7",
   /** Media sosial. Alamat kosong = tampil sebagai teks tanpa tautan. */
   social: {
     instagramHandle: "@masarang.id",

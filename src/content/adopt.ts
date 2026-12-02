@@ -102,6 +102,7 @@ const en = {
       },
     ],
     cta: "Bank details",
+    formCta: "Fill in the adoption plan form",
   },
 };
 
@@ -206,6 +207,7 @@ const id: typeof en = {
       },
     ],
     cta: "Rincian rekening",
+    formCta: "Isi formulir rencana adopsi",
   },
 };
 

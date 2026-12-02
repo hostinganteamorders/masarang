@@ -13,6 +13,7 @@ import { Steps } from "@/components/Steps";
 import { adoptCopy } from "@/content/adopt";
 import { common } from "@/content/common";
 import { sponsorFrom } from "@/data/organisation";
+import { site } from "@/data/site";
 import { photos } from "@/data/photos";
 import { catOrder, wildTotals, wildlifeAsOf } from "@/data/wildlife";
 import { fill, idrAuto, monthYear, num } from "@/lib/format";
@@ -106,8 +107,13 @@ export default async function AdoptPage({ params }: PageProps<"/[locale]/program
         <div className="container">
           <SectionHead id="how-title" title={a.how.title} />
           <Steps steps={steps} />
-          <p style={{ marginTop: "2.25rem" }}>
-            <Link href={`${localePath(locale, "/support")}#bank`} className="btn">
+          <p style={{ marginTop: "2.25rem", display: "flex", flexWrap: "wrap", gap: "0.75rem 1rem" }}>
+            {site.adoptionForm ? (
+              <a href={site.adoptionForm} className="btn" target="_blank" rel="noopener noreferrer">
+                {a.how.formCta}
+              </a>
+            ) : null}
+            <Link href={`${localePath(locale, "/support")}#bank`} className={site.adoptionForm ? "btn btn--ghost" : "btn"}>
               {a.how.cta}
             </Link>
           </p>
