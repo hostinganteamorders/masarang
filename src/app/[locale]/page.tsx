@@ -6,17 +6,17 @@ import { PartnersRow } from "@/components/PartnersRow";
 import { Ph } from "@/components/Ph";
 import { ReportCard } from "@/components/ReportCard";
 import { SectionHead } from "@/components/SectionHead";
-import { StatRow, type StatItem } from "@/components/StatRow";
+import { StatRow } from "@/components/StatRow";
 import { Hero } from "@/components/home/Hero";
 import { common } from "@/content/common";
 import { home } from "@/content/home";
 import { adoptCopy } from "@/content/adopt";
 import { finance, moneyOut } from "@/data/finance";
-import { forestProtection, homeImpact, keyFigures, tasikoki } from "@/data/programs";
+import { keyFigures, tasikoki } from "@/data/programs";
 import { updates } from "@/data/updates";
 import { latestReport } from "@/data/reports";
 import { site } from "@/data/site";
-import { catOrder, wildCats, wildFlows, wildTotals } from "@/data/wildlife";
+import { catOrder, wildCats, wildTotals } from "@/data/wildlife";
 import { fill, fullDate, monthYear, num, pct } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
@@ -39,41 +39,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
   const t = home[locale];
   const c = common[locale];
-  const pl = t.pillars;
-  const flowEntered = wildFlows.reduce((n, f) => n + f.entered, 0);
-  const flowReleased = wildFlows.reduce((n, f) => n + f.released + f.translocated, 0);
-  const kf = keyFigures;
-  const hi = homeImpact;
-
-  const restorationStats: StatItem[] = [
-    { label: pl.restoration.labels.temboan, value: `${num(kf.restoredTemboanHa.v, locale)}+`, unit: c.labels.ha, ph: kf.restoredTemboanHa.ph },
-    { label: pl.restoration.labels.other, value: `${num(kf.restoredOtherHa.v, locale)}+`, unit: c.labels.ha, ph: kf.restoredOtherHa.ph },
-    { label: pl.restoration.labels.trees, value: num(kf.treesPlanted.v, locale), ph: kf.treesPlanted.ph },
-    { label: pl.restoration.labels.species, value: hi.treeSpecies.v, ph: hi.treeSpecies.ph },
-    { label: pl.restoration.labels.farmers, value: num(kf.farmers.v, locale), ph: kf.farmers.ph },
-    { label: pl.restoration.labels.income, value: `+${pct(kf.incomeIncreasePct.v, locale)}`, ph: kf.incomeIncreasePct.ph },
-  ];
-  const conservationStats: StatItem[] = [
-    { label: pl.conservation.labels.rescued, note: pl.window, value: num(flowEntered, locale) },
-    { label: pl.conservation.labels.species, value: num(hi.speciesRescued.v, locale), ph: hi.speciesRescued.ph },
-    { label: pl.conservation.labels.released, value: num(flowReleased, locale) },
-    { label: pl.conservation.labels.forest, value: forestProtection.ha.v, unit: c.labels.ha, ph: forestProtection.ha.ph },
-    { label: pl.conservation.labels.nests, note: pl.window, value: hi.turtleNests.v, ph: hi.turtleNests.ph },
-    { label: pl.conservation.labels.hatchlings, value: hi.hatchlings.v, ph: hi.hatchlings.ph },
-  ];
-  const educationStats: StatItem[] = [
-    { label: pl.education.labels.reached, value: num(hi.peopleReached.v, locale), ph: hi.peopleReached.ph },
-    { label: pl.education.labels.students, value: num(hi.studentsVisited.v, locale), ph: hi.studentsVisited.ph },
-    { label: pl.education.labels.volunteers, value: hi.volunteers.v, ph: hi.volunteers.ph },
-    { label: pl.education.labels.artists, value: num(hi.artists.v, locale), ph: hi.artists.ph },
-    { label: pl.education.labels.communities, value: num(hi.communities.v, locale), ph: hi.communities.ph },
-    { label: pl.education.labels.msmes, value: num(hi.msmes.v, locale), ph: hi.msmes.ph },
-  ];
-  const pillars = [
-    { id: "restoration", color: "var(--restoration)", stats: restorationStats, ...pl.restoration },
-    { id: "conservation", color: "var(--conservation)", stats: conservationStats, ...pl.conservation },
-    { id: "education", color: "var(--education)", stats: educationStats, ...pl.education },
-  ] as const;
   const newest = updates.slice(0, 3);
 
   return (
@@ -96,31 +61,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Tiga pilar dan dampaknya */}
-      <section className="section on-soft" aria-labelledby="pillars-title">
-        <div className="container">
-          <SectionHead id="pillars-title" meta={[pl.meta]} title={pl.title} />
-          <ul className={h.pillars}>
-            {pillars.map((p) => (
-              <li key={p.id} className={h.pillar} style={{ ["--c" as string]: p.color }}>
-                <p className={h.place}>{p.place}</p>
-                <h3 className={h.pillarName}>{p.name}</h3>
-                <p className={h.lede}>{p.lede}</p>
-                <StatRow size="md" stats={p.stats} />
-                <p>
-                  <Link href={localePath(locale, `/programs/${p.id}`)} className="btn btn--ghost">
-                    {p.cta}
-                  </Link>
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="small" style={{ marginTop: "1.5rem", color: "var(--muted)" }}>
-            {pl.source}
-          </p>
         </div>
       </section>
 

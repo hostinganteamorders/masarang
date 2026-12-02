@@ -71,7 +71,7 @@ const en = {
   sites: {
     title: "Our Sites",
     lede: "Where our work happens, and what stage each site is at.",
-    all: "See all sites on the map",
+    all: "See All Sites on the Map",
     statusLabel: "Status",
     list: [
       { id: "temboan", name: "Temboan", program: "restoration", programName: "Restoration & Conservation", status: "[status]", ph: true },
@@ -90,7 +90,7 @@ const en = {
     latest: "Download the Latest Quarterly Report",
     all: "All Reports",
     stories: "Field stories",
-    more: "Read the update",
+    more: "Read the Update",
   },
   partners: {
     title: "Our Partners",
@@ -131,7 +131,7 @@ const en = {
   impact: {
     title: "Our impact",
     lede: "All the numbers we publish, in one place. Download them as a spreadsheet to check, reuse or report on.",
-    download: "Download all data (Excel)",
+    download: "Download All Data (Excel)",
     downloadNote: "One file with the summary, animals, species, finance and notes.",
     restoration: "Restoration",
     conservation: "Conservation",
@@ -144,7 +144,7 @@ const en = {
       released: "Animals released since 2018",
       entered: "Animals arrived since 2018",
       students: "Students reached",
-      more: "Full animal data",
+      more: "Full Animal Data",
     },
     categories: "In rehabilitation today, by category",
   },
@@ -157,7 +157,7 @@ const en = {
     title: "Latest update",
     lede: "Each quarter's results are collected in the Quarterly Report.",
     open: "Download the report",
-    all: "All updates",
+    all: "All Updates",
     period: "Quarter {q}, {year}",
     expand: "See the breakdown",
     breakdown: "Summary per program",
@@ -166,7 +166,7 @@ const en = {
   donate: {
     title: "Support the work",
     lede: "Tell us which program your gift is for and we will report on that program to you directly. The bank account and other ways to give are on the donation page.",
-    cta: "How to donate",
+    cta: "How to Donate",
   },
 };
 
@@ -240,7 +240,7 @@ const id: typeof en = {
   sites: {
     title: "Lokasi Kami",
     lede: "Tempat kami bekerja, dan tahap perkembangan di setiap lokasi.",
-    all: "Lihat semua lokasi di peta",
+    all: "Lihat Semua Lokasi di Peta",
     statusLabel: "Status",
     list: [
       { id: "temboan", name: "Temboan", program: "restoration", programName: "Restorasi & Konservasi", status: "[status]", ph: true },
@@ -259,7 +259,7 @@ const id: typeof en = {
     latest: "Unduh Laporan Triwulan Terbaru",
     all: "Semua Laporan",
     stories: "Cerita lapangan",
-    more: "Baca kabarnya",
+    more: "Baca Kabarnya",
   },
   partners: {
     title: "Mitra Kami",
@@ -296,7 +296,7 @@ const id: typeof en = {
   impact: {
     title: "Dampak kami",
     lede: "Semua angka yang kami terbitkan, dalam satu tempat. Unduh sebagai lembar kerja untuk memeriksa, memakai ulang, atau melapor.",
-    download: "Unduh semua data (Excel)",
+    download: "Unduh Semua Data (Excel)",
     downloadNote: "Satu berkas berisi ringkasan, satwa, jenis, keuangan, dan catatan.",
     restoration: "Restorasi",
     conservation: "Konservasi",
@@ -309,7 +309,7 @@ const id: typeof en = {
       released: "Satwa dilepasliarkan sejak 2018",
       entered: "Satwa masuk sejak 2018",
       students: "Pelajar yang dijangkau",
-      more: "Data lengkap satwa",
+      more: "Data Lengkap Satwa",
     },
     categories: "Dalam rehabilitasi hari ini, per kategori",
   },
@@ -326,7 +326,7 @@ const id: typeof en = {
     title: "Kabar terbaru",
     lede: "Hasil tiap triwulan dihimpun dalam Quarterly Report.",
     open: "Unduh laporan",
-    all: "Semua kabar",
+    all: "Semua Kabar",
     period: "Triwulan {q}, {year}",
     expand: "Lihat rinciannya",
     breakdown: "Ringkasan per program",
@@ -335,7 +335,7 @@ const id: typeof en = {
   donate: {
     title: "Dukung kerja kami",
     lede: "Sampaikan program pilihan Anda, dan kami akan melaporkan perkembangan program tersebut langsung kepada Anda. Rekening bank dan cara berdonasi lainnya ada di halaman donasi.",
-    cta: "Cara berdonasi",
+    cta: "Cara Berdonasi",
   },
 };
 

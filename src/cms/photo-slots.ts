@@ -7,6 +7,7 @@ type Label = { label: string; where: string };
 
 /** Nama tempat foto yang dikenal staf. Tempat yang tidak tercantum di sini tidak dipakai situs dan tidak ditampilkan. */
 export const SLOT_LABELS: Record<string, Label> = {
+  qris: { label: "Kode QRIS donasi (unggah gambar persegi)", where: "/support" },
   "sites.temboan": { label: "Sampul kartu Restorasi", where: "/" },
   "sites.tasikoki": { label: "Sampul kartu Konservasi", where: "/" },
   "programs.education": { label: "Sampul kartu Edukasi", where: "/" },

@@ -26,7 +26,7 @@ export function Hero({ locale }: { locale: Locale }) {
               <Link href={localePath(locale, "/programs")} className="btn">
                 {t.hero.ctaPrograms}
               </Link>
-              <Link href={localePath(locale, "/support")} className="btn btn--ghost">
+              <Link href={localePath(locale, "/get-involved")} className="btn btn--ghost">
                 {t.hero.ctaSupport}
               </Link>
             </div>

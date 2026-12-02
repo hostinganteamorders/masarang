@@ -11,8 +11,8 @@ const en = {
   hero: {
     title: "Sahabat Satwa Tasikoki",
     lede: "Be a friend to a rescued animal. Adopt one of the animals at Tasikoki Wildlife Centre and follow their care, from {price} a month.",
-    adopt: "Adopt now",
-    meet: "Meet the animals",
+    adopt: "Adopt Now",
+    meet: "Meet the Animals",
   },
   what: {
     title: "What is a symbolic adoption?",
@@ -93,11 +93,11 @@ const en = {
   gift: {
     title: "Give it as a gift",
     body: "Adopt an animal in someone else's name. The certificate is issued in the recipient's name and sent on the date you choose (or straight away), with your personal message. You remain the main contact for the adoption. Just answer \"Yes\" to \"Is this adoption a gift for someone?\" in the form.",
-    cta: "Give as a gift",
+    cta: "Give as a Gift",
   },
   end: {
     title: "Ready to adopt?",
-    adopt: "Adopt now",
+    adopt: "Adopt Now",
     terms: "Terms and Conditions",
     termsNote: "PDF, Indonesian and English",
     questions: "Questions?",
@@ -113,8 +113,8 @@ const id: typeof en = {
   hero: {
     title: "Sahabat Satwa Tasikoki",
     lede: "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi salah satu satwa di Tasikoki Wildlife Centre dan ikuti perawatannya, mulai {price} per bulan.",
-    adopt: "Adopsi sekarang",
-    meet: "Kenali satwanya",
+    adopt: "Adopsi Sekarang",
+    meet: "Kenali Satwanya",
   },
   what: {
     title: "Apa itu adopsi simbolis?",
@@ -195,11 +195,11 @@ const id: typeof en = {
   gift: {
     title: "Jadikan hadiah",
     body: "Adopsi satwa atas nama orang lain. Sertifikat diterbitkan atas nama penerima dan dikirim pada tanggal yang Anda pilih (atau langsung), lengkap dengan pesan pribadi Anda. Anda tetap menjadi kontak utama untuk adopsi ini. Cukup pilih \"Ya\" pada pertanyaan \"Apakah adopsi ini merupakan hadiah untuk seseorang?\" di formulir.",
-    cta: "Adopsi sebagai hadiah",
+    cta: "Adopsi sebagai Hadiah",
   },
   end: {
     title: "Siap mengadopsi?",
-    adopt: "Adopsi sekarang",
+    adopt: "Adopsi Sekarang",
     terms: "Syarat dan Ketentuan",
     termsNote: "PDF, bahasa Indonesia dan Inggris",
     questions: "Ada pertanyaan?",

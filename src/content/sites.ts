@@ -17,7 +17,7 @@ const en = {
       active: "Area under active restoration",
       coconut: "Coconut trees mapped",
     },
-    cta: "See the Temboan site",
+    cta: "See the Temboan Site",
   },
   tasikoki: {
     name: "Tasikoki",
@@ -34,7 +34,7 @@ const en = {
       waste: "Households in the waste pilot",
       wasteNote: "Pilot plan",
     },
-    cta: "See the Tasikoki centre",
+    cta: "See the Tasikoki Centre",
   },
   milestonesTitle: "Where the work stands",
 };
@@ -54,7 +54,7 @@ const id: typeof en = {
       active: "Area yang sedang dipulihkan",
       coconut: "Pohon kelapa terpetakan",
     },
-    cta: "Lihat lokasi Temboan",
+    cta: "Lihat Lokasi Temboan",
   },
   tasikoki: {
     name: "Tasikoki",
@@ -71,7 +71,7 @@ const id: typeof en = {
       waste: "Rumah tangga dalam pilot sampah",
       wasteNote: "Rencana pilot",
     },
-    cta: "Lihat pusat Tasikoki",
+    cta: "Lihat Pusat Tasikoki",
   },
   milestonesTitle: "Posisi pekerjaan saat ini",
 };

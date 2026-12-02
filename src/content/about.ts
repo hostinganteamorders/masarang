@@ -123,7 +123,7 @@ const en = {
     profilesTitle: "Site profiles",
     associated: "Associated site",
     programTag: { restoration: "Restoration", conservation: "Conservation", education: "Education", livelihood: "Livelihood" },
-    seeProgram: "See the program",
+    seeProgram: "See the Program",
     sources: "Data come from the Masarang Pocket Book. Temboan data have been confirmed by the team.",
     profiles: [
       { id: "masarang", name: "Mount Masarang, Tomohon", program: "conservation", body: "325 ha reforested, with more than 100 tree species; also serves as a pre-release site for rescued yaki." },
@@ -162,11 +162,11 @@ const en = {
       board: "Executive Board",
       deputy: "Deputy",
     },
-    cta: "See the full team",
+    cta: "See the Full Team",
   },
   account: {
     title: "How we hold ourselves to account",
-    cta: "Open the transparency page",
+    cta: "Open the Transparency Page",
   },
 };
 
@@ -291,7 +291,7 @@ const id: typeof en = {
     profilesTitle: "Profil lokasi",
     associated: "Lokasi terkait",
     programTag: { restoration: "Restorasi", conservation: "Konservasi", education: "Edukasi", livelihood: "Mata pencaharian" },
-    seeProgram: "Lihat programnya",
+    seeProgram: "Lihat Programnya",
     sources: "Data bersumber dari Masarang Pocket Book. Data Temboan telah dikonfirmasi oleh tim.",
     profiles: [
       { id: "masarang", name: "Gunung Masarang, Tomohon", program: "conservation", body: "325 ha telah direforestasi dengan lebih dari 100 jenis pohon; juga menjadi lokasi pra-pelepasliaran yaki yang diselamatkan." },
@@ -330,11 +330,11 @@ const id: typeof en = {
       board: "Pengurus",
       deputy: "Deputi",
     },
-    cta: "Lihat tim lengkap",
+    cta: "Lihat Tim Lengkap",
   },
   account: {
     title: "Cara kami bertanggung jawab",
-    cta: "Buka halaman transparansi",
+    cta: "Buka Halaman Transparansi",
   },
 };
 

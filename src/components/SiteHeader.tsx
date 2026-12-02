@@ -191,7 +191,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: Common["nav"]
 
         <div className={s.actions}>
           <LangSwitch locale={locale} label={nav.language} compact />
-          <Link href={localePath(locale, "/support")} className={`btn btn--small ${s.donate}`}>
+          <Link href={`${localePath(locale, "/support")}#donate`} className={`btn btn--small ${s.donate}`}>
             {nav.donate}
           </Link>
           <button
@@ -274,7 +274,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: Common["nav"]
           </ul>
           <div className={s.sheetActions}>
             <Link
-              href={localePath(locale, "/support")}
+              href={`${localePath(locale, "/support")}#donate`}
               className="btn"
               onClick={closeSheet}
             >

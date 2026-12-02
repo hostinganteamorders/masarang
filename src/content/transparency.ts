@@ -24,7 +24,7 @@ const en = {
     title: "What overhead pays for",
     caption: "of total spending",
     body: "Overhead pays for the office, accounting, the audit and the administration that every program depends on. We show it on its own line so you can judge it.",
-    cta: "How we handle money",
+    cta: "How We Handle Money",
   },
   unit: {
     title: "What a gift pays for",
@@ -49,7 +49,7 @@ const en = {
   governance: {
     title: "Who is accountable",
     lede: "These bodies are responsible for how the foundation spends money and reports on its work.",
-    cta: "Meet the team",
+    cta: "Meet the Team",
   },
   principles: { title: "How we handle money" },
 };
@@ -77,7 +77,7 @@ const id: typeof en = {
     title: "Untuk apa biaya operasional",
     caption: "dari total belanja",
     body: "Biaya operasional membayar kantor, pembukuan, audit, dan administrasi yang menopang setiap program. Kami tampilkan sebagai baris tersendiri agar Anda dapat menilainya.",
-    cta: "Cara kami mengelola dana",
+    cta: "Cara Kami Mengelola Dana",
   },
   unit: {
     title: "Apa yang dibayar oleh sebuah donasi",
@@ -102,7 +102,7 @@ const id: typeof en = {
   governance: {
     title: "Siapa yang bertanggung jawab",
     lede: "Badan-badan ini bertanggung jawab atas cara yayasan membelanjakan dana dan melaporkan pekerjaannya.",
-    cta: "Kenali tim",
+    cta: "Kenali Tim",
   },
   principles: { title: "Cara kami mengelola dana" },
 };

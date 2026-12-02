@@ -12,25 +12,35 @@ const en = {
     lede: "Tell us which program your gift is for and we will report on that program to you directly.",
   },
   ways: { title: "Choose what your gift pays for" },
+  donate: {
+    title: "Donate by QRIS or bank transfer",
+    lede: "Choose the way that suits you. In the payment note, write where you want the gift to go: Temboan, Tasikoki, or an animal category.",
+    qris: {
+      title: "Donate with QRIS",
+      body: "Scan the code with any banking or e-wallet app that supports QRIS.",
+      soon: "QRIS code to be added",
+      alt: "QRIS code for donations to Yayasan Masarang",
+    },
+  },
   sponsor: {
     title: "Adopt an animal",
     body: "Adopt a siamang, sun bear, bird or reptile at Tasikoki from {amount} a month. Your gift feeds and cares for your animal and the others at the centre.",
-    cta: "Adopt an animal",
+    cta: "Adopt an Animal",
   },
   bank: {
     title: "Give by bank transfer",
-    lede: "Transfer to the account below. In the transfer note, write where you want the gift to go: Temboan, Tasikoki, or an animal category.",
+    lede: "Transfer to the account below.",
     fields: { bank: "Bank", number: "Account number", holder: "Account holder" },
-    copy: "Copy account details",
+    copy: "Copy Account Details",
     copied: "Copied",
     copyFailed: "Could not copy. Select the details and copy them by hand.",
     copyText: "Bank: {bank}\nAccount number: {number}\nAccount holder: {holder}",
     tell: {
       title: "Then tell us about your gift",
       body: "A short message lets us match your transfer to the program you chose and report back to you. Send the proof of transfer on WhatsApp, or write to us by email.",
-      cta: "Email us about your gift",
+      cta: "Email Us About Your Gift",
       wa: {
-        cta: "Send proof of transfer on WhatsApp",
+        cta: "Send Proof of Transfer on WhatsApp",
         soon: "WhatsApp number to be added",
         message: "Hello, I have transferred a gift to Yayasan Masarang. Amount: Rp [amount]. For: [Temboan / Tasikoki / animal category]. Name: [your name]. Proof of transfer attached.",
       },
@@ -42,7 +52,7 @@ const en = {
   partners: {
     title: "Companies and grant-makers",
     body: "We write a full-cost budget for each program and report against it every quarter. Write to us to talk about a partnership.",
-    cta: "Start a conversation",
+    cta: "Start a Conversation",
     subject: "Partnership with Yayasan Masarang",
   },
   back: {
@@ -61,7 +71,7 @@ const en = {
         body: "Each field update names its evidence. Ask and we will show it to you.",
       },
     ],
-    cta: "See the accounts",
+    cta: "See the Accounts",
   },
 };
 
@@ -76,25 +86,35 @@ const id: typeof en = {
     lede: "Sampaikan program pilihan Anda, dan kami akan melaporkan perkembangan program tersebut langsung kepada Anda.",
   },
   ways: { title: "Tentukan ke mana donasi Anda disalurkan" },
+  donate: {
+    title: "Donasi lewat QRIS atau transfer bank",
+    lede: "Pilih cara yang paling nyaman. Pada catatan pembayaran, tulis ke mana donasi Anda diarahkan: Temboan, Tasikoki, atau kategori satwa.",
+    qris: {
+      title: "Donasi dengan QRIS",
+      body: "Pindai kode dengan aplikasi bank atau dompet digital apa pun yang mendukung QRIS.",
+      soon: "Kode QRIS menyusul",
+      alt: "Kode QRIS untuk donasi ke Yayasan Masarang",
+    },
+  },
   sponsor: {
     title: "Adopsi satwa",
     body: "Adopsi siamang, beruang madu, burung, atau reptil di Tasikoki mulai {amount} per bulan. Donasi Anda membiayai pakan dan perawatan satwa pilihan Anda serta satwa lain di pusat rehabilitasi.",
-    cta: "Adopsi satwa",
+    cta: "Adopsi Satwa",
   },
   bank: {
     title: "Donasi lewat transfer bank",
-    lede: "Transfer ke rekening di bawah. Pada catatan transfer, tulis ke mana donasi Anda diarahkan: Temboan, Tasikoki, atau kategori satwa.",
+    lede: "Transfer ke rekening di bawah.",
     fields: { bank: "Bank", number: "Nomor rekening", holder: "Atas nama" },
-    copy: "Salin rincian rekening",
+    copy: "Salin Rincian Rekening",
     copied: "Tersalin",
     copyFailed: "Tidak dapat menyalin. Blok rinciannya dan salin secara manual.",
     copyText: "Bank: {bank}\nNomor rekening: {number}\nAtas nama: {holder}",
     tell: {
       title: "Lalu kabari kami tentang donasi Anda",
       body: "Pesan singkat membantu kami mencocokkan transfer Anda dengan program pilihan Anda, lalu melaporkannya kepada Anda. Kirim bukti transfer lewat WhatsApp, atau tulis kepada kami lewat email.",
-      cta: "Kirim email tentang donasi Anda",
+      cta: "Kirim Email Tentang Donasi Anda",
       wa: {
-        cta: "Kirim bukti transfer lewat WhatsApp",
+        cta: "Kirim Bukti Transfer lewat WhatsApp",
         soon: "Nomor WhatsApp menyusul",
         message: "Halo, saya telah mentransfer donasi untuk Yayasan Masarang. Jumlah: Rp [jumlah]. Untuk: [Temboan / Tasikoki / kategori satwa]. Nama: [nama Anda]. Bukti transfer terlampir.",
       },
@@ -106,7 +126,7 @@ const id: typeof en = {
   partners: {
     title: "Perusahaan dan pemberi hibah",
     body: "Kami menyusun anggaran biaya penuh untuk setiap program dan melaporkannya setiap triwulan. Tulis kepada kami untuk membicarakan kemitraan.",
-    cta: "Mulai percakapan",
+    cta: "Mulai Percakapan",
     subject: "Kemitraan dengan Yayasan Masarang",
   },
   back: {
@@ -125,7 +145,7 @@ const id: typeof en = {
         body: "Setiap kabar lapangan menyebutkan buktinya. Minta, dan kami akan menunjukkannya kepada Anda.",
       },
     ],
-    cta: "Lihat laporan keuangan",
+    cta: "Lihat Laporan Keuangan",
   },
 };
 

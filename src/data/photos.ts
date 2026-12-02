@@ -14,6 +14,9 @@ const pic = (key: PhotoKey): Pic => ({ key, ...catalog[key] });
 const set = (...keys: PhotoKey[]): Pic[] => keys.map(pic);
 
 export const photos = cmsPhotos("photos", {
+  /** Halaman Dukung: kode QRIS donasi (diunggah staf; bawaannya gambar kosong). */
+  qris: pic("qris-code"),
+
   /** Beranda: foto penuh di balik judul. */
   hero: pic("walking-through-regrowth"),
 

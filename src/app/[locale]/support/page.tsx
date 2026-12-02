@@ -6,12 +6,14 @@ import { GivingCards } from "@/components/GivingCards";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { MailButton } from "@/components/MailButton";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { Ph } from "@/components/Ph";
 import { Pillars } from "@/components/Pillars";
 import { SectionHead } from "@/components/SectionHead";
 import { Split } from "@/components/Split";
 import { supportCopy } from "@/content/support";
 import { sponsorFrom } from "@/data/organisation";
+import { photos } from "@/data/photos";
 import { features, site } from "@/data/site";
 import { idrAuto } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
@@ -28,6 +30,7 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
   const locale = await resolveLocale(params);
   const t = supportCopy[locale];
   const waDigits = site.whatsapp.v.replace(/\D/g, "");
+  const qris = photos.qris;
   const colors = ["var(--restoration)", "var(--conservation)", "var(--education)"];
 
   return (
@@ -63,44 +66,53 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
         cta={t.sponsor.cta}
       />
 
-      {/* Transfer bank */}
-      <section className="section on-soft" id="bank" aria-labelledby="bank-title">
+      {/* Donasi: QRIS atau transfer bank */}
+      <section className="section on-soft" id="donate" aria-labelledby="donate-title">
         <div className="container">
-          <Split
-            ratio="6-5"
-            left={
-              <div style={{ display: "grid", gap: "1.5rem", alignContent: "start" }}>
-                <h2 id="bank-title" className="title-md">
-                  {t.bank.title}
-                </h2>
-                <p className="lede">{t.bank.lede}</p>
-                <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem", justifyItems: "start" }}>
-                  <h3>{t.bank.tell.title}</h3>
-                  <p style={{ maxWidth: "30rem", color: "var(--muted)" }}>{t.bank.tell.body}</p>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
-                    {waDigits.length >= 8 ? (
-                      <a
-                        href={`https://wa.me/${waDigits}?text=${encodeURIComponent(t.bank.tell.wa.message)}`}
-                        className="btn"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {t.bank.tell.wa.cta}
-                      </a>
-                    ) : (
-                      <span className="btn btn--ghost" aria-disabled="true">
-                        <Ph on>{t.bank.tell.wa.soon}</Ph>
-                      </span>
-                    )}
-                    <MailButton locale={locale} mail="donation" ghost>
-                      {t.bank.tell.cta}
-                    </MailButton>
-                  </div>
+          <SectionHead id="donate-title" title={t.donate.title} lede={t.donate.lede} />
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 20rem), 1fr))", gap: "clamp(1.25rem, 3vw, 2rem)", alignItems: "start" }}>
+            <div style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
+              <h3>{t.donate.qris.title}</h3>
+              <p style={{ color: "var(--muted)" }}>{t.donate.qris.body}</p>
+              {qris.key.startsWith("cms:") ? (
+                <div style={{ maxWidth: "22rem" }}>
+                  <Photo pic={qris} locale={locale} ratio={`${qris.w} / ${qris.h}`} sizes="(max-width: 800px) 90vw, 350px" />
                 </div>
-              </div>
-            }
-            right={<BankCard locale={locale} />}
-          />
+              ) : (
+                <p className="btn btn--ghost" aria-disabled="true" style={{ justifySelf: "start" }}>
+                  <Ph on>{t.donate.qris.soon}</Ph>
+                </p>
+              )}
+            </div>
+            <div id="bank" style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
+              <h3>{t.bank.title}</h3>
+              <p style={{ color: "var(--muted)" }}>{t.bank.lede}</p>
+              <BankCard locale={locale} />
+            </div>
+          </div>
+          <div style={{ display: "grid", gap: "0.75rem", marginTop: "clamp(2rem, 4vw, 3rem)", justifyItems: "start" }}>
+            <h3>{t.bank.tell.title}</h3>
+            <p style={{ maxWidth: "36rem", color: "var(--muted)" }}>{t.bank.tell.body}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+              {waDigits.length >= 8 ? (
+                <a
+                  href={`https://wa.me/${waDigits}?text=${encodeURIComponent(t.bank.tell.wa.message)}`}
+                  className="btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.bank.tell.wa.cta}
+                </a>
+              ) : (
+                <span className="btn btn--ghost" aria-disabled="true">
+                  <Ph on>{t.bank.tell.wa.soon}</Ph>
+                </span>
+              )}
+              <MailButton locale={locale} mail="donation" ghost>
+                {t.bank.tell.cta}
+              </MailButton>
+            </div>
+          </div>
         </div>
       </section>
 

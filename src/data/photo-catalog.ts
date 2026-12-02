@@ -20,6 +20,8 @@ export type CatalogPhoto = {
 };
 
 export const catalog = {
+  // ---- pembayaran (diganti staf lewat Admin > Foto)
+  "qris-code": { src: "/qris-placeholder.svg", w: 600, h: 600, color: "#f4f4f4", alt: { en: "QRIS code for donations to Yayasan Masarang", id: "Kode QRIS untuk donasi ke Yayasan Masarang" } },
   // ---- restoration/nursery
   "nursery-keeper-seedlings": { src: "/photos/restoration/nursery/nursery-keeper-seedlings_DSC07689.jpg", w: 2000, h: 1333, color: "#6f7353", alt: { en: "A nursery keeper checks seedlings under the shade net.", id: "Petugas persemaian memeriksa bibit di bawah naungan." }, focus: "50% 45%" },
   "seedling-rows": { src: "/photos/restoration/nursery/seedling-rows_DSC07701.jpg", w: 2000, h: 1333, color: "#4e643f", alt: { en: "Rows of young seedlings waiting to be planted out.", id: "Barisan bibit muda yang menunggu ditanam." } },

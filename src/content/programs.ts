@@ -121,7 +121,7 @@ const en = {
       body: [
         "Income from coconut, clove and palm sugar is reinvested in restoration and animal care. Nothing is paid out to owners.",
       ],
-      cta: "How we handle money",
+      cta: "How We Handle Money",
     },
     gallery: { title: "On the site" },
     updates: { title: "Latest from Temboan", all: "All field updates" },
@@ -178,7 +178,7 @@ const en = {
     adopt: {
       title: "Animals in our care",
       lede: "How many animals Tasikoki cares for in each category, and the ambassador animal that speaks for each one.",
-      cta: "See every category",
+      cta: "See Every Category",
     },
     turtle: {
       title: "Sea Turtle Project",
@@ -266,7 +266,7 @@ const en = {
           "Online interview.",
           "Confirm your arrival date and complete the pre-arrival preparation.",
         ],
-        cta: "Volunteer with Us",
+        cta: "Volunteer With Us",
       },
     },
     gallery: { title: "Learning, in pictures" },
@@ -389,7 +389,7 @@ const id: typeof en = {
       body: [
         "Pendapatan dari kelapa, cengkih, dan gula aren diinvestasikan kembali ke restorasi dan perawatan satwa. Tidak ada pembagian keuntungan kepada pemilik.",
       ],
-      cta: "Cara kami mengelola dana",
+      cta: "Cara Kami Mengelola Dana",
     },
     gallery: { title: "Di lokasi" },
     updates: { title: "Terbaru dari Temboan", all: "Semua kabar lapangan" },
@@ -446,7 +446,7 @@ const id: typeof en = {
     adopt: {
       title: "Satwa dalam perawatan kami",
       lede: "Jumlah satwa yang dirawat Tasikoki di setiap kategori, dan satwa duta yang mewakili masing-masing.",
-      cta: "Lihat semua kategori",
+      cta: "Lihat Semua Kategori",
     },
     turtle: {
       title: "Proyek Penyu",

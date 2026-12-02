@@ -16,22 +16,22 @@ const en = {
     adopt: {
       title: "Adopt an animal",
       body: "Be a friend to a rescued animal. Adopt one of the animals at Tasikoki and follow its care.",
-      cta: "Adopt an animal",
+      cta: "Adopt an Animal",
     },
     donate: {
       title: "Donate",
       body: "Give to restoration, conservation or education, and tell us where your gift should go.",
-      cta: "How to donate",
+      cta: "How to Donate",
     },
     partner: {
       title: "Become a partner",
       body: "For institutions, companies, funders and research bodies who want to work with us.",
-      cta: "Partner with us",
+      cta: "Partner With Us",
     },
     volunteer: {
       title: "Volunteer",
       body: "Give your time and skills to restoration, animal care or education.",
-      cta: "Volunteer with us",
+      cta: "Volunteer With Us",
     },
   },
   partner: {
@@ -56,7 +56,7 @@ const en = {
     how: {
       title: "How a partnership starts",
       body: "Write to us with a few lines about your institution and what you have in mind. We reply, talk it through, and agree on scope, budget and reporting together.",
-      cta: "Start a conversation",
+      cta: "Start a Conversation",
       subject: "Partnership with Yayasan Masarang",
       message: "Hello, I am writing on behalf of [institution] about a possible partnership.",
     },
@@ -82,7 +82,7 @@ const en = {
     how: {
       title: "How to join",
       body: "Send us a short email: who you are, which area interests you, the dates you are free, and any relevant skills. We will tell you what is possible and what to prepare.",
-      cta: "Email us to volunteer",
+      cta: "Email Us to Volunteer",
       subject: "Volunteering with Yayasan Masarang",
       message: "Hello, I would like to volunteer. Area of interest: [restoration / conservation / education]. Available: [dates].",
     },
@@ -104,22 +104,22 @@ const id: typeof en = {
     adopt: {
       title: "Adopsi satwa",
       body: "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi salah satu satwa di Tasikoki dan ikuti perawatannya.",
-      cta: "Adopsi satwa",
+      cta: "Adopsi Satwa",
     },
     donate: {
       title: "Donasi",
       body: "Berikan untuk restorasi, konservasi, atau edukasi, dan beri tahu kami ke mana donasi Anda ditujukan.",
-      cta: "Cara berdonasi",
+      cta: "Cara Berdonasi",
     },
     partner: {
       title: "Jadi mitra",
       body: "Untuk institusi, perusahaan, lembaga pendana, dan lembaga riset yang ingin bekerja bersama kami.",
-      cta: "Bermitra dengan kami",
+      cta: "Bermitra dengan Kami",
     },
     volunteer: {
       title: "Jadi relawan",
       body: "Sumbangkan waktu dan keahlian Anda untuk restorasi, perawatan satwa, atau edukasi.",
-      cta: "Jadi relawan",
+      cta: "Jadi Relawan",
     },
   },
   partner: {
@@ -144,7 +144,7 @@ const id: typeof en = {
     how: {
       title: "Bagaimana kemitraan dimulai",
       body: "Tulis kepada kami beberapa baris tentang institusi Anda dan gagasan Anda. Kami membalas, membicarakannya, lalu menyepakati lingkup, anggaran, dan pelaporannya bersama.",
-      cta: "Mulai percakapan",
+      cta: "Mulai Percakapan",
       subject: "Kemitraan dengan Yayasan Masarang",
       message: "Halo, saya menulis atas nama [institusi] mengenai kemungkinan kemitraan.",
     },
@@ -170,7 +170,7 @@ const id: typeof en = {
     how: {
       title: "Cara bergabung",
       body: "Kirim email singkat: siapa Anda, bidang yang diminati, tanggal Anda bisa hadir, dan keahlian yang relevan. Kami akan menjelaskan apa yang mungkin dilakukan dan apa yang perlu disiapkan.",
-      cta: "Email kami untuk jadi relawan",
+      cta: "Email Kami untuk Jadi Relawan",
       subject: "Relawan di Yayasan Masarang",
       message: "Halo, saya ingin menjadi relawan. Bidang yang diminati: [restorasi / konservasi / edukasi]. Tanggal tersedia: [tanggal].",
     },
