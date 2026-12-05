@@ -29,6 +29,7 @@ const BASE_GROUPS: ValueGroup[] = [
     intro: "Tempel alamat lengkap (https://…). Kosong = kotak penanda tempat tampil di situs.",
     fields: [
       { id: "aping", scope: "media.apingVideo", path: "url", kind: "url", upload: "video", label: "Video Aping (Beranda dan Tentang Kami)", help: "Tempel alamat YouTube atau Vimeo, atau tekan Unggah video untuk memakai berkas .mp4/.webm sendiri (maks. 50 MB; kompres ke 720p dulu)." },
+      { id: "tasikokivideo", scope: "media.tasikokiVideo", path: "url", kind: "url", upload: "video", label: "Video Tasikoki (halaman Konservasi)", help: "Tekan Unggah video dan pilih Tasikoki-web.mp4 (40 MB, sudah dikompres), atau tempel alamat YouTube atau Vimeo. Kosong = bagian video tidak tampil." },
       { id: "tms", scope: "media.tms", path: "url", kind: "url", label: "Situs TMS (usaha gula aren petani)" },
       { id: "edutour", scope: "media.edutourCatalog", path: "url", kind: "url", label: "Katalog karya EduTour" },
     ],

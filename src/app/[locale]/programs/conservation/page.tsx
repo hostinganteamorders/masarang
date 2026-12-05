@@ -8,6 +8,7 @@ import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Ph } from "@/components/Ph";
 import { Photo } from "@/components/Photo";
+import { VideoSlot } from "@/components/VideoSlot";
 import { ProgramTabs } from "@/components/ProgramTabs";
 import { RescuedChart } from "@/components/RescuedChart";
 import { SectionHead } from "@/components/SectionHead";
@@ -22,6 +23,7 @@ import { supportCopy } from "@/content/support";
 import { wildFlows, wildTotals, wildlifeAsOf } from "@/data/wildlife";
 import { sponsorFrom } from "@/data/organisation";
 import { photos } from "@/data/photos";
+import { tasikokiVideo } from "@/data/media";
 import { forestProtection, homeImpact, tasikoki } from "@/data/programs";
 import { updates } from "@/data/updates";
 import { fill, fullDate, idrAuto, monthYear, num } from "@/lib/format";
@@ -95,6 +97,11 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
               <Photo pic={photos.conservation.tasikoki} locale={locale} ratio="4 / 3" sizes="(max-width: 52rem) 100vw, 40vw" />
             }
           />
+          {tasikokiVideo.url ? (
+            <div style={{ marginTop: "3rem" }}>
+              <VideoSlot url={tasikokiVideo.url} poster={tasikokiVideo.poster} title={tasikokiVideo.title[locale]} locale={locale} />
+            </div>
+          ) : null}
           <div style={{ marginTop: "3rem" }}>
             <StatRow
               stats={[

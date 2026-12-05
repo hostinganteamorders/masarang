@@ -15,6 +15,16 @@ export const apingVideo: { url?: string; poster?: string; title: L10n } = cmsVal
   title: { en: "Video: Aping", id: "Video: Aping" },
 });
 
+/**
+ * Video Tasikoki (film profil dengan teks terjemahan Inggris, halaman Konservasi). Sampai ada alamatnya, bagian video tidak tampil.
+ * Berkas asli 547 MB; versi web 720p sekitar 40 MB diunggah lewat Admin > Pengaturan > Unggah video.
+ */
+export const tasikokiVideo: { url?: string; poster?: string; title: L10n } = cmsValues("media.tasikokiVideo", {
+  url: "" as string | undefined,
+  poster: "/photos/conservation/tasikoki-video-poster.jpg" as string | undefined,
+  title: { en: "Video: Tasikoki Wildlife Centre", id: "Video: Tasikoki Wildlife Centre" },
+});
+
 /** Situs TMS (usaha gula aren petani). */
 export const tms: ExternalLink = cmsValues("media.tms", {
   url: undefined,
