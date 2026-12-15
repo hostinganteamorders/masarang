@@ -19,7 +19,7 @@ const en = {
     cards: {
       founder: { title: "Our Founder", body: "Three decades of restoring forests by empowering the people who live alongside them." },
       story: { title: "Our Story", body: "From one mountain to a movement across North Sulawesi." },
-      vision: { title: "Vision & Approach", body: "Preserving Nature Through the Empowerment of Local People." },
+      vision: { title: "Vision & Approach", body: "Preserving Nature Through the Empowerment of Local People" },
       sites: { title: "Our Sites", body: "Where our work takes root." },
       partners: { title: "Our Partners", body: "Working together for people and nature." },
     },
@@ -71,7 +71,7 @@ const en = {
         "Why nature and people must be protected together, and how Masarang Foundation works: restoration, conservation and education with local communities.",
     },
     title: "Vision & Approach",
-    subheader: "Preserving Nature Through the Empowerment of Local People.",
+    subheader: "Preserving Nature Through the Empowerment of Local People",
     ourVision: {
       title: "Our Vision",
       body: "People and nature are part of the same future. Conservation lasts when local communities have the knowledge, opportunities, and sense of ownership needed to protect the natural environment around them.",
@@ -131,7 +131,6 @@ const en = {
       { id: "temboan", name: "Temboan, Minahasa", program: "restoration", body: "736 ha under conservation and more than 70 ha restored, with 4 km of coastline." },
       { id: "pulisan", name: "Pulisan", program: "conservation", body: "65 ha of agroforestry featuring sugar palms and fruit trees; also home to around 100 crested macaques." },
       { id: "kayuwatu", name: "Kayuwatu & Mahembang", program: "restoration", body: "More than 10 ha under restoration." },
-      { id: "boltim", name: "Bolaang Mongondow Timur (Boltim)", program: "conservation", body: "Protected forest [area to be provided by Billy & Brando].", ph: true },
       { id: "tasikoki", name: "Tasikoki Wildlife Centre, North Minahasa", program: "conservation", body: "Established in 2004, the centre focuses on wildlife rescue and rehabilitation, with around 400 animals currently under its care." },
       { id: "tulap", name: "Tulap, Minahasa", program: "conservation", body: "A 14 ha sea turtle nesting area where five species of sea turtles nest. Around 20,000 hatchlings are released each year." },
       { id: "salimburung", name: "Salimburung Island", program: "conservation", associated: true, body: "A 6 ha island reserve managed under a 25-year agreement." },
@@ -187,7 +186,7 @@ const id: typeof en = {
     cards: {
       founder: { title: "Pendiri Kami", body: "Tiga dekade memulihkan hutan melalui pemberdayaan masyarakat yang hidup berdampingan dengannya." },
       story: { title: "Kisah Kami", body: "Dari satu gunung menjadi gerakan di Sulawesi Utara." },
-      vision: { title: "Visi & Pendekatan", body: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal." },
+      vision: { title: "Visi & Pendekatan", body: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal" },
       sites: { title: "Lokasi Kami", body: "Tempat di mana upaya kami berakar dan bertumbuh." },
       partners: { title: "Mitra Kami", body: "Bekerja bersama untuk manusia dan alam." },
     },
@@ -239,7 +238,7 @@ const id: typeof en = {
         "Mengapa alam dan manusia harus dijaga bersama, dan cara kerja Yayasan Masarang: restorasi, konservasi, dan edukasi bersama masyarakat lokal.",
     },
     title: "Visi & Pendekatan",
-    subheader: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal.",
+    subheader: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal",
     ourVision: {
       title: "Visi Kami",
       body: "Manusia dan alam merupakan bagian dari masa depan yang sama. Upaya pelestarian alam akan berkelanjutan ketika masyarakat lokal memiliki pengetahuan, kesempatan, dan rasa memiliki untuk menjaga lingkungan di sekitarnya.",
@@ -299,7 +298,6 @@ const id: typeof en = {
       { id: "temboan", name: "Temboan, Minahasa", program: "restoration", body: "Sebanyak 736 ha berada dalam kawasan konservasi dan lebih dari 70 ha telah direstorasi, dengan panjang garis pantai mencapai 4 km." },
       { id: "pulisan", name: "Pulisan", program: "conservation", body: "Kawasan agroforestri seluas 65 ha yang ditanami pohon aren dan berbagai jenis pohon buah; juga merupakan habitat bagi sekitar 100 ekor yaki." },
       { id: "kayuwatu", name: "Kayuwatu & Mahembang", program: "restoration", body: "Lebih dari 10 ha lahan dalam proses restorasi." },
-      { id: "boltim", name: "Bolaang Mongondow Timur (Boltim)", program: "conservation", body: "Kawasan hutan lindung [luas area akan dilengkapi oleh Billy & Brando].", ph: true },
       { id: "tasikoki", name: "Tasikoki Wildlife Centre, Minahasa Utara", program: "conservation", body: "Didirikan pada tahun 2004, pusat ini berfokus pada penyelamatan dan rehabilitasi satwa, dengan sekitar 400 satwa yang saat ini berada dalam perawatan." },
       { id: "tulap", name: "Tulap, Minahasa", program: "conservation", body: "Kawasan pantai peneluran penyu seluas 14 ha, tempat lima jenis penyu bertelur. Sekitar 20.000 tukik dilepasliarkan setiap tahun." },
       { id: "salimburung", name: "Pulau Salimburung", program: "conservation", associated: true, body: "Kawasan konservasi pulau seluas 6 ha yang dikelola berdasarkan perjanjian kerja sama selama 25 tahun." },

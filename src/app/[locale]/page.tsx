@@ -11,13 +11,11 @@ import { Hero } from "@/components/home/Hero";
 import { common } from "@/content/common";
 import { home } from "@/content/home";
 import { adoptCopy } from "@/content/adopt";
-import { finance, moneyOut } from "@/data/finance";
 import { keyFigures, tasikoki } from "@/data/programs";
-import { updates } from "@/data/updates";
-import { latestReport } from "@/data/reports";
+import { reports } from "@/data/reports";
 import { site } from "@/data/site";
 import { catOrder, wildCats, wildTotals } from "@/data/wildlife";
-import { fill, fullDate, monthYear, num, pct } from "@/lib/format";
+import { fill, fullDate, num, pct } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
@@ -39,7 +37,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
   const t = home[locale];
   const c = common[locale];
-  const newest = updates.slice(0, 3);
+  const recent = reports.filter((r) => r.year === 2026);
 
   return (
     <>
@@ -73,15 +71,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             title={t.impact.title}
             lede={t.impact.lede}
           />
-          <p style={{ marginBottom: "2.5rem" }}>
-            <a href={`${localePath(locale)}/impact.xlsx`} className="btn" download>
-              {t.impact.download}
-            </a>
-            <span className="small" style={{ marginLeft: "1rem", color: "var(--muted)" }}>
-              {t.impact.downloadNote}
-            </span>
-          </p>
-
           <h3 style={{ marginBottom: "1rem", fontSize: "1.6rem" }}>{t.impact.restoration}</h3>
           <StatRow
             size="md"
@@ -116,15 +105,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
           <h3 style={{ margin: "3rem 0 1rem", fontSize: "1.6rem" }}>{t.impact.education}</h3>
           <StatRow size="md" stats={[{ label: t.impact.labels.students, value: num(tasikoki.students.v, locale), ph: tasikoki.students.ph }]} />
-
-          <h3 style={{ margin: "3rem 0 1rem", fontSize: "1.6rem" }}>{t.impact.finance}</h3>
-          <StatRow
-            size="md"
-            stats={moneyOut.map((f) => ({ label: f.label[locale], value: pct(f.share, locale), ph: finance.ph }))}
-          />
-          <p className="small" style={{ marginTop: "0.75rem", color: "var(--muted)" }}>
-            {fill(c.labels.period, { year: finance.year })}
-          </p>
         </div>
       </section>
 
@@ -160,33 +140,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="section on-soft" aria-labelledby="field-title">
         <div className="container">
           <SectionHead id="field-title" title={t.field.title} lede={t.field.lede} />
-          <div className={h.field}>
-            <div>
-              <ReportCard report={latestReport} locale={locale} featured />
-              <p style={{ marginTop: "1.25rem" }}>
-                <Link href={localePath(locale, "/updates")} className="btn btn--ghost">
-                  {t.field.all}
-                </Link>
-              </p>
-            </div>
-            <div>
-              <h3 className={h.storiesTitle}>{t.field.stories}</h3>
-              <ul className={h.stories}>
-                {newest.map((u) => (
-                  <li key={u.id} className={h.story}>
-                    <p className={h.storyMeta}>
-                      {monthYear(u.date, locale)} · {c.sites[u.site]}
-                    </p>
-                    <h4 className={h.storyTitle}>
-                      <Link href={localePath(locale, "/updates")}>
-                        <Ph on={u.ph}>{u.title[locale]}</Ph>
-                      </Link>
-                    </h4>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className={h.reports}>
+            {recent.map((r) => (
+              <ReportCard key={r.id} report={r} locale={locale} />
+            ))}
           </div>
+          <p style={{ marginTop: "2rem" }}>
+            <Link href={localePath(locale, "/updates")} className="btn btn--ghost">
+              {t.field.all}
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -202,22 +165,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <Link href={localePath(locale, "/get-involved/partner")} className="btn">
               {t.partners.become}
             </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* Ikuti perjalanan kami */}
-      <section className="section on-soft" aria-labelledby="follow-title">
-        <div className="container">
-          <SectionHead id="follow-title" title={t.follow.title} lede={t.follow.lede} />
-          <p className="small" style={{ color: "var(--muted)", marginBottom: "1rem" }}>
-            <Ph on>{t.follow.posts}</Ph>
-          </p>
-          <p>
-            <a href={site.social.instagram} className="btn" target="_blank" rel="noopener noreferrer">
-              {t.follow.instagram} {site.social.instagramHandle}
-              <span className="sr-only"> ({c.externalNote})</span>
-            </a>
           </p>
         </div>
       </section>

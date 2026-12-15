@@ -9,7 +9,6 @@ export const places: Record<string, { lat: number; lon: number }> = {
   temboan: { lat: 1.0434, lon: 124.9225 },
   pulisan: { lat: 1.72, lon: 125.13 },
   kayuwatu: { lat: 1.2, lon: 124.95 },
-  boltim: { lat: 0.85, lon: 124.62 },
   tasikoki: { lat: 1.545, lon: 125.08 },
   tulap: { lat: 1.4, lon: 125.01 },
   salimburung: { lat: 1.66, lon: 125.02 },

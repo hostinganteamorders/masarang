@@ -64,7 +64,7 @@ const en = {
     message: "Please add this address to the Yayasan Masarang updates list: {email}",
   },
   footer: {
-    tagline: "Preserving Nature Through the Empowerment of Local People.",
+    tagline: "Preserving Nature Through the Empowerment of Local People",
     explore: "Quick Links",
     quick: { programs: "Programs", reports: "Reports", partners: "Partners", involved: "Get Involved", contact: "Contact" },
     social: "Follow Us",
@@ -194,7 +194,7 @@ const id: typeof en = {
     message: "Mohon tambahkan alamat ini ke daftar kabar Yayasan Masarang: {email}",
   },
   footer: {
-    tagline: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal.",
+    tagline: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal",
     explore: "Tautan Cepat",
     quick: { programs: "Program", reports: "Laporan", partners: "Mitra", involved: "Terlibat", contact: "Kontak" },
     social: "Ikuti Kami",

@@ -9,7 +9,7 @@ const en = {
   },
   hero: {
     place: "North Sulawesi, Indonesia",
-    title: "Preserving Nature Through the Empowerment of Local People.",
+    title: "Preserving Nature Through the Empowerment of Local People",
     lede: "People and nature share the same future. Through restoration, conservation, and education, Masarang Foundation works with local communities to protect biodiversity, restore ecosystems, and create sustainable opportunities.",
     ctaPrograms: "Explore Our Programs",
     ctaSupport: "Support Our Work",
@@ -78,7 +78,6 @@ const en = {
       { id: "kayuwatu", name: "Kayuwatu & Mahembang", program: "restoration", programName: "Restoration", status: "[status]", ph: true },
       { id: "tasikoki", name: "Tasikoki Wildlife Centre", program: "conservation", programName: "Conservation & Education", status: "[status]", ph: true },
       { id: "masarang", name: "Mount Masarang", program: "conservation", programName: "Conservation", status: "[status]", ph: true },
-      { id: "boltim", name: "Bolaang Mongondow Timur (Boltim)", program: "conservation", programName: "Conservation", status: "[status]", ph: true },
       { id: "pulisan", name: "Pulisan", program: "conservation", programName: "Conservation", status: "[status]", ph: true },
       { id: "tulap", name: "Tulap", program: "conservation", programName: "Conservation, sea turtles", status: "Baseline survey 2026", ph: false },
       { id: "titik", name: "Titik Tumbuh, Tomohon", program: "education", programName: "Education", status: "[status]", ph: true },
@@ -89,7 +88,6 @@ const en = {
     lede: "Every quarter, we share our progress across restoration, conservation, and education in our Quarterly Report.",
     latest: "Download the Latest Quarterly Report",
     all: "All Reports",
-    stories: "Field stories",
     more: "Read the Update",
   },
   partners: {
@@ -97,12 +95,6 @@ const en = {
     lede: "We work with partners who share our commitment to people and nature.",
     all: "See All Partners",
     become: "Become a Partner",
-  },
-  follow: {
-    title: "Follow Our Journey",
-    lede: "Follow our latest activities, stories, and field moments on social media.",
-    instagram: "Follow on Instagram",
-    posts: "[3 to 6 hand-picked posts covering Restoration, Conservation and Education]",
   },
   support: {
     title: "Support Our Work",
@@ -131,12 +123,9 @@ const en = {
   impact: {
     title: "Our impact",
     lede: "All the numbers we publish, in one place. Download them as a spreadsheet to check, reuse or report on.",
-    download: "Download All Data (Excel)",
-    downloadNote: "One file with the summary, animals, species, finance and notes.",
     restoration: "Restoration",
     conservation: "Conservation",
     education: "Education",
-    finance: "Where the money goes",
     labels: {
       trees: "Trees planted",
       survival: "Tree survival",
@@ -178,7 +167,7 @@ const id: typeof en = {
   },
   hero: {
     place: "Sulawesi Utara, Indonesia",
-    title: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal.",
+    title: "Melestarikan Alam melalui Pemberdayaan Masyarakat Lokal",
     lede: "Manusia dan alam berbagi masa depan yang sama. Melalui restorasi, konservasi, dan edukasi, Yayasan Masarang bekerja bersama masyarakat lokal untuk melindungi keanekaragaman hayati, memulihkan ekosistem, dan menciptakan peluang yang berkelanjutan.",
     ctaPrograms: "Jelajahi Program Kami",
     ctaSupport: "Dukung Kami",
@@ -247,7 +236,6 @@ const id: typeof en = {
       { id: "kayuwatu", name: "Kayuwatu & Mahembang", program: "restoration", programName: "Restorasi", status: "[status]", ph: true },
       { id: "tasikoki", name: "Tasikoki Wildlife Centre", program: "conservation", programName: "Konservasi & Edukasi", status: "[status]", ph: true },
       { id: "masarang", name: "Gunung Masarang", program: "conservation", programName: "Konservasi", status: "[status]", ph: true },
-      { id: "boltim", name: "Bolaang Mongondow Timur (Boltim)", program: "conservation", programName: "Konservasi", status: "[status]", ph: true },
       { id: "pulisan", name: "Pulisan", program: "conservation", programName: "Konservasi", status: "[status]", ph: true },
       { id: "tulap", name: "Tulap", program: "conservation", programName: "Konservasi, penyu", status: "Survei awal 2026", ph: false },
       { id: "titik", name: "Titik Tumbuh, Tomohon", program: "education", programName: "Edukasi", status: "[status]", ph: true },
@@ -258,7 +246,6 @@ const id: typeof en = {
     lede: "Setiap triwulan, kami membagikan perkembangan program restorasi, konservasi, dan edukasi melalui Laporan Triwulan.",
     latest: "Unduh Laporan Triwulan Terbaru",
     all: "Semua Laporan",
-    stories: "Cerita lapangan",
     more: "Baca Kabarnya",
   },
   partners: {
@@ -266,12 +253,6 @@ const id: typeof en = {
     lede: "Kami bekerja bersama mitra yang memiliki komitmen yang sama terhadap manusia dan alam.",
     all: "Lihat Semua Mitra",
     become: "Jadi Mitra",
-  },
-  follow: {
-    title: "Ikuti Perjalanan Kami",
-    lede: "Ikuti kegiatan, cerita, dan momen terbaru dari lapangan di media sosial kami.",
-    instagram: "Ikuti di Instagram",
-    posts: "[3 sampai 6 unggahan pilihan yang mencakup Restorasi, Konservasi, dan Edukasi]",
   },
   support: {
     title: "Dukung Pekerjaan Kami",
@@ -296,12 +277,9 @@ const id: typeof en = {
   impact: {
     title: "Dampak kami",
     lede: "Semua angka yang kami terbitkan, dalam satu tempat. Unduh sebagai lembar kerja untuk memeriksa, memakai ulang, atau melapor.",
-    download: "Unduh Semua Data (Excel)",
-    downloadNote: "Satu berkas berisi ringkasan, satwa, jenis, keuangan, dan catatan.",
     restoration: "Restorasi",
     conservation: "Konservasi",
     education: "Edukasi",
-    finance: "Ke mana uang dipakai",
     labels: {
       trees: "Pohon ditanam",
       survival: "Pohon bertahan hidup",
