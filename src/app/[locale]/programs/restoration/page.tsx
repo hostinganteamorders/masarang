@@ -25,7 +25,8 @@ import { siteViews, siteViewSpot } from "@/data/siteviews";
 import { hillsideCopy } from "@/content/hillside";
 import { programsCopy } from "@/content/programs";
 import { sites } from "@/content/sites";
-import { tms } from "@/data/media";
+import { tasikokiVideo, tms } from "@/data/media";
+import { SoundVideo } from "@/components/SoundVideo";
 import { giving } from "@/data/organisation";
 import { photos } from "@/data/photos";
 import { restoration, temboan } from "@/data/programs";
@@ -197,6 +198,17 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         <div className="container">
           <SectionHead id="drone-title" meta={[dr.meta, dr.source]} title={dr.title} lede={dr.body} />
           <DroneCompare locale={locale} copy={dr} videos={droneVideos} />
+          {tasikokiVideo.url && !/youtu|vimeo/.test(tasikokiVideo.url) && (
+            <div style={{ marginTop: "clamp(1.5rem, 4vw, 2.5rem)" }}>
+              <SoundVideo
+                url={tasikokiVideo.url}
+                poster={tasikokiVideo.poster}
+                title={tasikokiVideo.title[locale]}
+                soundOn={dr.soundOn}
+                soundOff={dr.soundOff}
+              />
+            </div>
+          )}
         </div>
       </section>
 

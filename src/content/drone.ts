@@ -16,6 +16,8 @@ const en = {
   one: "Only one flight is listed so far. Each new flight adds another date to compare.",
   note: "Videos are shown in 720p. Different flights can have different lengths, so each video also has its own controls.",
   videoLabel: "Drone video, {date}",
+  soundOn: "Sound on",
+  soundOff: "Sound off",
 };
 
 const id: typeof en = {
@@ -33,6 +35,8 @@ const id: typeof en = {
   one: "Baru satu penerbangan yang terdaftar. Setiap penerbangan berikutnya menambah satu tanggal untuk dibandingkan.",
   note: "Video ditampilkan dalam 720p. Panjang tiap penerbangan bisa berbeda, jadi setiap video juga punya kontrol sendiri.",
   videoLabel: "Video drone, {date}",
+  soundOn: "Suara Nyala",
+  soundOff: "Suara Mati",
 };
 
 export const droneCopy: Record<Locale, typeof en> = cmsText("drone", { en, id });
