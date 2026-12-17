@@ -16,8 +16,8 @@ const en = {
   one: "Only one flight is listed so far. Each new flight adds another date to compare.",
   note: "Videos are shown in 720p. Different flights can have different lengths, so each video also has its own controls.",
   videoLabel: "Drone video, {date}",
-  soundOn: "Sound on",
-  soundOff: "Sound off",
+  soundOn: "Sound On",
+  soundOff: "Sound Off",
 };
 
 const id: typeof en = {
