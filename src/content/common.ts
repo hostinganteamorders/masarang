@@ -90,7 +90,7 @@ const en = {
     community: "Community and civil society organisations",
   },
   externalNote: "opens in a new tab",
-  video: { placeholder: "Video to be added", play: "Play video" },
+  video: { placeholder: "Video to be added", play: "Play video", soundOn: "Sound On", soundOff: "Sound Off" },
   intro: {
     greeting: "Welcome",
     name: "Yayasan Masarang",
@@ -220,7 +220,7 @@ const id: typeof en = {
     community: "Organisasi masyarakat dan sipil",
   },
   externalNote: "terbuka di tab baru",
-  video: { placeholder: "Video menyusul", play: "Putar video" },
+  video: { placeholder: "Video menyusul", play: "Putar video", soundOn: "Suara Nyala", soundOff: "Suara Mati" },
   intro: {
     greeting: "Selamat datang",
     name: "Yayasan Masarang",

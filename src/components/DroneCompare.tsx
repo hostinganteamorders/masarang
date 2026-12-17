@@ -76,7 +76,6 @@ function Pane({
         <video
           key={cur.id}
           ref={videoRef}
-          muted
           loop
           playsInline
           preload="metadata"
@@ -104,11 +103,25 @@ export function DroneCompare({ locale, copy, videos }: { locale: Locale; copy: D
   const a = useRef<HTMLVideoElement>(null);
   const b = useRef<HTMLVideoElement>(null);
   const { active, reduced } = useVideoActive(wrap);
+  const [sound, setSound] = useState(true);
   const all = () => [a.current, b.current].filter((v): v is HTMLVideoElement => Boolean(v));
+
+  // Putar dengan suara; bila browser menolak, putar tanpa suara dan tampilkan tombol suara.
+  const playAll = () =>
+    all().forEach((v) => {
+      v.muted = !sound;
+      v.play().catch(() => {
+        v.muted = true;
+        setSound(false);
+        void v.play().catch(() => {});
+      });
+    });
 
   // Kedua video diputar otomatis saat terlihat dan dijeda saat tidak terlihat.
   useEffect(() => {
-    all().forEach((v) => (active ? void v.play().catch(() => {}) : v.pause()));
+    if (active) playAll();
+    else all().forEach((v) => v.pause());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, left, right]);
 
   if (list.length === 0) return null;
@@ -117,11 +130,19 @@ export function DroneCompare({ locale, copy, videos }: { locale: Locale; copy: D
   const restart = () => {
     all().forEach((v) => {
       v.currentTime = 0;
-      if (active) void v.play().catch(() => {});
     });
+    if (active) playAll();
   };
   const onReady = () => {
-    if (active) all().forEach((v) => void v.play().catch(() => {}));
+    if (active) playAll();
+  };
+  const toggleSound = () => {
+    const next = !sound;
+    setSound(next);
+    all().forEach((v) => {
+      v.muted = !next;
+      if (v.paused) void v.play().catch(() => {});
+    });
   };
 
   return (
@@ -134,6 +155,11 @@ export function DroneCompare({ locale, copy, videos }: { locale: Locale; copy: D
         <button type="button" className="btn btn--ghost" onClick={restart}>
           {copy.restart}
         </button>
+        {!reduced && (
+          <button type="button" className="btn btn--ghost" onClick={toggleSound} aria-pressed={sound}>
+            {sound ? copy.soundOff : copy.soundOn}
+          </button>
+        )}
       </div>
       <p className={s.note}>{list.length === 1 ? copy.one : copy.note}</p>
     </div>

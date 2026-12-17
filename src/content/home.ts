@@ -13,8 +13,6 @@ const en = {
     lede: "People and nature share the same future. Through restoration, conservation, and education, Masarang Foundation works with local communities to protect biodiversity, restore ecosystems, and create sustainable opportunities.",
     ctaPrograms: "Explore Our Programs",
     ctaSupport: "Support Our Work",
-    soundOn: "Sound On",
-    soundOff: "Sound Off",
     video: "Watch Aping",
   },
   journey: {
@@ -173,8 +171,6 @@ const id: typeof en = {
     lede: "Manusia dan alam berbagi masa depan yang sama. Melalui restorasi, konservasi, dan edukasi, Yayasan Masarang bekerja bersama masyarakat lokal untuk melindungi keanekaragaman hayati, memulihkan ekosistem, dan menciptakan peluang yang berkelanjutan.",
     ctaPrograms: "Jelajahi Program Kami",
     ctaSupport: "Dukung Kami",
-    soundOn: "Suara Nyala",
-    soundOff: "Suara Mati",
     video: "Tonton Aping",
   },
   journey: {

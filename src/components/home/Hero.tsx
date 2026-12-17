@@ -3,7 +3,6 @@ import { home } from "@/content/home";
 import { apingVideo } from "@/data/media";
 import { localePath, type Locale } from "@/lib/i18n";
 import { VideoSlot } from "../VideoSlot";
-import { SoundVideo } from "../SoundVideo";
 import s from "./Hero.module.css";
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -34,17 +33,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
         </div>
         {/* Video besar tepat di bawah slogan. */}
-        {apingVideo.url && !/youtu|vimeo/.test(apingVideo.url) ? (
-          <SoundVideo
-            url={apingVideo.url}
-            poster={apingVideo.poster}
-            title={apingVideo.title[locale]}
-            soundOn={t.hero.soundOn}
-            soundOff={t.hero.soundOff}
-          />
-        ) : (
-          <VideoSlot url={apingVideo.url} poster={apingVideo.poster} title={apingVideo.title[locale]} locale={locale} className={s.video} />
-        )}
+        <VideoSlot url={apingVideo.url} poster={apingVideo.poster} title={apingVideo.title[locale]} locale={locale} className={s.video} />
       </div>
 
     </section>

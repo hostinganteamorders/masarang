@@ -1,5 +1,6 @@
 import { common } from "@/content/common";
 import type { Locale } from "@/lib/i18n";
+import { SoundVideo } from "./SoundVideo";
 import { VideoPlayer } from "./VideoPlayer";
 import s from "./VideoSlot.module.css";
 
@@ -22,7 +23,7 @@ function embedUrl(url: string): string | null {
 }
 
 /**
- * Tempat video (diputar otomatis tanpa kontrol, jeda sendiri saat tidak terlihat; lihat `VideoPlayer`). Tanpa `url`, kotak penanda tempat ditampilkan. Dengan `url`: YouTube/Vimeo disematkan
+ * Tempat video (berkas: diputar berulang dengan suara bila browser mengizinkan, lihat `SoundVideo`; YouTube/Vimeo: tanpa suara, lihat `VideoPlayer`). Tanpa `url`, kotak penanda tempat ditampilkan. Dengan `url`: YouTube/Vimeo disematkan
  * (tanpa cookie pelacak sebelum diputar), berkas .mp4/.webm diputar langsung.
  */
 export function VideoSlot({
@@ -44,6 +45,9 @@ export function VideoSlot({
 
   return (
     <figure className={`${s.slot} ${className ?? ""}`}>
+      {url && !embed ? (
+        <SoundVideo url={url} poster={poster} title={title} soundOn={c.soundOn} soundOff={c.soundOff} />
+      ) : (
       <div className={s.frame}>
         {url ? (
           <VideoPlayer embed={embed} url={url} title={title} poster={poster} />
@@ -57,6 +61,7 @@ export function VideoSlot({
           </div>
         )}
       </div>
+      )}
     </figure>
   );
 }
