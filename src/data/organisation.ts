@@ -134,12 +134,14 @@ export type Partner = { id: string; name: string; /** Jenis institusi. */ kind: 
 export const partners: Partner[] = cmsList<Partner>("partners", [
   {
     id: "masarang-eu",
+    logo: "/partners/masarang-eu.png",
     kind: "network",
     name: "Masarang EU",
     role: { en: "Masarang network, Europe", id: "Jaringan Masarang, Eropa" },
   },
   {
     id: "the-most-sustainable",
+    logo: "/partners/the-most-sustainable.png",
     kind: "network",
     name: "The Most Sustainable (PT Gunung Hijau Masarang)",
     url: "https://www.themostsustainable.com",
@@ -147,6 +149,7 @@ export const partners: Partner[] = cmsList<Partner>("partners", [
   },
   {
     id: "trees-for-all",
+    logo: "/partners/trees-for-all.png",
     kind: "partner",
     name: "Trees For All",
     url: "https://www.treesforall.nl",
@@ -154,12 +157,14 @@ export const partners: Partner[] = cmsList<Partner>("partners", [
   },
   {
     id: "aquazoo",
+    logo: "/partners/aquazoo.png",
     kind: "partner",
     name: "Aquazoo Löbbecke Museum Düsseldorf",
     role: { en: "Museum and zoo, Germany", id: "Museum dan kebun binatang, Jerman" },
   },
   {
     id: "world-parrot-trust",
+    logo: "/partners/world-parrot-trust.png",
     kind: "partner",
     name: "World Parrot Trust",
     url: "https://www.parrots.org",
@@ -167,6 +172,7 @@ export const partners: Partner[] = cmsList<Partner>("partners", [
   },
   {
     id: "pge",
+    logo: "/partners/pge.png",
     kind: "partner",
     name: "PT Pertamina Geothermal Energy Tbk, Area Lahendong",
     url: "https://www.pge.pertamina.com",
@@ -174,12 +180,14 @@ export const partners: Partner[] = cmsList<Partner>("partners", [
   },
   {
     id: "pertamina-patra-niaga",
+    logo: "/partners/pertamina-patra-niaga.png",
     kind: "partner",
     name: "PT Pertamina Patra Niaga Regional Sulawesi, Integrated Terminal Bitung",
     role: { en: "Corporate partner", id: "Mitra perusahaan" },
   },
   {
     id: "itm",
+    logo: "/partners/itm.png",
     kind: "partner",
     name: "Institut Teknologi Minaesa (ITM)",
     role: { en: "Education partner", id: "Mitra pendidikan" },

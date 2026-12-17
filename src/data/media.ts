@@ -16,11 +16,11 @@ export const apingVideo: { url?: string; poster?: string; title: L10n } = cmsVal
 });
 
 /**
- * Video Tasikoki (film profil dengan teks terjemahan Inggris, halaman Konservasi). Sampai ada alamatnya, bagian video tidak tampil.
- * Berkas asli 547 MB; versi web 720p sekitar 40 MB diunggah lewat Admin > Pengaturan > Unggah video.
+ * Video Tasikoki (film profil dengan teks terjemahan Inggris): halaman Konservasi dan bagian drone di Restorasi.
+ * Versi web 720p (sekitar 40 MB) ada di public/videos/tasikoki.mp4; bisa diganti lewat Admin > Nilai > Unggah video.
  */
 export const tasikokiVideo: { url?: string; poster?: string; title: L10n } = cmsValues("media.tasikokiVideo", {
-  url: "" as string | undefined,
+  url: "/videos/tasikoki.mp4" as string | undefined,
   poster: "/photos/conservation/tasikoki-video-poster.jpg" as string | undefined,
   title: { en: "Video: Tasikoki Wildlife Centre", id: "Video: Tasikoki Wildlife Centre" },
 });

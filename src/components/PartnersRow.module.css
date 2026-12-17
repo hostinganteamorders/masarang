@@ -23,6 +23,7 @@
 }
 
 .box {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 2 / 1;
@@ -42,10 +43,10 @@
 }
 
 .logo {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 100%;
+  position: absolute;
+  inset: 1rem;
+  width: calc(100% - 2rem);
+  height: calc(100% - 2rem);
   object-fit: contain;
 }
 
