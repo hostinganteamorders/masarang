@@ -36,6 +36,11 @@ export const SLOT_LABELS: Record<string, Label> = {
   "conservation.tasikoki": { label: "Tasikoki", where: "/programs/conservation" },
   "educationItems.tumbuh": { label: ".Tumbuh", where: "/programs/education" },
   "educationItems.lokawaya": { label: "Pasar Lokawaya", where: "/programs/education" },
+  "educationItems.sapa": { label: "Sapa Alam", where: "/programs/education" },
+  "educationItems.residency": { label: "Residensi (EduTour)", where: "/programs/education" },
+  "educationItems.storylab": { label: "StoryLab for Sampiri", where: "/programs/education" },
+  "educationItems.outreach": { label: "Penjangkauan & pengembangan masyarakat", where: "/programs/education" },
+  "educationItems.volunteering": { label: "Relawan", where: "/programs/education" },
 };
 
 export const GALLERY_LABELS: Record<string, Label> = {

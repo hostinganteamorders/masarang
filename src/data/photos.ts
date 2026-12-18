@@ -51,6 +51,11 @@ export const photos = cmsPhotos("photos", {
   educationItems: {
     tumbuh: pic("titik-tumbuh-sign"),
     lokawaya: pic("market-hall"),
+    sapa: pic("sapa-alam-cleanup"),
+    residency: pic("edutour-forest-walk"),
+    storylab: pic("storylab-sampiri-lories"),
+    outreach: pic("outreach-kkt-visit"),
+    volunteering: pic("volunteer-cage-care"),
   },
 
   about: {

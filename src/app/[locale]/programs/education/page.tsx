@@ -6,6 +6,7 @@ import { Ph } from "@/components/Ph";
 import { Gallery } from "@/components/Gallery";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { ProgramTabs } from "@/components/ProgramTabs";
 import { SectionHead } from "@/components/SectionHead";
 import { StatRow } from "@/components/StatRow";
@@ -68,6 +69,7 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
       id: "sapa",
       title: it.sapa.title,
       body: it.sapa.body,
+      photo: photos.educationItems.sapa,
       children: (
         <p className="num" style={{ fontSize: "1.2rem" }}>
           {it.sapa.tagline}
@@ -85,6 +87,9 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
               {it.residency.edutour.title}
             </h4>
             <p style={{ color: "var(--muted)" }}>{hasPh(it.residency.edutour.body) ? <Ph on>{it.residency.edutour.body}</Ph> : it.residency.edutour.body}</p>
+            <div style={{ marginTop: "1rem", maxWidth: "34rem" }}>
+              <Photo pic={photos.educationItems.residency} locale={locale} ratio="16 / 10" sizes="(max-width: 52rem) 100vw, 34rem" />
+            </div>
             <p style={{ marginTop: "0.75rem" }}>
               <ExtLink link={edutourCatalog} locale={locale} className="btn btn--ghost" />
             </p>
@@ -94,6 +99,9 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
               {it.residency.storylab.title}
             </h4>
             <p style={{ color: "var(--muted)" }}>{hasPh(it.residency.storylab.body) ? <Ph on>{it.residency.storylab.body}</Ph> : it.residency.storylab.body}</p>
+            <div style={{ marginTop: "1rem", maxWidth: "34rem" }}>
+              <Photo pic={photos.educationItems.storylab} locale={locale} ratio="16 / 10" sizes="(max-width: 52rem) 100vw, 34rem" />
+            </div>
           </div>
         </div>
       ),
@@ -102,6 +110,7 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
       id: "outreach",
       title: it.outreach.title,
       body: it.outreach.body,
+      photo: photos.educationItems.outreach,
       ph: hasPh(it.outreach.body),
       children: (
         <StatRow
@@ -114,6 +123,7 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
       id: "volunteering",
       title: it.volunteering.title,
       body: it.volunteering.body,
+      photo: photos.educationItems.volunteering,
       ph: hasPh(it.volunteering.body),
       children: (
         <div style={subStyle}>
