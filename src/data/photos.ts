@@ -26,6 +26,17 @@ export const photos = cmsPhotos("photos", {
     tasikoki: pic("cassowary-portrait"),
   },
 
+  /** Kartu "Lokasi Kami" di beranda (rasio 16:10), kuncinya sama dengan id lokasi. */
+  siteCards: {
+    temboan: pic("nursery-keeper-seedlings"),
+    kayuwatu: pic("kayuwatu-mahembang-hills"),
+    tasikoki: pic("cassowary-portrait"),
+    masarang: pic("lookout-tower"),
+    pulisan: pic("pulisan-palm"),
+    tulap: pic("beach-from-the-hut"),
+    titik: pic("titik-tumbuh-sign"),
+  },
+
   /** Foto penuh di balik judul halaman dalam. */
   heroes: {
     about: pic("amphitheatre-and-mountains"),

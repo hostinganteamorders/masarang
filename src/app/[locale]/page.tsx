@@ -11,6 +11,7 @@ import { Hero } from "@/components/home/Hero";
 import { common } from "@/content/common";
 import { home } from "@/content/home";
 import { adoptCopy } from "@/content/adopt";
+import { photos } from "@/data/photos";
 import { keyFigures, tasikoki } from "@/data/programs";
 import { reports } from "@/data/reports";
 import { site } from "@/data/site";
@@ -113,6 +114,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="container">
           <SectionHead id="sites-title" title={t.sites.title} lede={t.sites.lede} />
           <LinkCards
+            locale={locale}
             items={t.sites.list.map((st) => ({
               id: st.id,
               title: st.name,
@@ -125,6 +127,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               ),
               href: localePath(locale, `/programs/${st.program}`),
               color: PROGRAM_COLOR[st.program],
+              photo: photos.siteCards[st.id as keyof typeof photos.siteCards],
               cta: t.pillars[st.program as "restoration" | "conservation" | "education"].cta,
             }))}
           />

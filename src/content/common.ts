@@ -94,7 +94,7 @@ const en = {
   intro: {
     greeting: "Welcome",
     name: "Yayasan Masarang",
-    place: "Minahasa, North Sulawesi",
+    place: "Tomohon, North Sulawesi",
     skip: "Skip intro",
     menus: {
       about: "Where Masarang began, and the people and places behind it.",
@@ -224,7 +224,7 @@ const id: typeof en = {
   intro: {
     greeting: "Selamat datang",
     name: "Yayasan Masarang",
-    place: "Minahasa, Sulawesi Utara",
+    place: "Tomohon, Sulawesi Utara",
     skip: "Lewati pembukaan",
     menus: {
       about: "Awal mula Masarang, serta orang dan tempat di baliknya.",

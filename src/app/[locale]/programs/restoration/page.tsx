@@ -27,7 +27,7 @@ import { SoundVideo } from "@/components/SoundVideo";
 import { giving } from "@/data/organisation";
 import { photos } from "@/data/photos";
 import { restoration } from "@/data/programs";
-import { features, site } from "@/data/site";
+import { site } from "@/data/site";
 import { updates } from "@/data/updates";
 import { fill, fullDate, num, pct } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
@@ -208,28 +208,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         </div>
       </section>
 
-      {/* Pendapatan lokasi */}
-      <section className="section on-light" aria-labelledby="income-title">
-        <div className="container">
-          <div style={{ display: "grid", gap: "1.5rem", maxWidth: "46rem" }}>
-            <h2 id="income-title" className="title-md">
-              {t.income.title}
-            </h2>
-            <div className="prose" style={{ fontSize: "1.15rem" }}>
-              {t.income.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            {features.transparency && (
-              <p>
-                <Link href={localePath(locale, "/transparency")} className="btn btn--ghost">
-                  {t.income.cta}
-                </Link>
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
 
       {/* Galeri */}
       <section className="section on-soft" aria-labelledby="gallery-title">

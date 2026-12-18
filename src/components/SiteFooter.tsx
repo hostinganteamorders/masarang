@@ -76,9 +76,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Ph on={site.email.ph}>{c.footer.emailUs}</Ph>
             </a>
             <span>{site.email.v}</span>
-            <a href={`https://wa.me/${waDigits}`} target="_blank" rel="noopener noreferrer">
-              <Ph on={site.whatsapp.ph}>{c.footer.whatsappUs}</Ph>
-            </a>
+            {!site.whatsapp.ph && waDigits.length >= 8 && (
+              <a href={`https://wa.me/${waDigits}`} target="_blank" rel="noopener noreferrer">
+                {c.footer.whatsappUs}
+              </a>
+            )}
           </address>
           <p className={s.colTitle} style={{ marginTop: "1.25rem" }}>
             {c.footer.social}
