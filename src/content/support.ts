@@ -37,7 +37,7 @@ const en = {
     copyText: "Bank: {bank}\nAccount number: {number}\nAccount holder: {holder}",
     tell: {
       title: "Then tell us about your donation",
-      body: "A short message helps us match your transfer to the program you chose and report back to you. Send your proof of transfer via WhatsApp or by email.",
+      body: "A short message helps us match your transfer to the program you chose and report back to you. Send your proof of transfer by email.",
       cta: "Email Us About Your Donation",
       wa: {
         cta: "Send Proof of Transfer on WhatsApp",
@@ -111,7 +111,7 @@ const id: typeof en = {
     copyText: "Bank: {bank}\nNomor rekening: {number}\nAtas nama: {holder}",
     tell: {
       title: "Lalu, beri tahu kami tentang donasi Anda",
-      body: "Pesan singkat membantu kami mencocokkan transfer Anda dengan program yang Anda pilih dan melaporkan hasilnya kepada Anda. Kirim bukti transfer melalui WhatsApp atau email.",
+      body: "Pesan singkat membantu kami mencocokkan transfer Anda dengan program yang Anda pilih dan melaporkan hasilnya kepada Anda. Kirim bukti transfer melalui email.",
       cta: "Email Kami Tentang Donasi Anda",
       wa: {
         cta: "Kirim Bukti Transfer lewat WhatsApp",
