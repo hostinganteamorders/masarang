@@ -95,8 +95,15 @@
   max-width: 32rem;
 }
 
+@media (min-width: 52.01rem) {
+  .cards3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 52rem) {
   .cards,
+  .cards3,
   .items {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -12,9 +12,9 @@ const en = {
     lede: "Conservation works when many people take part. Choose the way that fits you.",
   },
   ways: {
-    title: "Four ways to take part",
+    title: "Three ways to take part",
     adopt: {
-      title: "Adopt an animal",
+      title: "Adopt an Animal",
       body: "Be a friend to a rescued animal. Adopt one of the animals at Tasikoki and follow its care.",
       cta: "Adopt an Animal",
     },
@@ -24,13 +24,13 @@ const en = {
       cta: "How to Donate",
     },
     partner: {
-      title: "Become a partner",
+      title: "Become Our Partner",
       body: "For institutions, companies, funders and research bodies who want to work with us.",
       cta: "Partner With Us",
     },
     volunteer: {
-      title: "Volunteer",
-      body: "Give your time and skills to restoration, animal care or education.",
+      title: "Volunteering",
+      body: "Join our team at Tasikoki Wildlife Centre and contribute to the care and rehabilitation of wildlife.",
       cta: "Volunteer With Us",
     },
   },
@@ -100,9 +100,9 @@ const id: typeof en = {
     lede: "Konservasi berhasil ketika banyak orang ikut serta. Pilih cara yang cocok untuk Anda.",
   },
   ways: {
-    title: "Empat cara untuk ikut serta",
+    title: "Tiga cara untuk ikut serta",
     adopt: {
-      title: "Adopsi satwa",
+      title: "Adopsi Satwa",
       body: "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi salah satu satwa di Tasikoki dan ikuti perawatannya.",
       cta: "Adopsi Satwa",
     },
@@ -112,13 +112,13 @@ const id: typeof en = {
       cta: "Cara Berdonasi",
     },
     partner: {
-      title: "Jadi mitra",
+      title: "Jadilah Mitra Kami",
       body: "Untuk institusi, perusahaan, lembaga pendana, dan lembaga riset yang ingin bekerja bersama kami.",
       cta: "Bermitra dengan Kami",
     },
     volunteer: {
-      title: "Jadi relawan",
-      body: "Sumbangkan waktu dan keahlian Anda untuk restorasi, perawatan satwa, atau edukasi.",
+      title: "Menjadi Relawan",
+      body: "Bergabunglah dengan tim kami di Tasikoki Wildlife Centre dan ikut merawat serta merehabilitasi satwa.",
       cta: "Jadi Relawan",
     },
   },

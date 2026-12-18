@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BankCard } from "@/components/BankCard";
 import { GiveBand } from "@/components/GiveBand";
-import { GivingCards } from "@/components/GivingCards";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { MailButton } from "@/components/MailButton";
 import { PageHero } from "@/components/PageHero";
@@ -10,7 +9,6 @@ import { Photo } from "@/components/Photo";
 import { Ph } from "@/components/Ph";
 import { Pillars } from "@/components/Pillars";
 import { SectionHead } from "@/components/SectionHead";
-import { Split } from "@/components/Split";
 import { supportCopy } from "@/content/support";
 import { sponsorFrom } from "@/data/organisation";
 import { photos } from "@/data/photos";
@@ -44,14 +42,6 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
       />
 
 
-      {/* Pilih tujuan donasi */}
-      <section className="section on-light" aria-labelledby="ways-title">
-        <div className="container">
-          <SectionHead id="ways-title" title={t.ways.title} />
-          <GivingCards locale={locale} />
-        </div>
-      </section>
-
       {/* Sponsor satwa */}
       <GiveBand
         locale={locale}
@@ -74,15 +64,9 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
             <div style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
               <h3>{t.donate.qris.title}</h3>
               <p style={{ color: "var(--muted)" }}>{t.donate.qris.body}</p>
-              {qris.key.startsWith("cms:") ? (
-                <div style={{ maxWidth: "22rem" }}>
-                  <Photo pic={qris} locale={locale} ratio={`${qris.w} / ${qris.h}`} sizes="(max-width: 800px) 90vw, 350px" />
-                </div>
-              ) : (
-                <p className="btn btn--ghost" aria-disabled="true" style={{ justifySelf: "start" }}>
-                  <Ph on>{t.donate.qris.soon}</Ph>
-                </p>
-              )}
+              <div style={{ maxWidth: "22rem" }}>
+                <Photo pic={qris} locale={locale} ratio={`${qris.w} / ${qris.h}`} sizes="(max-width: 800px) 90vw, 704px" />
+              </div>
             </div>
             <div id="bank" style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
               <h3>{t.bank.title}</h3>
@@ -135,29 +119,6 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
               </Link>
             </p>
           )}
-        </div>
-      </section>
-
-      {/* Perusahaan dan pemberi hibah */}
-      <section className="section on-dark" aria-labelledby="partners-title">
-        <div className="container">
-          <Split
-            ratio="1-1"
-            align="center"
-            left={
-              <h2 id="partners-title" className="title-md">
-                {t.partners.title}
-              </h2>
-            }
-            right={
-              <div style={{ display: "grid", gap: "1.25rem", justifyItems: "start" }}>
-                <p className="lede">{t.partners.body}</p>
-                <MailButton locale={locale} mail="partner">
-                  {t.partners.cta}
-                </MailButton>
-              </div>
-            }
-          />
         </div>
       </section>
 

@@ -34,12 +34,12 @@ export const photos = cmsPhotos("photos", {
     temboan: pic("forested-hills"),
     tasikoki: pic("lories-on-a-branch"),
     adopt: pic("macaque-behind-bars"),
-    education: pic("bamboo-talk-stage"),
+    education: pic("library-workshop"),
   },
 
   /** Halaman Edukasi: foto di samping kegiatan yang fotonya jelas cocok. */
   educationItems: {
-    tumbuh: pic("mural-wall-coloured"),
+    tumbuh: pic("titik-tumbuh-sign"),
     lokawaya: pic("market-hall"),
   },
 

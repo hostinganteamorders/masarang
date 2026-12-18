@@ -6,7 +6,6 @@ import { GiveBand } from "@/components/GiveBand";
 import { HillsideSlider } from "@/components/HillsideSlider";
 import { DroneCompare } from "@/components/DroneCompare";
 import { SiteViews } from "@/components/SiteViews";
-import { Milestones } from "@/components/Milestones";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Ph } from "@/components/Ph";
@@ -16,7 +15,6 @@ import { SectionHead } from "@/components/SectionHead";
 import { Split } from "@/components/Split";
 import { StatRow } from "@/components/StatRow";
 import { UpdateItem } from "@/components/UpdateItem";
-import { VillageBars } from "@/components/VillageBars";
 import { common } from "@/content/common";
 import { droneCopy } from "@/content/drone";
 import { droneVideos } from "@/data/drone";
@@ -24,15 +22,14 @@ import { siteViewsCopy } from "@/content/siteviews";
 import { siteViews, siteViewSpot } from "@/data/siteviews";
 import { hillsideCopy } from "@/content/hillside";
 import { programsCopy } from "@/content/programs";
-import { sites } from "@/content/sites";
 import { tasikokiVideo, tms } from "@/data/media";
 import { SoundVideo } from "@/components/SoundVideo";
 import { giving } from "@/data/organisation";
 import { photos } from "@/data/photos";
-import { restoration, temboan } from "@/data/programs";
+import { restoration } from "@/data/programs";
 import { features, site } from "@/data/site";
 import { updates } from "@/data/updates";
-import { fill, fullDate, monthYear, num, pct } from "@/lib/format";
+import { fill, fullDate, num, pct } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
@@ -51,7 +48,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
   const h = hillsideCopy[locale];
   const sv = siteViewsCopy[locale];
   const dr = droneCopy[locale];
-  const month = monthYear(temboan.coconut.mapped, locale);
   const hectare = giving.find((g) => g.id === "hectare");
   const items = updates.filter((u) => u.site === "temboan");
 
@@ -212,55 +208,26 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         </div>
       </section>
 
-      {/* Kelapa dan pendapatan lokasi */}
-      <section className="section on-light" aria-labelledby="coconut-title">
+      {/* Pendapatan lokasi */}
+      <section className="section on-light" aria-labelledby="income-title">
         <div className="container">
-          <Split
-            ratio="1-1"
-            left={
-              <div style={{ display: "grid", gap: "1.5rem" }}>
-                <h2 id="coconut-title" className="title-md">
-                  {t.coconut.title}
-                </h2>
-                <p className="lede">
-                  {fill(t.coconut.lede, { total: num(temboan.coconut.total, locale), month })}
-                </p>
-                <VillageBars
-                  villages={temboan.coconut.villages}
-                  total={temboan.coconut.total}
-                  title={t.coconut.chart}
-                  totalLabel={t.coconut.total}
-                  source={fill(t.coconut.source, { month })}
-                  locale={locale}
-                />
-              </div>
-            }
-            right={
-              <div style={{ display: "grid", gap: "1.5rem" }}>
-                <h2 className="title-md">{t.income.title}</h2>
-                <div className="prose" style={{ fontSize: "1.15rem" }}>
-                  {t.income.body.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-                {features.transparency && (
-                  <p>
-                    <Link href={localePath(locale, "/transparency")} className="btn btn--ghost">
-                      {t.income.cta}
-                    </Link>
-                  </p>
-                )}
-              </div>
-            }
-          />
-        </div>
-      </section>
-
-      {/* Posisi pekerjaan */}
-      <section className="section on-dark" aria-labelledby="milestones-title">
-        <div className="container">
-          <SectionHead id="milestones-title" title={sites[locale].milestonesTitle} />
-          <Milestones items={temboan.milestones} locale={locale} />
+          <div style={{ display: "grid", gap: "1.5rem", maxWidth: "46rem" }}>
+            <h2 id="income-title" className="title-md">
+              {t.income.title}
+            </h2>
+            <div className="prose" style={{ fontSize: "1.15rem" }}>
+              {t.income.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            {features.transparency && (
+              <p>
+                <Link href={localePath(locale, "/transparency")} className="btn btn--ghost">
+                  {t.income.cta}
+                </Link>
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
@@ -272,7 +239,8 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         </div>
       </section>
 
-      {/* Kabar terbaru dari lokasi */}
+      {/* Kabar terbaru dari lokasi (tampil hanya bila ada) */}
+      {items.length > 0 && (
       <section className="section on-light" aria-labelledby="updates-title">
         <div className="container">
           <SectionHead id="updates-title" title={t.updates.title} />
@@ -288,6 +256,7 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
           </p>
         </div>
       </section>
+      )}
 
       {hectare && (
         <GiveBand

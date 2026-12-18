@@ -36,9 +36,9 @@ const en = {
     copyFailed: "Could not copy. Select the details and copy them by hand.",
     copyText: "Bank: {bank}\nAccount number: {number}\nAccount holder: {holder}",
     tell: {
-      title: "Then tell us about your gift",
-      body: "A short message lets us match your transfer to the program you chose and report back to you. Send the proof of transfer on WhatsApp, or write to us by email.",
-      cta: "Email Us About Your Gift",
+      title: "Then tell us about your donation",
+      body: "A short message helps us match your transfer to the program you chose and report back to you. Send your proof of transfer via WhatsApp or by email.",
+      cta: "Email Us About Your Donation",
       wa: {
         cta: "Send Proof of Transfer on WhatsApp",
         soon: "WhatsApp number to be added",
@@ -110,9 +110,9 @@ const id: typeof en = {
     copyFailed: "Tidak dapat menyalin. Blok rinciannya dan salin secara manual.",
     copyText: "Bank: {bank}\nNomor rekening: {number}\nAtas nama: {holder}",
     tell: {
-      title: "Lalu kabari kami tentang donasi Anda",
-      body: "Pesan singkat membantu kami mencocokkan transfer Anda dengan program pilihan Anda, lalu melaporkannya kepada Anda. Kirim bukti transfer lewat WhatsApp, atau tulis kepada kami lewat email.",
-      cta: "Kirim Email Tentang Donasi Anda",
+      title: "Lalu, beri tahu kami tentang donasi Anda",
+      body: "Pesan singkat membantu kami mencocokkan transfer Anda dengan program yang Anda pilih dan melaporkan hasilnya kepada Anda. Kirim bukti transfer melalui WhatsApp atau email.",
+      cta: "Email Kami Tentang Donasi Anda",
       wa: {
         cta: "Kirim Bukti Transfer lewat WhatsApp",
         soon: "Nomor WhatsApp menyusul",

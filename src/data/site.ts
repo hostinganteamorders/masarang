@@ -48,9 +48,9 @@ export const site = cmsValues("site", {
   fiscalYear: "2025",
 
   bank: {
-    bank: { v: "[nama bank]", ph: true } as Fact<string>,
-    number: { v: "[000-000-0000]", ph: true } as Fact<string>,
-    holder: { v: "Yayasan Masarang", ph: true } as Fact<string>,
+    bank: { v: "Mandiri", ph: false } as Fact<string>,
+    number: { v: "1500007064320", ph: false } as Fact<string>,
+    holder: { v: "Yayasan Masarang", ph: false } as Fact<string>,
   },
 } as const);
 

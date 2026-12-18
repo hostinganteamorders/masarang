@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { common } from "@/content/common";
 import { partners, type PartnerKind } from "@/data/organisation";
-import { site } from "@/data/site";
 import type { Locale } from "@/lib/i18n";
 import s from "./PartnersRow.module.css";
 
@@ -54,9 +53,6 @@ export function PartnersRow({ locale, flat = false }: { locale: Locale; flat?: b
                   </span>
                   <span className={s.name}>{p.name}</span>
                   <span className={s.role}>{p.role[locale]}</span>
-                  {!p.url && site.draft && (
-                    <span className={`${s.role} ph`}>{c.soon}</span>
-                  )}
                 </>
               );
               return (

@@ -136,8 +136,9 @@ export const partners: Partner[] = cmsList<Partner>("partners", [
     id: "masarang-eu",
     logo: "/partners/masarang-eu.png",
     kind: "network",
-    name: "Masarang EU",
-    role: { en: "Masarang network, Europe", id: "Jaringan Masarang, Eropa" },
+    name: "Masarang International",
+    url: "https://masarang.eu/",
+    role: { en: "Masarang network, international", id: "Jaringan Masarang, internasional" },
   },
   {
     id: "the-most-sustainable",
@@ -160,6 +161,7 @@ export const partners: Partner[] = cmsList<Partner>("partners", [
     logo: "/partners/aquazoo.png",
     kind: "partner",
     name: "Aquazoo Löbbecke Museum Düsseldorf",
+    url: "https://aquazoo-duesseldorf.de/",
     role: { en: "Museum and zoo, Germany", id: "Museum dan kebun binatang, Jerman" },
   },
   {
@@ -190,6 +192,7 @@ export const partners: Partner[] = cmsList<Partner>("partners", [
     logo: "/partners/itm.png",
     kind: "partner",
     name: "Institut Teknologi Minaesa (ITM)",
+    url: "https://itmtomohon.ac.id/",
     role: { en: "Education partner", id: "Mitra pendidikan" },
   },
 ]);

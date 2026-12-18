@@ -3,7 +3,6 @@ import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { ReportCard } from "@/components/ReportCard";
 import { SectionHead } from "@/components/SectionHead";
-import { UpdatesList } from "@/components/UpdatesList";
 import { common } from "@/content/common";
 import { updatesCopy } from "@/content/updates";
 import { reports } from "@/data/reports";
@@ -55,13 +54,6 @@ export default async function UpdatesPage({ params }: PageProps<"/[locale]/updat
               </div>
             </>
           )}
-        </div>
-      </section>
-
-      <section className="section on-soft" aria-labelledby="notes-title">
-        <div className="container">
-          <SectionHead id="notes-title" title={t.notes.title} lede={t.notes.lede} />
-          <UpdatesList locale={locale} />
         </div>
       </section>
 

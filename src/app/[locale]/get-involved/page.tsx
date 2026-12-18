@@ -20,9 +20,8 @@ export default async function GetInvolvedPage({ params }: PageProps<"/[locale]/g
   const t = involvedCopy[locale];
   const ways = [
     { key: "adopt", href: "/get-involved/adopt", tone: "var(--conservation)", ...t.ways.adopt },
-    { key: "donate", href: "/support", tone: "var(--restoration)", ...t.ways.donate },
-    { key: "partner", href: "/get-involved/partner", tone: "var(--education)", ...t.ways.partner },
     { key: "volunteer", href: "/get-involved/volunteer", tone: "var(--restoration)", ...t.ways.volunteer },
+    { key: "partner", href: "/get-involved/partner", tone: "var(--education)", ...t.ways.partner },
   ];
 
   return (
@@ -32,7 +31,7 @@ export default async function GetInvolvedPage({ params }: PageProps<"/[locale]/g
       <section className="section on-light" aria-labelledby="ways-title">
         <div className="container">
           <SectionHead id="ways-title" title={t.ways.title} />
-          <ul className={s.cards}>
+          <ul className={`${s.cards} ${s.cards3}`}>
             {ways.map((w) => (
               <li key={w.key}>
                 <Link href={localePath(locale, w.href)} className={s.card} style={{ ["--tone" as string]: w.tone } as CSSProperties}>

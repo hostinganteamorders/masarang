@@ -21,7 +21,7 @@ export type CatalogPhoto = {
 
 export const catalog = {
   // ---- pembayaran (diganti staf lewat Admin > Foto)
-  "qris-code": { src: "/qris-placeholder.svg", w: 600, h: 600, color: "#f4f4f4", alt: { en: "QRIS code for donations to Yayasan Masarang", id: "Kode QRIS untuk donasi ke Yayasan Masarang" } },
+  "qris-code": { src: "/qris.png", w: 1135, h: 1600, color: "#f4f4f4", alt: { en: "QRIS code for donations to Yayasan Masarang", id: "Kode QRIS untuk donasi ke Yayasan Masarang" } },
   // ---- restoration/nursery
   "nursery-keeper-seedlings": { src: "/photos/restoration/nursery/nursery-keeper-seedlings_DSC07689.jpg", w: 2000, h: 1333, color: "#6f7353", alt: { en: "A nursery keeper checks seedlings under the shade net.", id: "Petugas persemaian memeriksa bibit di bawah naungan." }, focus: "50% 45%" },
   "seedling-rows": { src: "/photos/restoration/nursery/seedling-rows_DSC07701.jpg", w: 2000, h: 1333, color: "#4e643f", alt: { en: "Rows of young seedlings waiting to be planted out.", id: "Barisan bibit muda yang menunggu ditanam." } },
@@ -113,6 +113,7 @@ export const catalog = {
   "talk-in-the-hall": { src: "/photos/education/lokawaya/talk-in-the-hall_DSC05022.jpg", w: 2000, h: 1334, color: "#473f34", alt: { en: "A speaker presents to a small audience.", id: "Seorang pembicara memaparkan materi kepada peserta." } },
   // ---- education/festival
   "mural-wall-to-colour": { src: "/photos/education/festival/mural-wall-to-colour_DSC0522.jpg", w: 2000, h: 1264, color: "#8d9087", alt: { en: "A line-drawn jungle mural, ready for visitors to colour in.", id: "Mural hutan berupa gambar garis, siap diwarnai pengunjung." } },
+  "titik-tumbuh-sign": { src: "/photos/education/titik-tumbuh-sign.jpg", w: 900, h: 1600, color: "#8a8f86", alt: { en: "The .tumbuh sign at Titik Tumbuh, a wooden frame with the logo at dusk.", id: "Papan .tumbuh di Titik Tumbuh, bingkai kayu dengan logo saat senja." }, focus: "50% 46%" },
   "mural-wall-coloured": { src: "/photos/education/festival/mural-wall-coloured_DSC1150.jpg", w: 2000, h: 1334, color: "#8d8b79", alt: { en: "The same mural wall, now full of colour.", id: "Dinding mural yang sama, kini penuh warna." } },
   "bamboo-talk-stage": { src: "/photos/education/festival/bamboo-talk-stage_DSC1047.jpg", w: 2000, h: 1333, color: "#8e907c", alt: { en: "A talk on the bamboo stage beneath old trees.", id: "Bincang-bincang di panggung bambu di bawah pohon-pohon tua." } },
   "audience-on-mats": { src: "/photos/education/festival/audience-on-mats_DSC1073.jpg", w: 2000, h: 1333, color: "#85877a", alt: { en: "The audience sits on mats in front of the talk stage.", id: "Penonton duduk di atas tikar di depan panggung bincang." } },

@@ -105,7 +105,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {c.footer.network}
           </p>
           <ul className={s.list}>
-            <li>Masarang EU</li>
+            <li>
+              <a href="https://masarang.eu/" target="_blank" rel="noopener noreferrer">
+                Masarang International
+                <span className="sr-only"> ({c.externalNote})</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>

@@ -142,7 +142,7 @@ const en = {
     meta: {
       title: "Our Partners and Network",
       description:
-        "The network and partners of Masarang Foundation: Masarang EU, The Most Sustainable, Trees For All, World Parrot Trust, PGE and more.",
+        "The network and partners of Masarang Foundation: Masarang International, The Most Sustainable, Trees For All, World Parrot Trust, PGE and more.",
     },
     title: "Our Partners",
     subheader: "Working together for people and nature.",
@@ -309,7 +309,7 @@ const id: typeof en = {
     meta: {
       title: "Mitra dan Jaringan Kami",
       description:
-        "Jaringan dan mitra Yayasan Masarang: Masarang EU, The Most Sustainable, Trees For All, World Parrot Trust, PGE, dan lainnya.",
+        "Jaringan dan mitra Yayasan Masarang: Masarang International, The Most Sustainable, Trees For All, World Parrot Trust, PGE, dan lainnya.",
     },
     title: "Mitra Kami",
     subheader: "Bekerja bersama untuk manusia dan alam.",

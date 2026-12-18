@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ActivityList, type Activity } from "@/components/ActivityList";
 import { ExtLink } from "@/components/ExtLink";
 import { MailButton } from "@/components/MailButton";
@@ -178,16 +177,6 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
         <div className="container">
           <SectionHead id="gallery-title" title={t.gallery.title} />
           <Gallery items={photos.education} locale={locale} labelledBy="gallery-title" />
-        </div>
-      </section>
-
-      <section className="section on-dark" aria-label={t.give.cta}>
-        <div className="container">
-          <p>
-            <Link href={localePath(locale, "/support")} className="btn">
-              {t.give.cta}
-            </Link>
-          </p>
         </div>
       </section>
 
