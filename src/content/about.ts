@@ -40,9 +40,9 @@ const en = {
     ],
     recognitionTitle: "Recognition",
     recognition: [
-      "PhD, Wageningen University [field of study to be confirmed]",
+      "PhD, Wageningen University",
       "Ashoka Fellow, 2009",
-      "Bambi Award, 2017/2018, and other awards [to be added once verified]",
+      "Bambi Award, 2017/2018",
     ],
     photoLabel: "Photo of Dr. Willie Smits to be added",
     video: "Video: Aping",
@@ -207,9 +207,9 @@ const id: typeof en = {
     ],
     recognitionTitle: "Penghargaan",
     recognition: [
-      "PhD, Wageningen University [bidang studi akan dikonfirmasi]",
+      "PhD, Wageningen University",
       "Ashoka Fellow, 2009",
-      "Bambi Award, 2017/2018, dan penghargaan lainnya [ditambahkan setelah diverifikasi]",
+      "Bambi Award, 2017/2018",
     ],
     photoLabel: "Foto Dr. Willie Smits akan ditambahkan",
     video: "Video: Aping",

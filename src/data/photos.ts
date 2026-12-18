@@ -28,10 +28,11 @@ export const photos = cmsPhotos("photos", {
 
   /** Kartu "Lokasi Kami" di beranda (rasio 16:10), kuncinya sama dengan id lokasi. */
   siteCards: {
-    // Tasikoki, Gunung Masarang, dan Tulap sengaja kosong sampai foto aslinya ada.
+    // Tasikoki dan Gunung Masarang sengaja kosong sampai foto aslinya ada.
     temboan: pic("nursery-keeper-seedlings"),
     kayuwatu: pic("kayuwatu-mahembang-hills"),
     pulisan: pic("pulisan-palm"),
+    tulap: pic("tulap-turtle-nest"),
     titik: pic("titik-tumbuh-sign"),
   } as Record<string, Pic | undefined>,
 

@@ -13,8 +13,6 @@ import { common } from "@/content/common";
 import { programsCopy } from "@/content/programs";
 import { edutourCatalog } from "@/data/media";
 import { photos } from "@/data/photos";
-import { tasikoki } from "@/data/programs";
-import { num } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
@@ -108,10 +106,7 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
       children: (
         <StatRow
           size="md"
-          stats={[
-            { label: it.outreach.students, value: num(tasikoki.students.v, locale), ph: tasikoki.students.ph },
-            { label: it.outreach.waste, note: it.outreach.wasteNote, value: tasikoki.wasteHouseholds.v, ph: tasikoki.wasteHouseholds.ph },
-          ]}
+          stats={[{ label: it.outreach.students, value: "4,200+" }]}
         />
       ),
     },
@@ -122,6 +117,7 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
       ph: hasPh(it.volunteering.body),
       children: (
         <div style={subStyle}>
+          <StatRow size="md" stats={[{ label: it.volunteering.volunteers, value: "100+" }]} />
           <h4 className="num" style={{ fontSize: "1.5rem" }}>
             {it.volunteering.applyTitle}
           </h4>
