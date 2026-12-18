@@ -70,7 +70,7 @@ const en = {
   },
   sites: {
     title: "Our Sites",
-    lede: "Where our work happens, and what stage each site is at.",
+    lede: "Where our work happens.",
     all: "See All Sites on the Map",
     statusLabel: "Status",
     list: [
@@ -136,6 +136,10 @@ const en = {
       more: "Full Animal Data",
     },
     categories: "In rehabilitation today, by category",
+    eduStats: [
+      { label: "Education visitors since 2023", value: "4,200+" },
+      { label: "Volunteers & interns since 2023", value: "100+" },
+    ],
   },
   programs: {
     title: "Three programs, measured the same way every quarter",
@@ -228,7 +232,7 @@ const id: typeof en = {
   },
   sites: {
     title: "Lokasi Kami",
-    lede: "Tempat kami bekerja, dan tahap perkembangan di setiap lokasi.",
+    lede: "Tempat kami bekerja.",
     all: "Lihat Semua Lokasi di Peta",
     statusLabel: "Status",
     list: [
@@ -290,6 +294,10 @@ const id: typeof en = {
       more: "Data Lengkap Satwa",
     },
     categories: "Dalam rehabilitasi hari ini, per kategori",
+    eduStats: [
+      { label: "Pengunjung edukasi sejak 2023", value: "4.200+" },
+      { label: "Relawan & peserta magang sejak 2023", value: "100+" },
+    ],
   },
   money: {
     ribbonLabel: "Porsi belanja menurut program, TA {year}",

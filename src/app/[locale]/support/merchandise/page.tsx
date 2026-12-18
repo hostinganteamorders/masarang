@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/support/
 export default async function MerchandisePage({ params }: PageProps<"/[locale]/support/merchandise">) {
   const locale = await resolveLocale(params);
   const t = merchCopy[locale];
+  const c = common[locale];
   const waDigits = site.whatsapp.v.replace(/\D/g, "");
+  const waReady = !site.whatsapp.ph && waDigits.length >= 8;
   const anyExample = merch.some((m) => m.ph);
 
   return (
@@ -62,14 +64,24 @@ export default async function MerchandisePage({ params }: PageProps<"/[locale]/s
                   <p className={`num ${s.price}`}>
                     <Ph on={m.ph}>{idrAuto(m.price, locale)}</Ph>
                   </p>
-                  <a
-                    className="btn btn--small"
-                    href={`https://wa.me/${waDigits}?text=${encodeURIComponent(fill(t.list.orderMessage, { name: m.title[locale] }))}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {fill(t.list.order, { name: m.title[locale] })}
-                  </a>
+                  {m.url ? (
+                    <a className="btn btn--small" href={m.url} target="_blank" rel="noopener noreferrer">
+                      {t.list.visit}
+                      <span className="sr-only"> ({c.externalNote})</span>
+                    </a>
+                  ) : (
+                    <a
+                      className="btn btn--small"
+                      href={
+                        waReady
+                          ? `https://wa.me/${waDigits}?text=${encodeURIComponent(fill(t.list.orderMessage, { name: m.title[locale] }))}`
+                          : `mailto:${site.email.v}?subject=${encodeURIComponent(fill(t.list.order, { name: m.title[locale] }))}&body=${encodeURIComponent(fill(t.list.orderMessage, { name: m.title[locale] }))}`
+                      }
+                      {...(waReady ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {fill(t.list.order, { name: m.title[locale] })}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

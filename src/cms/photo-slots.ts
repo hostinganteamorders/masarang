@@ -27,6 +27,7 @@ export const SLOT_LABELS: Record<string, Label> = {
   "heroes.adopt": { label: "Banner Adopsi", where: "/programs/conservation/adopt" },
   "heroes.education": { label: "Banner Edukasi", where: "/programs/education" },
   "about.story": { label: "Sejarah Masarang (foto tegak 4:5)", where: "/about" },
+  "about.founder": { label: "Potret Dr. Willie Smits", where: "/about/founder" },
   "about.land": { label: "Pilar 1: Protecting Nature & Restoring Ecosystems", where: "/about" },
   "about.people": { label: "Pilar 2: Empowering People & Improving Well-being", where: "/about" },
   "about.agriculture": { label: "Pilar 3: Building Sustainable Agriculture & Livelihoods", where: "/about" },

@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ExtLink } from "@/components/ExtLink";
 import { Gallery } from "@/components/Gallery";
-import { GiveBand } from "@/components/GiveBand";
 import { HillsideSlider } from "@/components/HillsideSlider";
 import { DroneCompare } from "@/components/DroneCompare";
 import { SiteViews } from "@/components/SiteViews";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
-import { Ph } from "@/components/Ph";
 import { Photo } from "@/components/Photo";
 import { ProgramTabs } from "@/components/ProgramTabs";
 import { SectionHead } from "@/components/SectionHead";
 import { Split } from "@/components/Split";
 import { StatRow } from "@/components/StatRow";
-import { UpdateItem } from "@/components/UpdateItem";
 import { common } from "@/content/common";
 import { droneCopy } from "@/content/drone";
 import { droneVideos } from "@/data/drone";
@@ -22,14 +17,10 @@ import { siteViewsCopy } from "@/content/siteviews";
 import { siteViews, siteViewSpot } from "@/data/siteviews";
 import { hillsideCopy } from "@/content/hillside";
 import { programsCopy } from "@/content/programs";
-import { tasikokiVideo, tms } from "@/data/media";
-import { SoundVideo } from "@/components/SoundVideo";
-import { giving } from "@/data/organisation";
 import { photos } from "@/data/photos";
 import { restoration } from "@/data/programs";
 import { site } from "@/data/site";
-import { updates } from "@/data/updates";
-import { fill, fullDate, num, pct } from "@/lib/format";
+import { fill, fullDate, num } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
@@ -48,8 +39,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
   const h = hillsideCopy[locale];
   const sv = siteViewsCopy[locale];
   const dr = droneCopy[locale];
-  const hectare = giving.find((g) => g.id === "hectare");
-  const items = updates.filter((u) => u.site === "temboan");
 
   return (
     <>
@@ -132,42 +121,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         </div>
       </section>
 
-      {/* Farmers Empowered */}
-      <section className="section on-restoration" aria-labelledby="farmers-title">
-        <div className="container">
-          <Split
-            ratio="6-5"
-            align="center"
-            left={
-              <div style={{ display: "grid", gap: "1.5rem" }}>
-                <h2 id="farmers-title" className="title-md">
-                  {t.farmers.title}
-                </h2>
-                <p className="lede" style={{ color: "inherit" }}>
-                  <Ph on>{t.farmers.body}</Ph>
-                </p>
-                <StatRow
-                  size="md"
-                  stats={[
-                    { label: t.farmers.count, value: num(restoration.farmers.v, locale), ph: restoration.farmers.ph },
-                    { label: t.farmers.income, value: pct(restoration.incomeIncreasePct.v, locale), ph: restoration.incomeIncreasePct.ph },
-                  ]}
-                />
-                <p style={{ fontSize: "0.95rem" }}>
-                  <Ph on>{t.farmers.note}</Ph>
-                </p>
-                <p>
-                  <ExtLink link={tms} locale={locale} />
-                </p>
-              </div>
-            }
-            right={
-              <Photo pic={photos.restoration.farmers} locale={locale} ratio="4 / 5" sizes="(max-width: 52rem) 100vw, 40vw" />
-            }
-          />
-        </div>
-      </section>
-
       {/* Lereng pulih */}
       <section className="section on-soft" aria-labelledby="hillside-title">
         <div className="container">
@@ -194,17 +147,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         <div className="container">
           <SectionHead id="drone-title" meta={[dr.meta, dr.source]} title={dr.title} lede={dr.body} />
           <DroneCompare locale={locale} copy={dr} videos={droneVideos} />
-          {tasikokiVideo.url && !/youtu|vimeo/.test(tasikokiVideo.url) && (
-            <div style={{ marginTop: "clamp(1.5rem, 4vw, 2.5rem)" }}>
-              <SoundVideo
-                url={tasikokiVideo.url}
-                poster={tasikokiVideo.poster}
-                title={tasikokiVideo.title[locale]}
-                soundOn={dr.soundOn}
-                soundOff={dr.soundOff}
-              />
-            </div>
-          )}
         </div>
       </section>
 
@@ -216,37 +158,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
           <Gallery items={photos.temboan} locale={locale} labelledBy="gallery-title" />
         </div>
       </section>
-
-      {/* Kabar terbaru dari lokasi (tampil hanya bila ada) */}
-      {items.length > 0 && (
-      <section className="section on-light" aria-labelledby="updates-title">
-        <div className="container">
-          <SectionHead id="updates-title" title={t.updates.title} />
-          <div>
-            {items.map((item) => (
-              <UpdateItem key={item.id} item={item} locale={locale} />
-            ))}
-          </div>
-          <p style={{ marginTop: "1.5rem" }}>
-            <Link href={localePath(locale, "/updates")} className="btn btn--ghost">
-              {t.updates.all}
-            </Link>
-          </p>
-        </div>
-      </section>
-      )}
-
-      {hectare && (
-        <GiveBand
-          locale={locale}
-          amount={hectare.amount}
-          ph={hectare.ph}
-          title={hectare.title[locale]}
-          body={hectare.body[locale]}
-          href={localePath(locale, "/support")}
-          cta={t.give.cta}
-        />
-      )}
 
       <NewsletterBand locale={locale} />
     </>

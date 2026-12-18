@@ -28,14 +28,12 @@ export const photos = cmsPhotos("photos", {
 
   /** Kartu "Lokasi Kami" di beranda (rasio 16:10), kuncinya sama dengan id lokasi. */
   siteCards: {
+    // Tasikoki, Gunung Masarang, dan Tulap sengaja kosong sampai foto aslinya ada.
     temboan: pic("nursery-keeper-seedlings"),
     kayuwatu: pic("kayuwatu-mahembang-hills"),
-    tasikoki: pic("cassowary-portrait"),
-    masarang: pic("lookout-tower"),
     pulisan: pic("pulisan-palm"),
-    tulap: pic("beach-from-the-hut"),
     titik: pic("titik-tumbuh-sign"),
-  },
+  } as Record<string, Pic | undefined>,
 
   /** Foto penuh di balik judul halaman dalam. */
   heroes: {
@@ -57,6 +55,8 @@ export const photos = cmsPhotos("photos", {
   about: {
     /** Di samping kisah pendirian (rasio 4:5, tegak). */
     story: pic("hq-lawn-portrait"),
+    /** Halaman Pendiri: potret Dr. Willie Smits. */
+    founder: pic("willie-smits-portrait"),
     /** Di atas ketiga pilar "Apa yang kami kerjakan". */
     land: pic("young-trees-in-grass"),
     wildlife: pic("cockatoo-on-its-perch"),

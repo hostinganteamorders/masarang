@@ -3,7 +3,6 @@ import Link from "next/link";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { LinkCards } from "@/components/LinkCards";
 import { PartnersRow } from "@/components/PartnersRow";
-import { Ph } from "@/components/Ph";
 import { ReportCard } from "@/components/ReportCard";
 import { SectionHead } from "@/components/SectionHead";
 import { StatRow } from "@/components/StatRow";
@@ -12,7 +11,7 @@ import { common } from "@/content/common";
 import { home } from "@/content/home";
 import { adoptCopy } from "@/content/adopt";
 import { photos } from "@/data/photos";
-import { keyFigures, tasikoki } from "@/data/programs";
+import { keyFigures } from "@/data/programs";
 import { reports } from "@/data/reports";
 import { site } from "@/data/site";
 import { catOrder, wildCats, wildTotals } from "@/data/wildlife";
@@ -105,7 +104,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </p>
 
           <h3 style={{ margin: "3rem 0 1rem", fontSize: "1.6rem" }}>{t.impact.education}</h3>
-          <StatRow size="md" stats={[{ label: t.impact.labels.students, value: num(tasikoki.students.v, locale), ph: tasikoki.students.ph }]} />
+          <StatRow size="md" stats={t.impact.eduStats} />
         </div>
       </section>
 
@@ -119,15 +118,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               id: st.id,
               title: st.name,
               body: (
-                <>
-                  {st.programName}
-                  <br />
-                  {t.sites.statusLabel}: <Ph on={st.ph}>{st.status}</Ph>
-                </>
+                <>{st.programName}</>
               ),
               href: localePath(locale, `/programs/${st.program}`),
               color: PROGRAM_COLOR[st.program],
-              photo: photos.siteCards[st.id as keyof typeof photos.siteCards],
+              photo: photos.siteCards[st.id],
               cta: t.pillars[st.program as "restoration" | "conservation" | "education"].cta,
             }))}
           />

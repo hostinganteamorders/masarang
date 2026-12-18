@@ -35,22 +35,4 @@ export const updates: FieldUpdate[] = cmsList<FieldUpdate>("updates", [
       id: "Laporan survei (sedang disusun)",
     },
   },
-  {
-    id: "release-example",
-    date: "2026-03",
-    site: "tasikoki",
-    ph: true,
-    title: {
-      en: "[Example] Release of rehabilitated animals",
-      id: "[Contoh] Pelepasliaran satwa hasil rehabilitasi",
-    },
-    body: {
-      en: "Placeholder entry. Describe the species, number of animals, release site and the agency (BKSDA) that approved it.",
-      id: "Catatan contoh. Jelaskan spesies, jumlah satwa, lokasi pelepasliaran, dan lembaga (BKSDA) yang menyetujuinya.",
-    },
-    evidence: {
-      en: "BKSDA release record, photos",
-      id: "Berita acara BKSDA, foto",
-    },
-  },
 ]);

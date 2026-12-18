@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Ph } from "@/components/Ph";
-import { Portrait } from "@/components/Portrait";
+import { Photo } from "@/components/Photo";
 import { Split } from "@/components/Split";
 import { VideoSlot } from "@/components/VideoSlot";
 import { about } from "@/content/about";
@@ -39,7 +39,7 @@ export default async function FounderPage({ params }: PageProps<"/[locale]/about
           <Split
             ratio="4-7"
             align="start"
-            left={<Portrait name={t.founder.name} placeholder seed={7} />}
+            left={<Photo pic={photos.about.founder} locale={locale} ratio="4 / 5" sizes="(max-width: 52rem) 100vw, 40vw" />}
             right={
               <div className="prose">
                 <h2 id="founder-title" className="title-md" style={{ marginBottom: "0.75rem" }}>
@@ -62,9 +62,6 @@ export default async function FounderPage({ params }: PageProps<"/[locale]/about
                     <li key={r}>{r.includes("[") ? <Ph on>{r}</Ph> : r}</li>
                   ))}
                 </ul>
-                <p style={{ color: "var(--muted)", fontSize: "0.95rem" }}>
-                  <Ph on>{t.founder.photoLabel}</Ph>
-                </p>
               </div>
             }
           />

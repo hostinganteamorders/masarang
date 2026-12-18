@@ -9,6 +9,8 @@ export type MerchItem = {
   price: number;
   /** Foto produk (alamat berkas); kosong = kotak "Foto menyusul". */
   photo: string;
+  /** Tautan ke tempat produk dijual (opsional); bila ada, tombol pesan lewat WhatsApp diganti tautan ini. */
+  url?: string;
   /** Produk dan harga masih contoh. */
   ph: boolean;
 };
@@ -16,26 +18,15 @@ export type MerchItem = {
 /** Produk contoh sampai tim mengirim daftar resmi. Admin dapat menambah, mengubah, atau menghapusnya. */
 export const merch: MerchItem[] = cmsList<MerchItem>("merch", [
   {
-    id: "tote-bag",
-    title: { en: "Tote bag", id: "Tas kain" },
-    body: {
-      en: "Canvas tote bag with the Masarang emblem. Sold to fund our field work.",
-      id: "Tas kain kanvas berlambang Masarang. Hasil penjualan mendukung kerja lapangan kami.",
-    },
-    price: 85_000,
-    photo: "",
-    ph: true,
-  },
-  {
     id: "t-shirt",
     title: { en: "T-shirt", id: "Kaos" },
     body: {
       en: "Cotton T-shirt printed with a Sulawesi species.",
       id: "Kaos katun bergambar satwa Sulawesi.",
     },
-    price: 150_000,
-    photo: "",
-    ph: true,
+    price: 200_000,
+    photo: "/merch/t-shirt.jpg",
+    ph: false,
   },
   {
     id: "palm-sugar",
@@ -44,8 +35,10 @@ export const merch: MerchItem[] = cmsList<MerchItem>("merch", [
       en: "Palm sugar made by the farmers we work with in Temboan.",
       id: "Gula aren buatan petani mitra kami di Temboan.",
     },
-    price: 45_000,
+    price: 35_000,
     photo: "",
-    ph: true,
+    /** Dijual lewat situs TMS; kartunya menautkan ke sana. */
+    url: "https://www.themostsustainable.com",
+    ph: false,
   },
 ]);

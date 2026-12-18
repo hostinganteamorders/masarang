@@ -21,6 +21,11 @@ export const adoptPrices: Record<AdoptGroup, Partial<Record<AdoptPackage, number
 /** Harga Rimba per bulan, dibulatkan ke ribuan (Rp121.000, Rp108.000, Rp79.000). */
 export const perMonth = (group: AdoptGroup): number => Math.round(adoptPrices[group].rimba / 12 / 1000) * 1000;
 
+/** Harga paket termurah untuk satu kelompok (Rp), dan untuk seluruh kelompok. */
+export const lowestPrice = (group: AdoptGroup): number =>
+  Math.min(...[adoptPrices[group].tunas, adoptPrices[group].dahan, adoptPrices[group].rimba].filter((n): n is number => typeof n === "number"));
+export const lowestPriceAll = (): number => Math.min(...(Object.keys(adoptPrices) as AdoptGroup[]).map(lowestPrice));
+
 export const adoptPackageOrder: AdoptPackage[] = ["tunas", "dahan", "rimba"];
 
 export type AdoptAnimal = {
@@ -43,14 +48,14 @@ export type AdoptAnimal = {
 };
 
 export const adoptAnimals: AdoptAnimal[] = [
-  { id: "betty", group: "primates", name: { en: "Betty", id: "Betty" }, species: { en: "Siamang", id: "Siamang" }, latin: "Symphalangus syndactylus" },
-  { id: "samsu", group: "primates", name: { en: "Samsu", id: "Samsu" }, species: { en: "Siamang", id: "Siamang" }, latin: "Symphalangus syndactylus" },
-  { id: "luke", group: "primates", name: { en: "Luke", id: "Luke" }, species: { en: "Crested black macaque (yaki)", id: "Yaki" }, latin: "Macaca nigra", pending: true },
+  { id: "betty", photo: "adopt-betty", group: "primates", name: { en: "Betty", id: "Betty" }, species: { en: "Siamang", id: "Siamang" }, latin: "Symphalangus syndactylus" },
+  { id: "samsu", photo: "adopt-samsu", group: "primates", name: { en: "Samsu", id: "Samsu" }, species: { en: "Siamang", id: "Siamang" }, latin: "Symphalangus syndactylus" },
+  { id: "luke", photo: "adopt-luke", group: "primates", name: { en: "Luke", id: "Luke" }, species: { en: "Crested black macaque (yaki)", id: "Yaki" }, latin: "Macaca nigra", pending: true },
   { id: "binbin-bonbon", group: "sunbears", name: { en: "Binbin & Bonbon", id: "Binbin & Bonbon" }, species: { en: "Sun bear", id: "Beruang madu" }, latin: "Helarctos malayanus", pair: true },
   { id: "jackson", group: "sunbears", name: { en: "Jackson", id: "Jackson" }, species: { en: "Sun bear", id: "Beruang madu" }, latin: "Helarctos malayanus" },
   { id: "cassowary", group: "birds", name: { en: "Double-wattled cassowary", id: "Kasuari gelambir ganda" }, species: { en: "Adopted by species", id: "Diadopsi per jenis" }, latin: "Casuarius casuarius", photo: "cassowary-portrait" },
   { id: "sea-eagle", group: "birds", name: { en: "White-bellied sea eagle", id: "Elang-laut perut putih" }, species: { en: "Adopted by species", id: "Diadopsi per jenis" }, latin: "Haliaeetus leucogaster", photo: "white-bellied-sea-eagle" },
   { id: "cockatoo", group: "birds", name: { en: "Yellow-crested cockatoo", id: "Kakatua jambul kuning" }, species: { en: "Adopted by species", id: "Diadopsi per jenis" }, latin: "Cacatua sulphurea", photo: "cockatoo-on-its-perch" },
-  { id: "bandot", group: "reptiles", name: { en: "Bandot", id: "Bandot" }, species: { en: "Saltwater crocodile", id: "Buaya muara" }, latin: "Crocodylus porosus" },
+  { id: "bandot", photo: "adopt-bandot", group: "reptiles", name: { en: "Bandot", id: "Bandot" }, species: { en: "Saltwater crocodile", id: "Buaya muara" }, latin: "Crocodylus porosus" },
   { id: "arnold", group: "reptiles", name: { en: "Arnold", id: "Arnold" }, species: { en: "Malaysian giant turtle", id: "Bajuku" }, latin: "Orlitia borneensis" },
 ];

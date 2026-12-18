@@ -6,11 +6,11 @@ const en = {
   meta: {
     title: "Adopt an Animal at Tasikoki: Sahabat Satwa Tasikoki",
     description:
-      "Be a friend to a rescued animal. Adopt a siamang, sun bear, bird or reptile at Tasikoki Wildlife Centre in North Sulawesi and follow its care, from Rp79,000 a month.",
+      "Be a friend to a rescued animal. Adopt a siamang, sun bear, bird or reptile at Tasikoki Wildlife Centre in North Sulawesi and follow its care, with packages from Rp400,000.",
   },
   hero: {
     title: "Sahabat Satwa Tasikoki",
-    lede: "Be a friend to a rescued animal. Adopt one of the animals at Tasikoki Wildlife Centre and follow their care, from {price} a month.",
+    lede: "Be a friend to a rescued animal. Adopt one of the animals at Tasikoki Wildlife Centre and follow their care, with packages from {price}.",
     adopt: "Adopt Now",
     meet: "Meet the Animals",
   },
@@ -49,7 +49,7 @@ const en = {
       reptiles: "Reptiles",
     },
     card: {
-      from: "From {price} a month",
+      from: "From {price}",
       packages: "Packages",
       adopt: "Adopt {name}",
       pending: "Profile coming soon",
@@ -108,11 +108,11 @@ const id: typeof en = {
   meta: {
     title: "Adopsi Satwa di Tasikoki: Sahabat Satwa Tasikoki",
     description:
-      "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi siamang, beruang madu, burung, atau reptil di Tasikoki Wildlife Centre, Sulawesi Utara, dan ikuti perawatannya, mulai Rp79.000 per bulan.",
+      "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi siamang, beruang madu, burung, atau reptil di Tasikoki Wildlife Centre, Sulawesi Utara, dan ikuti perawatannya, dengan paket mulai Rp400.000.",
   },
   hero: {
     title: "Sahabat Satwa Tasikoki",
-    lede: "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi salah satu satwa di Tasikoki Wildlife Centre dan ikuti perawatannya, mulai {price} per bulan.",
+    lede: "Jadilah sahabat bagi satwa yang diselamatkan. Adopsi salah satu satwa di Tasikoki Wildlife Centre dan ikuti perawatannya, dengan paket mulai {price}.",
     adopt: "Adopsi Sekarang",
     meet: "Kenali Satwanya",
   },
@@ -151,7 +151,7 @@ const id: typeof en = {
       reptiles: "Reptil",
     },
     card: {
-      from: "Mulai {price} per bulan",
+      from: "Mulai {price}",
       packages: "Paket",
       adopt: "Adopsi {name}",
       pending: "Profil menyusul",

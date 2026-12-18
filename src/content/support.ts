@@ -24,7 +24,7 @@ const en = {
   },
   sponsor: {
     title: "Adopt an animal",
-    body: "Adopt a siamang, sun bear, bird or reptile at Tasikoki from {amount} a month. Your gift feeds and cares for your animal and the others at the centre.",
+    body: "Adopt a siamang, sun bear, bird or reptile at Tasikoki from {amount}. Your gift feeds and cares for your animal and the others at the centre.",
     cta: "Adopt an Animal",
   },
   bank: {
@@ -98,7 +98,7 @@ const id: typeof en = {
   },
   sponsor: {
     title: "Adopsi satwa",
-    body: "Adopsi siamang, beruang madu, burung, atau reptil di Tasikoki mulai {amount} per bulan. Donasi Anda membiayai pakan dan perawatan satwa pilihan Anda serta satwa lain di pusat rehabilitasi.",
+    body: "Adopsi siamang, beruang madu, burung, atau reptil di Tasikoki mulai {amount}. Donasi Anda membiayai pakan dan perawatan satwa pilihan Anda serta satwa lain di pusat rehabilitasi.",
     cta: "Adopsi Satwa",
   },
   bank: {

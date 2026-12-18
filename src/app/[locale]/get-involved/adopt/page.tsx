@@ -12,6 +12,8 @@ import {
   adoptGroupOrder,
   adoptPackageOrder,
   adoptPrices,
+  lowestPrice,
+  lowestPriceAll,
   perMonth,
   type AdoptGroup,
 } from "@/data/adoption";
@@ -35,7 +37,7 @@ export default async function AdoptPlanPage({ params }: PageProps<"/[locale]/get
   const form = site.adoptionForm;
   const terms = site.adoptionTerms;
   const external = { target: "_blank", rel: "noopener noreferrer" } as const;
-  const lowest = idr(perMonth("reptiles"), locale);
+  const lowest = idr(lowestPriceAll(), locale);
   const steps = t.how.steps.map((st) => ({ title: st.title, body: fill(st.body, { email: site.email.v }) }));
   const packageIds = [...adoptPackageOrder, "intl"] as const;
 
@@ -125,7 +127,7 @@ export default async function AdoptPlanPage({ params }: PageProps<"/[locale]/get
                             </dl>
                           ) : null}
                           {a.story ? <p>{a.story[locale]}</p> : null}
-                          <p className={s.price}>{fill(t.meet.card.from, { price: idr(perMonth(g), locale) })}</p>
+                          <p className={s.price}>{fill(t.meet.card.from, { price: idr(lowestPrice(g), locale) })}</p>
                           <p className={s.species}>
                             {t.meet.card.packages}: {offered.map((p) => t.packages.names[p]).join(" · ")}
                           </p>

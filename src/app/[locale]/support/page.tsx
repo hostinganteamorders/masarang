@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BankCard } from "@/components/BankCard";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { MailButton } from "@/components/MailButton";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { Pillars } from "@/components/Pillars";
 import { SectionHead } from "@/components/SectionHead";
 import { supportCopy } from "@/content/support";
 import { photos } from "@/data/photos";
-import { features, site } from "@/data/site";
-import { localePath } from "@/lib/i18n";
+import { site } from "@/data/site";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,7 +21,6 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
   const t = supportCopy[locale];
   const waDigits = site.whatsapp.v.replace(/\D/g, "");
   const qris = photos.qris;
-  const colors = ["var(--restoration)", "var(--conservation)", "var(--education)"];
 
   return (
     <>
@@ -74,28 +70,6 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
               </MailButton>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Yang Anda terima kembali */}
-      <section className="section on-light" aria-labelledby="back-title">
-        <div className="container">
-          <SectionHead id="back-title" title={t.back.title} />
-          <Pillars
-            items={t.back.items.map((item, i) => ({
-              id: item.title,
-              title: item.title,
-              body: item.body,
-              color: colors[i % colors.length],
-            }))}
-          />
-          {features.transparency && (
-            <p style={{ marginTop: "2.25rem" }}>
-              <Link href={localePath(locale, "/transparency")} className="btn btn--ghost">
-                {t.back.cta}
-              </Link>
-            </p>
-          )}
         </div>
       </section>
 

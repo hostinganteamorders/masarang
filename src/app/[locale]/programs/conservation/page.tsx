@@ -2,11 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryTiles } from "@/components/CategoryCards";
 import { Gallery } from "@/components/Gallery";
-import { GiveBand } from "@/components/GiveBand";
-import { Milestones } from "@/components/Milestones";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
-import { Ph } from "@/components/Ph";
 import { Photo } from "@/components/Photo";
 import { VideoSlot } from "@/components/VideoSlot";
 import { ProgramTabs } from "@/components/ProgramTabs";
@@ -19,15 +16,12 @@ import { UpdateItem } from "@/components/UpdateItem";
 import { adoptCopy } from "@/content/adopt";
 import { common } from "@/content/common";
 import { programsCopy } from "@/content/programs";
-import { supportCopy } from "@/content/support";
 import { wildFlows, wildTotals, wildlifeAsOf } from "@/data/wildlife";
-import { sponsorFrom } from "@/data/organisation";
 import { photos } from "@/data/photos";
 import { tasikokiVideo } from "@/data/media";
-import { forestProtection, homeImpact, tasikoki } from "@/data/programs";
+import { homeImpact } from "@/data/programs";
 import { updates } from "@/data/updates";
-import { fill, fullDate, idrAuto, monthYear, num } from "@/lib/format";
-import { fillNode } from "@/lib/node";
+import { fill, monthYear, num } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
@@ -45,7 +39,6 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
   const c = common[locale];
   const a = adoptCopy[locale];
   const items = updates.filter((u) => u.site === "tasikoki");
-  const turtle = tasikoki.milestones.filter((m) => m.id !== "waste");
   const flowEntered = wildFlows.reduce((n, f) => n + f.entered, 0);
   const flowReleased = wildFlows.reduce((n, f) => n + f.released + f.translocated, 0);
 
@@ -177,71 +170,16 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
       {/* Sea Turtle Project */}
       <section className="section on-light" aria-labelledby="turtle-title">
         <div className="container">
-          <Split
-            ratio="5-6"
-            left={
-              <div style={{ display: "grid", gap: "1.5rem" }}>
-                <h2 id="turtle-title" className="title-md">
-                  {t.turtle.title}
-                </h2>
-                {t.turtle.body.map((p) => (
-                  <p key={p} className="lede">
-                    {p}
-                  </p>
-                ))}
-                <p>
-                  <Ph on>{t.turtle.adopt}</Ph>
-                </p>
-              </div>
-            }
-            right={
-              <div style={{ display: "grid", gap: "1.25rem" }}>
-                <h3 className="title-md" style={{ fontSize: "clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem)" }}>
-                  {t.turtle.status}
-                </h3>
-                <Milestones items={turtle} locale={locale} />
-              </div>
-            }
-          />
-        </div>
-      </section>
-
-      {/* Forest Protection */}
-      <section className="section on-conservation" aria-labelledby="forest-title">
-        <div className="container">
-          <Split
-            ratio="6-5"
-            align="center"
-            left={
-              <div style={{ display: "grid", gap: "1.5rem" }}>
-                <h2 id="forest-title" className="title-md">
-                  {t.forest.title}
-                </h2>
-                <p className="lede" style={{ color: "inherit" }}>
-                  <Ph on>{t.forest.body}</Ph>
-                </p>
-              </div>
-            }
-            right={
-              <StatRow
-                stats={[
-                  {
-                    label: t.forest.stat,
-                    value: forestProtection.ha.v,
-                    unit: c.labels.ha,
-                    ph: forestProtection.ha.ph,
-                  },
-                ]}
-              />
-            }
-          />
-        </div>
-      </section>
-
-      {/* Data keanekaragaman hayati */}
-      <section className="section on-dark" aria-labelledby="biodiversity-title">
-        <div className="container">
-          <SectionHead id="biodiversity-title" title={t.biodiversity.title} lede={<Ph on>{t.biodiversity.body}</Ph>} />
+          <div style={{ display: "grid", gap: "1.5rem", maxWidth: "46rem" }}>
+            <h2 id="turtle-title" className="title-md">
+              {t.turtle.title}
+            </h2>
+            {t.turtle.body.map((p) => (
+              <p key={p} className="lede">
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -262,25 +200,8 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
               <UpdateItem key={item.id} item={item} locale={locale} />
             ))}
           </div>
-          <p style={{ marginTop: "1.5rem" }}>
-            <Link href={localePath(locale, "/updates")} className="btn btn--ghost">
-              {t.updates.all}
-            </Link>
-          </p>
         </div>
       </section>
-
-      <GiveBand
-        locale={locale}
-        amount={sponsorFrom.v}
-        ph={sponsorFrom.ph}
-        title={supportCopy[locale].sponsor.title}
-        body={fillNode(supportCopy[locale].sponsor.body, {
-          amount: <Ph on={sponsorFrom.ph}>{idrAuto(sponsorFrom.v, locale)}</Ph>,
-        })}
-        href={localePath(locale, "/get-involved/adopt")}
-        cta={t.give.cta}
-      />
 
       <NewsletterBand locale={locale} />
     </>

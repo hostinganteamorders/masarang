@@ -87,7 +87,7 @@ const en = {
   },
   how: {
     title: "Adopt one of these animals",
-    body: "A symbolic adoption pays for the food, veterinary care and enrichment of the animal you choose and the others at Tasikoki. Packages start at {price} a month.",
+    body: "A symbolic adoption pays for the food, veterinary care and enrichment of the animal you choose and the others at Tasikoki. Packages start at {price}.",
     cta: "Adopt an Animal",
   },
 };
@@ -178,7 +178,7 @@ const id: typeof en = {
   },
   how: {
     title: "Adopsi salah satu satwa ini",
-    body: "Adopsi simbolis membiayai pakan, perawatan dokter hewan, dan pengayaan bagi satwa pilihan Anda serta satwa lain di Tasikoki. Paket mulai {price} per bulan.",
+    body: "Adopsi simbolis membiayai pakan, perawatan dokter hewan, dan pengayaan bagi satwa pilihan Anda serta satwa lain di Tasikoki. Paket mulai {price}.",
     cta: "Adopsi Satwa",
   },
 };
