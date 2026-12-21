@@ -484,3 +484,17 @@ a {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Teks pengantar yang memenuhi lebar halaman dibagi dua kolom agar baris tetap nyaman dibaca. */
+.prose .cols2 > p,
+.prose .cols2 > p + p {
+  max-width: none;
+  margin: 0 0 1em;
+  break-inside: avoid;
+}
+@media (min-width: 52rem) {
+  .cols2 {
+    column-count: 2;
+    column-gap: 3.5rem;
+  }
+}

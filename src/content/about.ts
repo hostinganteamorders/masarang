@@ -112,7 +112,7 @@ const en = {
     meta: {
       title: "Our Sites: Where We Work in North Sulawesi",
       description:
-        "Map and profiles of Masarang Foundation's sites: Mount Masarang, Temboan, Pulisan, Tasikoki, Tulap, Salimburung Island and Titik Tumbuh.",
+        "Map and profiles of Masarang Foundation's sites: Mount Masarang, Temboan, Pulisan, Tasikoki, Tulap and Titik Tumbuh.",
     },
     title: "Our Sites",
     subheader: "Where our work takes root.",
@@ -133,7 +133,6 @@ const en = {
       { id: "kayuwatu", name: "Kayuwatu & Mahembang", program: "restoration", body: "More than 10 ha under restoration." },
       { id: "tasikoki", name: "Tasikoki Wildlife Centre, North Minahasa", program: "conservation", body: "Established in 2004, the centre focuses on wildlife rescue and rehabilitation, with around 400 animals currently under its care." },
       { id: "tulap", name: "Tulap, Minahasa", program: "conservation", body: "A 14 ha sea turtle nesting area where five species of sea turtles nest. Around 20,000 hatchlings are released each year." },
-      { id: "salimburung", name: "Salimburung Island", program: "conservation", associated: true, body: "A 6 ha island reserve managed under a 25-year agreement." },
       { id: "lahendong", name: "Palm Sugar Factory, Lahendong", program: "livelihood", associated: true, body: "Geothermal-powered palm sugar production facility operating since 2006." },
       { id: "titik", name: "Titik Tumbuh, Tomohon", program: "education", body: "Home to Masarang Foundation's headquarters, the Walanda Library, and the Woloan Amphitheater." },
     ],
@@ -279,7 +278,7 @@ const id: typeof en = {
     meta: {
       title: "Lokasi Kami: Tempat Kami Bekerja di Sulawesi Utara",
       description:
-        "Peta dan profil lokasi Yayasan Masarang: Gunung Masarang, Temboan, Pulisan, Tasikoki, Tulap, Pulau Salimburung, dan Titik Tumbuh.",
+        "Peta dan profil lokasi Yayasan Masarang: Gunung Masarang, Temboan, Pulisan, Tasikoki, Tulap, dan Titik Tumbuh.",
     },
     title: "Lokasi Kami",
     subheader: "Tempat di mana upaya kami berakar dan bertumbuh.",
@@ -300,7 +299,6 @@ const id: typeof en = {
       { id: "kayuwatu", name: "Kayuwatu & Mahembang", program: "restoration", body: "Lebih dari 10 ha lahan dalam proses restorasi." },
       { id: "tasikoki", name: "Tasikoki Wildlife Centre, Minahasa Utara", program: "conservation", body: "Didirikan pada tahun 2004, pusat ini berfokus pada penyelamatan dan rehabilitasi satwa, dengan sekitar 400 satwa yang saat ini berada dalam perawatan." },
       { id: "tulap", name: "Tulap, Minahasa", program: "conservation", body: "Kawasan pantai peneluran penyu seluas 14 ha, tempat lima jenis penyu bertelur. Sekitar 20.000 tukik dilepasliarkan setiap tahun." },
-      { id: "salimburung", name: "Pulau Salimburung", program: "conservation", associated: true, body: "Kawasan konservasi pulau seluas 6 ha yang dikelola berdasarkan perjanjian kerja sama selama 25 tahun." },
       { id: "lahendong", name: "Pabrik Gula Aren, Lahendong", program: "livelihood", associated: true, body: "Fasilitas produksi gula aren yang menggunakan energi panas bumi dan telah beroperasi sejak tahun 2006." },
       { id: "titik", name: "Titik Tumbuh, Tomohon", program: "education", body: "Lokasi kantor pusat Yayasan Masarang, Perpustakaan Walanda, dan Amfiteater Woloan." },
     ],

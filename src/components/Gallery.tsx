@@ -94,7 +94,7 @@ export function Gallery({
               <Image key={current.key} src={current.src} alt={current.alt[locale]} fill sizes="100vw" className={s.full} />
             </div>
             <div className={s.bar}>
-              <p id={titleId} className={s.caption}>
+              <p id={titleId} className="sr-only">
                 {current.alt[locale]}
               </p>
               <p className={s.count}>

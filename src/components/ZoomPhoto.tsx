@@ -46,7 +46,7 @@ function PhotoDialog({
             <Image src={pic.src} alt={pic.alt[locale]} fill sizes="100vw" className={g.full} />
           </div>
           <div className={g.bar}>
-            <p id={titleId} className={g.caption}>
+            <p id={titleId} className="sr-only">
               {pic.alt[locale]}
             </p>
             <div className={g.buttons}>
@@ -135,9 +135,6 @@ export function ZoomPhoto({
           className={s.image}
           style={{ objectPosition: pic.focus }}
         />
-        <figcaption className={s.cap} aria-hidden="true">
-          {pic.alt[locale]}
-        </figcaption>
         <button
           type="button"
           className={s.zoom}

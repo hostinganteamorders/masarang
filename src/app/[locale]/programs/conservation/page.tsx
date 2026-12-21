@@ -59,15 +59,17 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
       {/* Pengantar program */}
       <section className="section on-soft" aria-labelledby="intro-title">
         <div className="container">
-          <div className="prose" style={{ maxWidth: "46rem" }}>
+          <div className="prose" style={{ maxWidth: "none" }}>
             <h2 id="intro-title" className="title-md" style={{ marginBottom: "1.5rem" }}>
               {t.intro.title}
             </h2>
-            {t.intro.body.map((p) => (
-              <p key={p} style={{ fontSize: "1.15rem" }}>
-                {p}
-              </p>
-            ))}
+            <div className="cols2">
+              {t.intro.body.map((p) => (
+                <p key={p} style={{ fontSize: "1.15rem" }}>
+                  {p}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -116,27 +118,29 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
             <Steps steps={t.tasikoki.journey} />
           </div>
 
-          <div className="prose" style={{ maxWidth: "46rem", marginTop: "3rem" }}>
-            {t.tasikoki.after.map((p) => (
-              <p key={p} style={{ fontSize: "1.1rem" }}>
-                {p}
+          <div className="prose" style={{ maxWidth: "none", marginTop: "3rem" }}>
+            <div className="cols2">
+              {t.tasikoki.after.map((p) => (
+                <p key={p} style={{ fontSize: "1.1rem" }}>
+                  {p}
+                </p>
+              ))}
+              <p style={{ fontSize: "1.1rem" }}>
+                {fill(t.tasikoki.numbers, {
+                  entered: num(flowEntered, locale),
+                  species: num(homeImpact.speciesRescued.v, locale),
+                  released: num(flowReleased, locale),
+                  inCare: num(wildTotals.inCare, locale),
+                  date: monthYear(wildlifeAsOf, locale),
+                })}
               </p>
-            ))}
-            <p style={{ fontSize: "1.1rem" }}>
-              {fill(t.tasikoki.numbers, {
-                entered: num(flowEntered, locale),
-                species: num(homeImpact.speciesRescued.v, locale),
-                released: num(flowReleased, locale),
-                inCare: num(wildTotals.inCare, locale),
-                date: monthYear(wildlifeAsOf, locale),
-              })}
-            </p>
-            <p style={{ fontSize: "1.1rem" }}>
-              {t.tasikoki.adoptLead}{" "}
-              <Link href={localePath(locale, "/get-involved/adopt")} className="btn btn--ghost">
-                {t.tasikoki.adoptCta}
-              </Link>
-            </p>
+              <p style={{ fontSize: "1.1rem" }}>
+                {t.tasikoki.adoptLead}{" "}
+                <Link href={localePath(locale, "/get-involved/adopt")} className="btn btn--ghost">
+                  {t.tasikoki.adoptCta}
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -170,16 +174,23 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
       {/* Sea Turtle Project */}
       <section className="section on-light" aria-labelledby="turtle-title">
         <div className="container">
-          <div style={{ display: "grid", gap: "1.5rem", maxWidth: "46rem" }}>
-            <h2 id="turtle-title" className="title-md">
-              {t.turtle.title}
-            </h2>
-            {t.turtle.body.map((p) => (
-              <p key={p} className="lede">
-                {p}
-              </p>
-            ))}
-          </div>
+          <Split
+            ratio="6-5"
+            align="center"
+            left={
+              <div style={{ display: "grid", gap: "1.5rem" }}>
+                <h2 id="turtle-title" className="title-md">
+                  {t.turtle.title}
+                </h2>
+                {t.turtle.body.map((p) => (
+                  <p key={p} className="lede">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            }
+            right={<Photo pic={photos.siteCards.tulap!} locale={locale} ratio="4 / 3" sizes="(max-width: 52rem) 100vw, 40vw" />}
+          />
         </div>
       </section>
 

@@ -24,6 +24,7 @@ import { localePath } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
 import s from "@/components/Adoption.module.css";
+import { photos } from "@/data/photos";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/get-involved/adopt">): Promise<Metadata> {
   const locale = await resolveLocale(params);
@@ -47,6 +48,7 @@ export default async function AdoptPlanPage({ params }: PageProps<"/[locale]/get
         locale={locale}
         accent="conservation"
         seed={21}
+        image={photos.heroes.tasikoki}
         crumbs={[{ text: c.nav.involved, href: localePath(locale, "/get-involved") }, { text: c.nav.involvedAdopt }]}
         title={t.hero.title}
         lede={fill(t.hero.lede, { price: lowest })}

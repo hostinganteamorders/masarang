@@ -9,6 +9,7 @@ import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
 import s from "@/components/Involved.module.css";
 import type { CSSProperties } from "react";
+import { photos } from "@/data/photos";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/get-involved">): Promise<Metadata> {
   const locale = await resolveLocale(params);
@@ -26,7 +27,7 @@ export default async function GetInvolvedPage({ params }: PageProps<"/[locale]/g
 
   return (
     <>
-      <PageHero locale={locale} accent="conservation" seed={11} title={t.hero.title} lede={t.hero.lede} />
+      <PageHero locale={locale} accent="conservation" seed={11} title={t.hero.title} lede={t.hero.lede} image={photos.heroes.involved} />
 
       <section className="section on-light" aria-labelledby="ways-title">
         <div className="container">

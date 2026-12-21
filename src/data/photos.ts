@@ -28,11 +28,12 @@ export const photos = cmsPhotos("photos", {
 
   /** Kartu "Lokasi Kami" di beranda (rasio 16:10), kuncinya sama dengan id lokasi. */
   siteCards: {
-    // Tasikoki dan Gunung Masarang sengaja kosong sampai foto aslinya ada.
+    // Gunung Masarang sengaja kosong sampai foto aslinya ada.
     temboan: pic("nursery-keeper-seedlings"),
     kayuwatu: pic("kayuwatu-mahembang-hills"),
     pulisan: pic("pulisan-palm"),
     tulap: pic("tulap-turtle-nest"),
+    tasikoki: pic("volunteer-cage-care"),
     titik: pic("titik-tumbuh-sign"),
   } as Record<string, Pic | undefined>,
 
@@ -45,6 +46,8 @@ export const photos = cmsPhotos("photos", {
     tasikoki: pic("lories-on-a-branch"),
     adopt: pic("macaque-behind-bars"),
     education: pic("library-workshop"),
+    involved: pic("field-staff-in-green-shirts"),
+    updates: pic("researchers-in-the-forest"),
   },
 
   /** Halaman Edukasi: foto di samping kegiatan yang fotonya jelas cocok. */

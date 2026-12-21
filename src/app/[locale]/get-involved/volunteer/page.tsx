@@ -48,14 +48,16 @@ export default async function Page({ params }: PageProps<"/[locale]/get-involved
         </div>
       </section>
       <section className="section on-dark" aria-labelledby="how-title">
-        <div className="container" style={{ display: "grid", gap: "1.25rem", justifyItems: "start", maxWidth: "46rem", marginInline: 0 }}>
-          <h2 id="how-title" className="title-md">
-            {t.how.title}
-          </h2>
-          <p className="lede">{t.how.body}</p>
-          <MailButton locale={locale} mail="volunteer">
-            {t.how.cta}
-          </MailButton>
+        <div className="container">
+          <div style={{ display: "grid", gap: "1.25rem", justifyItems: "start", maxWidth: "46rem" }}>
+            <h2 id="how-title" className="title-md">
+              {t.how.title}
+            </h2>
+            <p className="lede">{t.how.body}</p>
+            <MailButton locale={locale} mail="volunteer">
+              {t.how.cta}
+            </MailButton>
+          </div>
         </div>
       </section>
       <NewsletterBand locale={locale} />

@@ -10,6 +10,7 @@ import { site } from "@/data/site";
 import { fill, fullDate } from "@/lib/format";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/data/photos";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/updates">): Promise<Metadata> {
   const locale = await resolveLocale(params);
@@ -29,6 +30,7 @@ export default async function UpdatesPage({ params }: PageProps<"/[locale]/updat
         meta={[fill(c.labels.updated, { date: fullDate(site.lastUpdated, locale) })]}
         title={t.hero.title}
         lede={t.hero.lede}
+        image={photos.heroes.updates}
       />
 
 
