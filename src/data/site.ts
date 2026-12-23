@@ -27,6 +27,8 @@ export const site = cmsValues("site", {
   adoptionForm: "https://forms.gle/VmJqRJmXd6tRVgCC7",
   /** Syarat dan Ketentuan adopsi (PDF v1.0, ID-EN). Setelah halaman ini tayang, ganti dengan halaman di situs ini. */
   adoptionTerms: "https://drive.google.com/file/d/1Td46NV2uF__bjV6s9jwPJwymLCS5f8wN/view",
+  /** Katalog merchandise (PDF di Google Drive). */
+  merchCatalogue: "https://drive.google.com/file/d/1RNdUtwcKRDyes60C-nobzU7WKVJNxzxy/view?usp=drive_link",
   /** Media sosial. Alamat kosong = tampil sebagai teks tanpa tautan. */
   social: {
     instagramHandle: "@masarang.id",

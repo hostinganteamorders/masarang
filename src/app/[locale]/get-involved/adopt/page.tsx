@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { MailButton } from "@/components/MailButton";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { SectionHead } from "@/components/SectionHead";
@@ -246,32 +245,32 @@ export default async function AdoptPlanPage({ params }: PageProps<"/[locale]/get
 
       {/* Tombol penutup */}
       <section className="section on-light" aria-labelledby="end-title">
-        <div className="container">
+        <div className="container split-end">
           <h2 id="end-title" className="title-md">
             {t.end.title}
           </h2>
-          <div className={s.actions}>
-            {form ? (
-              <a href={form} className="btn" {...external}>
-                {t.end.adopt}
-                <span className="sr-only"> ({c.externalNote})</span>
-              </a>
-            ) : null}
-            {terms ? (
-              <a href={terms} className="btn btn--ghost" {...external}>
-                {t.end.terms} ({t.end.termsNote})
-                <span className="sr-only"> ({c.externalNote})</span>
-              </a>
-            ) : null}
+          <div>
+            <div className={s.actions}>
+              {form ? (
+                <a href={form} className="btn" {...external}>
+                  {t.end.adopt}
+                  <span className="sr-only"> ({c.externalNote})</span>
+                </a>
+              ) : null}
+              {terms ? (
+                <a href={terms} className="btn btn--ghost" {...external}>
+                  {t.end.terms} ({t.end.termsNote})
+                  <span className="sr-only"> ({c.externalNote})</span>
+                </a>
+              ) : null}
+            </div>
+            <p style={{ marginTop: "1.5rem", fontWeight: 600 }}>{t.end.questions}</p>
+            <MailButton locale={locale} mail="adopt" ghost>
+              {c.footer.emailUs}
+            </MailButton>
           </div>
-          <p style={{ marginTop: "1.5rem", fontWeight: 600 }}>{t.end.questions}</p>
-          <MailButton locale={locale} mail="adopt" ghost>
-            {c.footer.emailUs}
-          </MailButton>
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

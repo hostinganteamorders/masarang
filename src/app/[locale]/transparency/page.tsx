@@ -5,7 +5,6 @@ import { DocumentsTable } from "@/components/DocumentsTable";
 import { FinanceExplorer } from "@/components/FinanceExplorer";
 import { GiveBand } from "@/components/GiveBand";
 import { GovernanceList, Principles } from "@/components/Governance";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Ph } from "@/components/Ph";
 import { SectionHead } from "@/components/SectionHead";
@@ -113,8 +112,6 @@ export default async function TransparencyPage({ params }: PageProps<"/[locale]/
           <Principles locale={locale} />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

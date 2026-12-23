@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LinkCards } from "@/components/LinkCards";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { SectionHead } from "@/components/SectionHead";
 import { about } from "@/content/about";
@@ -45,8 +44,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

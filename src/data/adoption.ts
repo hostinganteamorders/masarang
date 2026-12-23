@@ -57,5 +57,5 @@ export const adoptAnimals: AdoptAnimal[] = [
   { id: "sea-eagle", group: "birds", name: { en: "White-bellied sea eagle", id: "Elang-laut perut putih" }, species: { en: "Adopted by species", id: "Diadopsi per jenis" }, latin: "Haliaeetus leucogaster", photo: "white-bellied-sea-eagle" },
   { id: "cockatoo", group: "birds", name: { en: "Yellow-crested cockatoo", id: "Kakatua jambul kuning" }, species: { en: "Adopted by species", id: "Diadopsi per jenis" }, latin: "Cacatua sulphurea", photo: "cockatoo-on-its-perch" },
   { id: "bandot", photo: "adopt-bandot", group: "reptiles", name: { en: "Bandot", id: "Bandot" }, species: { en: "Saltwater crocodile", id: "Buaya muara" }, latin: "Crocodylus porosus" },
-  { id: "arnold", group: "reptiles", name: { en: "Arnold", id: "Arnold" }, species: { en: "Malaysian giant turtle", id: "Bajuku" }, latin: "Orlitia borneensis" },
+  { id: "arnold", photo: "adopt-arnold", group: "reptiles", name: { en: "Arnold", id: "Arnold" }, species: { en: "Malaysian giant turtle", id: "Bajuku" }, latin: "Orlitia borneensis" },
 ];

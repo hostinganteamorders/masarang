@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { Split } from "@/components/Split";
@@ -53,8 +52,6 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/about/s
           />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

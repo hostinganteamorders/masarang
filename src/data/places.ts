@@ -5,7 +5,6 @@
  */
 export const places: Record<string, { lat: number; lon: number }> = {
   masarang: { lat: 1.345, lon: 124.865 },
-  springs: { lat: 1.33, lon: 124.84 },
   temboan: { lat: 1.0434, lon: 124.9225 },
   pulisan: { lat: 1.72, lon: 125.13 },
   kayuwatu: { lat: 1.2, lon: 124.95 },

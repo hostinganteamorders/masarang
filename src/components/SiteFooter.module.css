@@ -7,7 +7,7 @@
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
   gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
@@ -89,4 +89,49 @@
   .brandCol {
     grid-column: 1 / -1;
   }
+}
+
+.where {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.where:hover > span {
+  text-decoration: underline;
+  text-decoration-color: var(--conservation);
+}
+
+.pin {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--conservation);
+}
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(245, 245, 245, 0.35);
+  border-radius: 50%;
+  color: var(--light);
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.icon:hover {
+  border-color: var(--conservation);
+  background: rgba(245, 245, 245, 0.08);
 }

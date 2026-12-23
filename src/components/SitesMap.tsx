@@ -16,7 +16,7 @@ const tileUrl = (z: number, y: number, x: number) =>
  * Peta wilayah dengan pin bernomor. Ubin dari Esri (abu-abu muda), pin dihitung dari `places`.
  * Komponen server, tanpa skrip: pin adalah tautan ke kartu lokasi di halaman yang sama.
  */
-export function SitesMap({ items, label, note }: { items: { id: string; name: string }[]; label: string; note: string }) {
+export function SitesMap({ items, label }: { items: { id: string; name: string }[]; label: string }) {
   const pins = items.flatMap((it, i) => (places[it.id] ? [{ ...it, n: i + 1, x: px(places[it.id].lon), y: py(places[it.id].lat) }] : []));
   const left = Math.min(...pins.map((p) => p.x)) - PAD;
   const right = Math.max(...pins.map((p) => p.x)) + PAD;
@@ -52,10 +52,8 @@ export function SitesMap({ items, label, note }: { items: { id: string; name: st
             </li>
           ))}
         </ol>
+        <span className={s.credit}>© Esri, OpenStreetMap contributors</span>
       </div>
-      <figcaption className={s.caption}>
-        {note} <span>Map tiles: Esri, HERE, Garmin, OpenStreetMap contributors.</span>
-      </figcaption>
     </figure>
   );
 }

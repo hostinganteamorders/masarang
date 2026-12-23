@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryCards } from "@/components/CategoryCards";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { SectionHead } from "@/components/SectionHead";
 import { PopulationChart } from "@/components/PopulationChart";
@@ -107,8 +106,6 @@ export default async function AdoptPage({ params }: PageProps<"/[locale]/program
           </div>
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

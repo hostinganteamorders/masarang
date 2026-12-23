@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PartnersRow } from "@/components/PartnersRow";
 import { SectionHead } from "@/components/SectionHead";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { about } from "@/content/about";
 import { common } from "@/content/common";
@@ -41,22 +40,21 @@ export default async function PartnersPage({ params }: PageProps<"/[locale]/abou
 
       <section className="section on-soft" aria-labelledby="closing-title">
         <div className="container">
-          <h2 id="closing-title" className="sr-only">
-            {t.partners.cta}
-          </h2>
-          <p className="prose" style={{ fontSize: "1.3rem", fontWeight: 600, maxWidth: "46rem" }}>
-            {t.partners.closing}
-          </p>
-          <p>
+          <div className="cta-row">
+            <div>
+              <h2 id="closing-title" className="sr-only">
+                {t.partners.cta}
+              </h2>
+              <p className="prose" style={{ fontSize: "1.3rem", fontWeight: 600, maxWidth: "46rem", margin: 0 }}>
+                {t.partners.closing}
+              </p>
+            </div>
             <Link href={localePath(locale, "/get-involved/partner")} className="btn">
               {t.partners.cta}
             </Link>
-          </p>
+          </div>
         </div>
       </section>
-
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

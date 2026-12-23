@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Ph } from "@/components/Ph";
 import { SectionHead } from "@/components/SectionHead";
@@ -46,7 +45,7 @@ export default async function SitesPage({ params }: PageProps<"/[locale]/about/s
           <Split
             ratio="5-6"
             align="start"
-            left={<SitesMap items={t.profiles} label={t.mapLabel} note={t.mapNote} />}
+            left={<SitesMap items={t.profiles} label={t.mapLabel} />}
             right={
               <div>
                 <h3 style={{ marginBottom: "1rem", fontSize: "1.4rem" }}>{t.profilesTitle}</h3>
@@ -81,8 +80,6 @@ export default async function SitesPage({ params }: PageProps<"/[locale]/about/s
           />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryTiles } from "@/components/CategoryCards";
 import { Gallery } from "@/components/Gallery";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { VideoSlot } from "@/components/VideoSlot";
@@ -213,8 +212,6 @@ export default async function ConservationPage({ params }: PageProps<"/[locale]/
           </div>
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

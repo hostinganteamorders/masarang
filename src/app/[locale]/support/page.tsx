@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { BankCard } from "@/components/BankCard";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { MailButton } from "@/components/MailButton";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
@@ -72,8 +71,6 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
           </div>
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

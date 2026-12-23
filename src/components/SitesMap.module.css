@@ -67,3 +67,16 @@
   display: block;
   opacity: 0.8;
 }
+
+.credit {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.3rem;
+  font-size: 0.62rem;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+  pointer-events: none;
+}

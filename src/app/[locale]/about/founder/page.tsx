@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Ph } from "@/components/Ph";
 import { Photo } from "@/components/Photo";
@@ -79,8 +78,6 @@ export default async function FounderPage({ params }: PageProps<"/[locale]/about
           </div>
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

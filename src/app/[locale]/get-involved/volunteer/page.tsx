@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { MailButton } from "@/components/MailButton";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { SectionHead } from "@/components/SectionHead";
 import { common } from "@/content/common";
@@ -60,7 +59,6 @@ export default async function Page({ params }: PageProps<"/[locale]/get-involved
           </div>
         </div>
       </section>
-      <NewsletterBand locale={locale} />
     </>
   );
 }

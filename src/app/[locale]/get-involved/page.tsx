@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { SectionHead } from "@/components/SectionHead";
 import { involvedCopy } from "@/content/involved";
@@ -45,7 +44,6 @@ export default async function GetInvolvedPage({ params }: PageProps<"/[locale]/g
           </ul>
         </div>
       </section>
-      <NewsletterBand locale={locale} />
     </>
   );
 }

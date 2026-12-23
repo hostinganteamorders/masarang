@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Ph } from "@/components/Ph";
 import { SectionHead } from "@/components/SectionHead";
@@ -86,6 +85,13 @@ export default async function MerchandisePage({ params }: PageProps<"/[locale]/s
               ))}
             </ul>
           )}
+          <p style={{ marginTop: "2.25rem", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.75rem 1.25rem" }}>
+            <strong>{t.list.catalogueLead}</strong>
+            <a className="btn btn--ghost" href={site.merchCatalogue} target="_blank" rel="noopener noreferrer">
+              {t.list.catalogue}
+              <span className="sr-only"> ({c.externalNote})</span>
+            </a>
+          </p>
         </div>
       </section>
 
@@ -101,8 +107,6 @@ export default async function MerchandisePage({ params }: PageProps<"/[locale]/s
           </p>
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

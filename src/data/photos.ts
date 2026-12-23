@@ -63,9 +63,9 @@ export const photos = cmsPhotos("photos", {
 
   about: {
     /** Di samping kisah pendirian (rasio 4:5, tegak). */
-    story: pic("hq-lawn-portrait"),
+    story: pic("checking-a-planting-spot"),
     /** Halaman Pendiri: potret Dr. Willie Smits. */
-    founder: pic("willie-smits-portrait"),
+    founder: pic("willie-smits-founder"),
     /** Di atas ketiga pilar "Apa yang kami kerjakan". */
     land: pic("young-trees-in-grass"),
     wildlife: pic("cockatoo-on-its-perch"),

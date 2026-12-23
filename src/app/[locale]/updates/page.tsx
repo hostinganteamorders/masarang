@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { ReportCard } from "@/components/ReportCard";
 import { SectionHead } from "@/components/SectionHead";
@@ -58,8 +57,6 @@ export default async function UpdatesPage({ params }: PageProps<"/[locale]/updat
           )}
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

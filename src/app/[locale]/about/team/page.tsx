@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { features } from "@/data/site";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { SectionHead } from "@/components/SectionHead";
 import { TeamGrid } from "@/components/TeamGrid";
@@ -46,8 +45,6 @@ export default async function TeamPage({ params }: PageProps<"/[locale]/about/te
           <TeamGrid locale={locale} members={team.filter((m) => m.group === "programs")} columns={5} />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

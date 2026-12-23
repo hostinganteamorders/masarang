@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { LinkCards } from "@/components/LinkCards";
 import { PartnersRow } from "@/components/PartnersRow";
 import { ReportCard } from "@/components/ReportCard";
@@ -97,11 +96,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               { label: t.impact.labels.entered, value: num(wildTotals.entered, locale) },
             ]}
           />
-          <p style={{ marginTop: "1.25rem" }}>
-            <Link href={localePath(locale, "/programs/conservation/adopt")} className="btn btn--ghost">
-              {t.impact.labels.more}
-            </Link>
-          </p>
 
           <h3 style={{ margin: "3rem 0 1rem", fontSize: "1.6rem" }}>{t.impact.education}</h3>
           <StatRow size="md" stats={t.impact.eduStats} />
@@ -181,8 +175,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

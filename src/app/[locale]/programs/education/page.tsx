@@ -4,7 +4,6 @@ import { ExtLink } from "@/components/ExtLink";
 import { MailButton } from "@/components/MailButton";
 import { Ph } from "@/components/Ph";
 import { Gallery } from "@/components/Gallery";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { ProgramTabs } from "@/components/ProgramTabs";
@@ -187,8 +186,6 @@ export default async function EducationPage({ params }: PageProps<"/[locale]/pro
           <Gallery items={photos.education} locale={locale} labelledBy="gallery-title" />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

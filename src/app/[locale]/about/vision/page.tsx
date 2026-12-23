@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Pillars } from "@/components/Pillars";
 import { SectionHead } from "@/components/SectionHead";
 import { VisionBand } from "@/components/VisionBand";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { about } from "@/content/about";
 import { common } from "@/content/common";
@@ -56,7 +55,7 @@ export default async function VisionPage({ params }: PageProps<"/[locale]/about/
       {/* How we work */}
       <section className="section on-soft" aria-labelledby="how-title">
         <div className="container">
-          <SectionHead id="how-title" title={t.vision.how.title} />
+          <SectionHead id="how-title" title={t.vision.how.title} lede={t.vision.how.closing} />
           <Pillars
             locale={locale}
             compact
@@ -68,9 +67,6 @@ export default async function VisionPage({ params }: PageProps<"/[locale]/about/
               photo: PILLAR_STYLE[pillar.id].photo,
             }))}
           />
-          <p className="prose" style={{ marginTop: "3rem", fontSize: "1.3rem", fontWeight: 600, maxWidth: "46rem" }}>
-            {t.vision.how.closing}
-          </p>
           <p style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center", marginTop: "1.5rem" }}>
             <span style={{ fontWeight: 600 }}>{t.vision.programs.lead}</span>
             <Link href={localePath(locale, "/programs/restoration")} className="btn btn--ghost">
@@ -85,8 +81,6 @@ export default async function VisionPage({ params }: PageProps<"/[locale]/about/
           </p>
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }

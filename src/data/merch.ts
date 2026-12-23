@@ -36,7 +36,7 @@ export const merch: MerchItem[] = cmsList<MerchItem>("merch", [
       id: "Gula aren buatan petani mitra kami di Temboan.",
     },
     price: 35_000,
-    photo: "",
+    photo: "/merch/palm-sugar.jpg",
     /** Dijual lewat situs TMS; kartunya menautkan ke sana. */
     url: "https://www.themostsustainable.com",
     ph: false,

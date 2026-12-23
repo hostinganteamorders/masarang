@@ -498,3 +498,13 @@ a {
     column-gap: 3.5rem;
   }
 }
+
+/* Ajakan satu baris: teks di kiri, tombol di kanan */
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; }
+.cta-row > .btn { flex: none; }
+
+/* Judul di kiri, tombol di kanan */
+@media (min-width: 52rem) {
+  .split-end { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: start; }
+}
+.split-end > h2 { margin-bottom: 1.5rem; }

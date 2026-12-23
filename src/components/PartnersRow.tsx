@@ -52,7 +52,7 @@ export function PartnersRow({ locale, flat = false }: { locale: Locale; flat?: b
                     )}
                   </span>
                   <span className={s.name}>{p.name}</span>
-                  <span className={s.role}>{p.role[locale]}</span>
+                  {!flat && <span className={s.role}>{p.role[locale]}</span>}
                 </>
               );
               return (

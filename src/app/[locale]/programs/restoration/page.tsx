@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Gallery } from "@/components/Gallery";
-import { HillsideSlider } from "@/components/HillsideSlider";
-import { DroneCompare } from "@/components/DroneCompare";
 import { SiteViews } from "@/components/SiteViews";
-import { NewsletterBand } from "@/components/NewsletterBand";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { ProgramTabs } from "@/components/ProgramTabs";
@@ -11,11 +8,8 @@ import { SectionHead } from "@/components/SectionHead";
 import { Split } from "@/components/Split";
 import { StatRow } from "@/components/StatRow";
 import { common } from "@/content/common";
-import { droneCopy } from "@/content/drone";
-import { droneVideos } from "@/data/drone";
 import { siteViewsCopy } from "@/content/siteviews";
 import { siteViews, siteViewSpot } from "@/data/siteviews";
-import { hillsideCopy } from "@/content/hillside";
 import { programsCopy } from "@/content/programs";
 import { photos } from "@/data/photos";
 import { restoration } from "@/data/programs";
@@ -36,9 +30,7 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
   const locale = await resolveLocale(params);
   const t = programsCopy[locale].restoration;
   const c = common[locale];
-  const h = hillsideCopy[locale];
   const sv = siteViewsCopy[locale];
-  const dr = droneCopy[locale];
 
   return (
     <>
@@ -123,14 +115,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         </div>
       </section>
 
-      {/* Lereng pulih */}
-      <section className="section on-soft" aria-labelledby="hillside-title">
-        <div className="container">
-          <SectionHead id="hillside-title" meta={[h.meta, h.source]} title={h.title} lede={h.body} />
-          <HillsideSlider locale={locale} />
-        </div>
-      </section>
-
       {/* Satelit dan 360° */}
       <section className="section on-light" aria-labelledby="views-title">
         <div className="container">
@@ -144,15 +128,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
         </div>
       </section>
 
-      {/* Pemantauan drone: dua penerbangan berdampingan */}
-      <section className="section on-soft" aria-labelledby="drone-title">
-        <div className="container">
-          <SectionHead id="drone-title" meta={[dr.meta, dr.source]} title={dr.title} lede={dr.body} />
-          <DroneCompare locale={locale} copy={dr} videos={droneVideos} />
-        </div>
-      </section>
-
-
       {/* Galeri */}
       <section className="section on-soft" aria-labelledby="gallery-title">
         <div className="container">
@@ -160,8 +135,6 @@ export default async function RestorationPage({ params }: PageProps<"/[locale]/p
           <Gallery items={photos.temboan} locale={locale} labelledBy="gallery-title" />
         </div>
       </section>
-
-      <NewsletterBand locale={locale} />
     </>
   );
 }
