@@ -34,7 +34,7 @@ export const site = cmsValues("site", {
     instagramHandle: "@masarang.id",
     instagram: "https://www.instagram.com/masarang.id",
     linkedinName: "Masarang Foundation",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/masarang-foundation",
   },
   /** Data hukum untuk kaki situs. */
   legal: {
